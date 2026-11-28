@@ -68,8 +68,9 @@
       <div class="modal-actions"><button type="button" class="btn" id="cbNo">${esc(T("Cancel"))}</button>
       <button type="button" class="btn ${danger ? "danger-solid" : "primary"}" id="cbYes">${esc(T(okLabel))}</button></div>`);
     return new Promise((resolve) => {
-      $("#cbYes").addEventListener("click", () => { closeModal(); resolve(true); });
-      $("#cbNo").addEventListener("click", () => { closeModal(); resolve(false); });
+      // Resolve before closeModal(): closing runs _onClose, which would otherwise resolve(false) first.
+      $("#cbYes").addEventListener("click", () => { resolve(true); closeModal(); });
+      $("#cbNo").addEventListener("click", () => { resolve(false); closeModal(); });
       $("#modal")._onClose = () => resolve(false);
     });
   }
@@ -762,7 +763,10 @@
           <td>${docStatusPill(x)}</td>
           <td style="white-space:nowrap;text-align:right"><button class="btn small" data-chunks="${esc(x.id)}">View</button>
             ${can("documents_write") && x.layout !== "faq" ? `${x.status !== "active" ? `<button class="btn small primary" data-st="active" data-id="${esc(x.id)}">Publish</button>` : `<button class="btn small" data-st="draft" data-id="${esc(x.id)}">Unpublish</button>`}
-              <button class="btn small" data-reidx="${esc(x.id)}">Reindex</button>${x.status !== "retired" ? `<button class="btn small danger" data-st="retired" data-id="${esc(x.id)}">Retire</button>` : ""}` : ""}</td></tr>`).join("")}</tbody></table></div>
+              <button class="btn small" data-reidx="${esc(x.id)}">Reindex</button>${x.status !== "retired" ? `<button class="btn small danger" data-st="retired" data-id="${esc(x.id)}">Retire</button>` : ""}` : ""}
+            ${can("documents_write") && x.layout === "faq" ? (x.status === "active"
+              ? `<button class="btn small danger" data-st="draft" data-faqoff="1" data-id="${esc(x.id)}">Turn off</button>`
+              : `<button class="btn small primary" data-st="active" data-id="${esc(x.id)}">Turn on</button>`) : ""}</td></tr>`).join("")}</tbody></table></div>
         <div id="pg"></div></div>`;
     const go = (p) => knowledge({...params, ...p});
     const pg = pager(docs.length, page, size, (p) => go({page: p}), "registered documents");
@@ -772,6 +776,7 @@
     $$("[data-chunks]").forEach((b) => b.addEventListener("click", () => openChunks(b.dataset.chunks)));
     $$("[data-st]").forEach((b) => b.addEventListener("click", async () => {
       if (b.dataset.st === "retired" && !await ask("Retire this document? The assistant will stop using it.")) return;
+      if (b.dataset.faqoff && !await ask("Turn off the FAQ document? The assistant stops using all FAQ answers until you turn it on again. The answers themselves are kept.")) return;
       await api(`documents/${b.dataset.id}`, {method: "PATCH", json: {status: b.dataset.st}}); toast("Document updated"); go({});
     }));
     $$("[data-reidx]").forEach((b) => b.addEventListener("click", async () => { await api(`documents/${b.dataset.reidx}/reindex`, {method: "POST", json: {}}); toast("Re-indexing in the background"); go({}); }));

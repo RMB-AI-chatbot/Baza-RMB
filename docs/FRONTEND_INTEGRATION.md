@@ -76,7 +76,14 @@ All paths are under `data-api-base` (e.g. `/api/v1/chat`). Bodies are JSON (`Con
                   "How can I report illegal mining?", "What investment opportunities exist in the Lake Kivu Basin?"],
   "languages": ["en", "fr", "rw"],
   "contacts": {"email": "info@rmb.gov.rw", "phone": "+250 788 386 220", "toll_free": "2930",
-               "address": "KN 3 Avenue, Nyarugenge, Kigali - P.O. Box 937, Kigali", "website": "https://www.rmb.gov.rw"}
+               "address": "KN 3 Avenue, Nyarugenge, Kigali - P.O. Box 937, Kigali", "website": "https://www.rmb.gov.rw"},
+  "online_services": [
+    {"name": "GIMCS online portal", "url": "https://gimcs.rmb.gov.rw",
+     "topics": ["licensing", "geology", "asm", "health_safety", "environment"],
+     "description": "Apply online for mining and quarry licences, ...",
+     "descriptions": {"en": "...", "fr": "...", "rw": "..."}},
+    {"name": "MCIS portal", "url": "https://www.mcis.rmb.gov.rw", "topics": ["mineral_trading", "taxation"], "...": "..."}
+  ]
 }
 ```
 
@@ -84,6 +91,8 @@ All paths are under `data-api-base` (e.g. `/api/v1/chat`). Bodies are JSON (`Con
 - Show `welcome_message` as the first bot bubble and `suggestions` as chips (a click sends the chip text).
 - Do not hard-code these texts; RMB edits them in Settings.
 - Call it with the UI language (`?lang=fr`, `?lang=rw`) and call it again when the user switches language.
+- `online_services`: RMB's online portals. `topics` are answer categories (`category` in the chat response);
+  `description` is in the requested language, `descriptions` has all three so you can match the answer's language.
 
 ### B4. Sending a message: `POST /chat`
 
@@ -235,6 +244,12 @@ Below the answer, list the sources:
 > [1] Petroleum Law (n° 13/2016), Article 9, p. 12
 
 `url` can be null (e.g. "RMB Official FAQ" entries): show the source without a link. `page` can be null too.
+
+**"For more info" (instead of document links).** Visitors prefer a person to call over a PDF. Under every answer
+that has sources, show a collapsed **For more info** block *before* the (also collapsed) Sources list, built from
+`widget-config`: toll-free (`tel:`), phone (`tel:`), email (`mailto:`), the `online_services` whose `topics` include
+the answer's `category` (with the description in the answer's language), website and office address.
+Labels: EN "For more info" / FR "Plus d'informations" / RW "Andi makuru".
 For French and Kinyarwanda answers, law sources are the **official version in that language** from the Gazette
 (`sources[k].language` = `fr` / `rw`, e.g. section "Ingingo ya 13"); the PDF link opens the trilingual Gazette page.
 

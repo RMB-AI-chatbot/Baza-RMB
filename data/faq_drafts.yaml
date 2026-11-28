@@ -32,15 +32,17 @@ drafts:
     owner: Licensing
     gap: 3
     answer: |
-      The service fees for mining and quarry licences are set by regulations of RMB (Article 47 of Law n° 072/2024). [RMB: add the current fee for each licence type and the regulation reference, or a link to the official fee schedule.]
-      Applications and RMB's responses go through the One Stop Center (Article 9). For the current amounts, contact RMB: toll-free 2930, info@rmb.gov.rw.
+      The service fees for mining and quarry licences are set by regulations of RMB (Article 47 of Law n° 072/2024). The current amount for each licence type is not published in the documents I use, so please ask RMB directly: call the toll-free line 2930 (free) or +250 788 386 220, or write to info@rmb.gov.rw.
+      Applications and RMB's responses go through the One Stop Center (Article 9), and licence applications are made online on RMB's GIMCS portal (gimcs.rmb.gov.rw).
 
   - question: How do I apply for a mining licence?
     category: licensing
     owner: Licensing
     answer: |
-      You address your application to RMB (the competent organ), and the application and RMB's response are transmitted through the One Stop Center (Article 9 of Law n° 072/2024). The detailed requirements and steps are set by RMB regulations. [RMB: list the documents required, where to submit (online portal or office), and how long RMB takes to respond.]
-      First decide which licence you need (Article 7): exploration, small-scale, medium-scale or large-scale mining, mineral trading, or mineral processing.
+      1. Decide which licence you need (Article 7 of Law n° 072/2024): exploration, small-scale, medium-scale or large-scale mining, mineral trading, or mineral processing.
+      2. Apply online on RMB's GIMCS portal (gimcs.rmb.gov.rw), which RMB uses for mining and quarry licence applications.
+      3. Your application is addressed to RMB (the competent organ) and RMB's response is transmitted through the One Stop Center (Article 9). RMB's Mineral Exploration Division checks the geological information in your file and may visit the site (RMB website).
+      The detailed requirements are set by RMB regulations. For the list of documents to attach and how long RMB takes to respond, call RMB's toll-free line 2930 or write to info@rmb.gov.rw.
 
   - question: What happens if a licence holder does not start mining or exploration on time?
     category: licensing
@@ -149,15 +151,268 @@ drafts:
       - Address: KN 3 Avenue, Nyarugenge, Kigali; P.O. Box 937, Kigali
       - Toll-free: 2930 · Phone: +250 788 386 220
       - Email: info@rmb.gov.rw · Website: www.rmb.gov.rw
-      [RMB: add office opening hours, including whether the office opens on Saturday.]
+      - Online services: GIMCS portal (gimcs.rmb.gov.rw) for licence applications; MCIS portal (www.mcis.rmb.gov.rw) for mineral export and ICGLR certificates.
+      For office opening hours, call the toll-free line 2930 before you visit.
+
+  # ---------------------------------------------------------------------------------------------
+  # Licence types and RMB services (Law n° 072/2024, Regulation N° 002/MINES/RMB/2019, rmb.gov.rw pages)
+  # ---------------------------------------------------------------------------------------------
+  - question: What types of mining licences are there in Rwanda?
+    category: licensing
+    owner: Licensing
+    answer: |
+      Under Article 7 of Law n° 072/2024 on mining and quarry operations, RMB grants four types of licences for mining operations:
+      1. Exploration licence: to search for minerals and assess their quantity, quality and economic value.
+      2. Mining licence, in three sizes: small-scale, medium-scale or large-scale mining.
+      3. Mineral trading licence: to buy and sell minerals.
+      4. Mineral processing licence: to transform minerals into new products (for example by cutting, polishing or smelting).
+      RMB regulations set the criteria that decide whether a mine is small-, medium- or large-scale (Article 7(2)).
+      There are also three types of quarry licences, and two service-provider licences (essential and general service providers) for companies that work for licence holders.
+      Licence applications are made online on RMB's GIMCS portal (gimcs.rmb.gov.rw).
+
+  - question: What types of quarry licences are there, and who issues them?
+    category: licensing
+    owner: Licensing
+    answer: |
+      There are three types of quarry licences (Article 28 of Law n° 072/2024), and each is requested from a different authority (Article 29):
+      - Industrial quarry licence: apply to RMB.
+      - Commercial small-scale quarry licence: apply to the Administrative Head (Mayor) of the District where the quarry is, with a copy to RMB.
+      - Non-commercial small-scale quarry licence: apply to the Executive Secretary of the Sector where the quarry is, with a copy to the District.
+      RMB regulations set the criteria for each category and the application requirements.
+
+  - question: What is the maximum size of a licence area?
+    category: licensing
+    owner: Licensing
+    answer: |
+      A mining-operations licence area is made of one or more blocks that touch each other. The maximum size of each block is (Article 8 of Law n° 072/2024):
+      - exploration licence: 400 ha
+      - small-scale mining licence: 50 ha
+      - medium-scale mining licence: 100 ha
+      - large-scale mining licence: 400 ha
+      Each block is reported on separately, according to the business plan.
+
+  - question: What is an exploration licence?
+    category: licensing
+    owner: Licensing
+    answer: |
+      An exploration licence allows its holder to carry out exploration operations: activities to find a potential mining area and to determine the quantity, quality and economic value of the minerals there (Article 2(h) and Article 7 of Law n° 072/2024). Each exploration block can be up to 400 ha (Article 8).
+      Exploration comes before mining: a "potential mining area" is the part of a measured mineral resource that can be mined economically (Article 2(k)). RMB's Mineral Exploration Division assesses the geological information in licence applications and the progress reports of licence holders (RMB website).
+
+  - question: What is the difference between small-scale, medium-scale and large-scale mining licences?
+    category: licensing
+    owner: Licensing
+    answer: |
+      They are the three sizes of mining licence (Article 7 of Law n° 072/2024). The exact criteria that place a mine in each category are set by RMB regulations (Article 7(2)); the law fixes the maximum size of each block:
+      - small-scale mining: up to 50 ha per block
+      - medium-scale mining: up to 100 ha per block
+      - large-scale mining: up to 400 ha per block (Article 8)
+      If you are not sure which category fits your project, call RMB's toll-free line 2930 or write to info@rmb.gov.rw.
+
+  - question: What is a mineral trading licence?
+    category: mineral_trading
+    owner: Licensing
+    answer: |
+      A mineral trading licence is the licence needed to buy and sell minerals (Article 7(1)(c) of Law n° 072/2024). Trading is one of the "mining operations" regulated by the law (Article 2(f)).
+      Buying, keeping or selling minerals that were extracted illegally is an offence (Articles 64 and 65).
+      To export minerals, a company that is allowed to export must also obtain a Mineral Export Certificate, and an ICGLR certificate where required, through RMB's MCIS portal (www.mcis.rmb.gov.rw).
+
+  - question: What is a mineral processing licence?
+    category: licensing
+    owner: Licensing
+    answer: |
+      A mineral processing licence (Article 7(1)(d) of Law n° 072/2024) is needed to process minerals in a mineral processing facility. "Mineral processing" includes cutting, polishing, smelting or any other action that processes minerals to create new products from them (Article 2(e)).
+
+  - question: What is a service provider licence for mining and quarry operations?
+    category: licensing
+    owner: Licensing
+    answer: |
+      Companies that provide services to mining and quarry licence holders need a service-provider licence from RMB. Regulation N° 002/MINES/RMB/2019 of 18/07/2019 (Official Gazette No. 29 bis of 29/07/2019) defines two categories:
+      1. Essential service providers, directly connected to operations: exploration services (geology, geophysics, remote sensing, geochemistry), environmental and social management (reclamation, mine waste, water and tailings management, mine closure and rehabilitation), drilling, laboratory services, contract mining, extraction, mining transport, blasting, civil works and construction of mine or quarry facilities, mineral analysis, and manufacturing of equipment and consumables.
+      2. General service providers, indirectly connected: importing and selling equipment and spare parts, research, transport, due diligence, mineral traceability or certification, and other consultancy.
+      RMB's Chief Executive Officer may add services to these lists.
+
+  - question: How do I get a Mineral Export Certificate or an ICGLR certificate?
+    category: mineral_trading
+    owner: Mineral Certification
+    answer: |
+      Companies allowed to export minerals request certification services online on RMB's MCIS portal (Mineral Certification Information System, www.mcis.rmb.gov.rw). MCIS is used to apply for Mineral Export Certificates and for ICGLR Mineral Export Certificates.
+      RMB's laboratory carries out the chemical analysis of minerals to be exported.
+      The ICGLR certificate comes from the Regional Certification Mechanism of the International Conference on the Great Lakes Region, which shows that minerals such as tin, tantalum, tungsten and gold come from conflict-free sources.
+      For fees and processing times, call RMB's toll-free line 2930 or write to info@rmb.gov.rw.
+
+  - question: How can I send mineral samples abroad for testing?
+    category: geology
+    owner: Geoscience Laboratory
+    answer: |
+      You need a Sample Export Permit from RMB. The RMB Geoscience Laboratory issues it to mining companies, researchers and laboratories that send non-commercial samples, or a small part of a sample, to clients or international laboratories for analysis or inter-laboratory studies.
+      Mineral sample permits are requested online on RMB's GIMCS portal (gimcs.rmb.gov.rw). The laboratory is in Nyarugunga, Kicukiro District.
+
+  - question: How do I get a recommendation to use blasting materials (explosives) in a mine or quarry?
+    category: health_safety
+    owner: Licensing
+    answer: |
+      Requests for RMB's recommendation for blasting materials are made online on RMB's GIMCS portal (gimcs.rmb.gov.rw), the same portal used for licence applications.
+      Companies that provide blasting services to licence holders need an essential service-provider licence (Regulation N° 002/MINES/RMB/2019).
+      For the documents to attach, call RMB's toll-free line 2930 or write to info@rmb.gov.rw.
+
+  - question: What online services does RMB offer?
+    category: general
+    owner: RMB Communications
+    answer: |
+      - GIMCS (Geological Information and Mining Cadaster System) external portal, gimcs.rmb.gov.rw: applications for mining and quarry licences, recommendations for blasting materials and mineral sample permits.
+      - MCIS (Mineral Certification Information System), www.mcis.rmb.gov.rw: Mineral Export Certificates and ICGLR Mineral Export Certificates.
+      - RMB's website, www.rmb.gov.rw, also links to Irembo (irembo.gov.rw), Rwanda's portal for government services.
+      For help with any of them: toll-free 2930, info@rmb.gov.rw.
+
+  - question: How does RMB inspect mines, and what do the green, yellow and red flags mean?
+    category: health_safety
+    owner: Inspection and Enforcement
+    answer: |
+      RMB inspects all licensed mining companies and quarries. Mine inspectors work at RMB headquarters and in the districts (as mining engineers, geologists or environmentalists). Inspections check compliance with the mining law and regulations and with environmental and mining safety standards: health and safety, mine waste and environmental protection, mining operations, processing and on-site infrastructure.
+      Each site is rated and flagged by colour:
+      - Green (60% and above): keep going, with minor or major actions recommended for sustainability.
+      - Yellow (50-59%): a grace period of 3 to 6 months to correct the problems.
+      - Red (below 50%): suspension (of the whole concession, one site or one tunnel) until the site complies, and possibly licence termination notices.
+      (Source: RMB website, Mining inspection.)
+
+  - question: What does the RMB Geoscience Laboratory do?
+    category: geology
+    owner: Geoscience Laboratory
+    answer: |
+      The RMB Geoscience Laboratory, in Nyarugunga (Kicukiro District), provides testing, certification, sample export permits and inspection services along the mineral value chain:
+      - geoanalytical services (geochemical analysis for exploration and site development);
+      - sample preparation (soils and sediments, rocks and drill cores, water, vegetation);
+      - mineral trade analysis, so that buyers and sellers can trust the results;
+      - sample export permits;
+      - help to public institutions, for example identifying minerals for the Rwanda Investigation Bureau (RIB).
+      Its main instruments are X-ray fluorescence analysers (XRF and portable pXRF).
+
+  - question: What is mineral traceability, and what are tags and logbooks?
+    category: mineral_trading
+    owner: Mineral Traceability
+    answer: |
+      Traceability means following minerals from the mine to the export so that buyers can be sure they are conflict-free. RMB provides traceability services for the 3Ts (tin, tantalum and tungsten). Rwanda was the first country in the Great Lakes Region to commit to nationwide due diligence and traceability, with iTSCi (the tin industry's supply chain initiative) and RCS Global Group.
+      In practice, minerals are recorded in logbooks and bags are sealed with tags along the chain. RMB distributes and manages tags and logbooks, checks that every step is respected, carries out joint field visits with the traceability service providers and keeps the chain-of-custody records.
+      This responds to international rules such as Section 1502 of the US Dodd-Frank Act (2010) on conflict minerals. (Source: RMB website, Mineral traceability.)
+
+  - question: What is due diligence for conflict-free minerals?
+    category: mineral_trading
+    owner: Mineral Traceability
+    answer: |
+      Due diligence is the process that companies and individuals follow to make sure that the extraction and trade of tin, tantalum, tungsten and gold support peace and development, not conflict. It means putting strong controls on the supply chain and passing the right information to buyers, governments and regional institutions.
+      Because Rwanda is in the Great Lakes Region, international buyers require it. Traceability (tags and logbooks) and certification (such as ICGLR certificates) are the tools that make due diligence possible. (Source: RMB website, Mineral traceability.)
+
+  - question: Does Rwanda have oil and gas?
+    category: petroleum_gas
+    owner: Petroleum and Gas Division
+    answer: |
+      Rwanda's petroleum and gas upstream sector is currently about exploring for oil and gas and producing methane gas from Lake Kivu:
+      - Oil and gas exploration: the exploration areas include offshore blocks of the Lake Kivu Basin; three geophysical surveys have been carried out since 2012 to assess the basin's potential.
+      - Methane gas: methane naturally dissolved in Lake Kivu's waters is extracted; three private operators currently produce it, for electricity and clean cooking gas.
+      RMB regulates and facilitates these activities. Petroleum operations are governed by Law n° 13/2016 on petroleum. (Source: RMB website, Petroleum and Gas.)
+
+  # ---------------------------------------------------------------------------------------------
+  # Key mining terms in the Rwandan context
+  # ---------------------------------------------------------------------------------------------
+  - question: What are the 3Ts and 3TG, and which minerals are found in Rwanda?
+    category: geology
+    owner: Mineral Exploration
+    answer: |
+      - The 3Ts are tin, tantalum and tungsten. With gold, they are called 3TG. They are the main minerals produced in Rwanda and the ones covered by conflict-minerals rules.
+      - They come from these ores: cassiterite (tin), coltan or columbo-tantalite (tantalum) and wolframite, often called wolfram (tungsten).
+      - In Kinyarwanda, cassiterite is commonly called gasegereti, coltan koluta, wolfram wolufuramu, and gold zahabu.
+      Exploration since the 1930s has found deposits of wolfram, cassiterite, gold, columbo-tantalite, lithium, beryl, rare earth minerals and various gemstones (RMB website). Quarries also produce construction and industrial materials such as limestone, clay and granite.
+
+  - question: What is the difference between a mine and a quarry?
+    category: licensing
+    owner: Licensing
+    answer: |
+      - A mine is an area for which RMB has granted a mining licence to carry out mining operations (Article 2(j) of Law n° 072/2024). Mining operations are activities to explore, extract, process or trade minerals (Article 2(f)).
+      - A quarry is an open surface or excavation from which geological materials (such as stone, sand, clay or limestone) are extracted for use in various works because of their physical and chemical properties (Article 2(p)). Quarry operations mean extracting, processing or trading these materials (Article 2(g)).
+      Mines and quarries need different licences: mining licences (Article 7) and quarry licences (Article 28).
+
+  - question: What do "minerals" and "radioactive minerals" mean in Rwandan mining law?
+    category: licensing
+    owner: Licensing
+    answer: |
+      - Minerals are substances extracted from the soil that can be processed to increase their economic value, metallic or non-metallic, except hydrocarbons (oil and gas) and water (Article 2(a) of Law n° 072/2024). Oil and gas are governed by the petroleum law (Law n° 13/2016).
+      - Radioactive minerals are minerals that contain, by weight, at least 0.05% of uranium or thorium or both (Article 2(b)).
+
+  - question: What are the key legal terms used in Rwanda's mining law?
+    category: licensing
+    owner: Licensing
+    answer: |
+      Definitions from Article 2 of Law n° 072/2024 on mining and quarry operations:
+      - Competent organ: the State organ in charge of mines and quarries, that is RMB.
+      - Licence: a document authorising exploration, mining or quarry activities.
+      - Person: an individual, company, cooperative, subsidiary, partnership or any other legal person (so cooperatives can hold licences).
+      - Deposit: an accumulation of minerals in a mine.
+      - Excavation: a trench, pit, shaft or any other open pit.
+      - Mineral ore samples: minerals collected to analyse the quality of the minerals they come from.
+      - Mine development programme: a plan of the expected mining or quarry activities and the location of all facilities.
+      - Environmental management plan: a plan meeting all legal requirements for protecting and conserving the environment.
+      - Environmental and social impact assessment (ESIA): a study, done before a project starts, of its possible environmental, health and socio-economic impacts, alternatives, and prevention and mitigation measures.
+      - Controlling interest: the ability to hold, directly or indirectly, more than 50% of the power to direct a company's management.
+      - Authorised officer / relevant official: a public servant authorised to carry out duties or inspections under the mining law.
+
+  - question: What do common mining words like ore, tailings, overburden, concession and comptoir mean?
+    category: geology
+    owner: Mineral Exploration
+    answer: |
+      - Ore: rock that contains enough valuable mineral to be worth mining. Gangue is the worthless material around the valuable mineral.
+      - Concentrate: the product left after separating the valuable mineral from the gangue (in Rwanda mostly by panning, sluicing, shaking tables and magnetic separation).
+      - Tailings: the fine, light waste material left after processing. Mines must manage it, for example in settling ponds and suitable tailings storage sites.
+      - Tailings dam (tailings storage facility): an embankment or pond built to hold tailings and the water mixed with them, so that the waste settles safely and does not flow into rivers or farmland. It must be designed, inspected and maintained to avoid leaks or collapse, and it is part of the mine's environmental management and closure plan.
+      - Settling pond: a basin where muddy water from washing ore is left to stand so the solids sink before the water is reused or released.
+      - Overburden: the soil and rock above an ore body that is removed to reach it.
+      - Concession: the area covered by a mining licence.
+      - Comptoir: a licensed mineral trading and export house that buys minerals from mines and exports them.
+      - PTA (Potential Target Area): a mineralised area that RMB ranks every year as a priority for future exploration.
+      - Royalty: the tax on minerals paid to the State (see the mining royalty tax rates).
+      - Rehabilitation: restoring a mine or quarry site after operations, for example by re-vegetation.
+
+  - question: What mining and processing methods are used in Rwanda?
+    category: asm
+    owner: Mineral Exploration
+    answer: |
+      Most of Rwanda's ore is found in narrow, steep and deep veins, so underground mining is common (RMB website, Extraction and processing):
+      - Underground: sublevel stoping, square-set stoping (with timber supports), and stope and pillar.
+      - Surface: open-pit mining, strip mining (mainly for peat in the south and west), and quarrying (limestone, clay, granite).
+      Minerals are processed before export, mostly by gravity separation: panning, ground sluicing and shaking tables. Magnetic separation is used for mixed ores such as cassiterite with coltan, and to remove iron. Some companies use artisanal (manual) methods, others combine them with machines.
+
+  - question: What is artisanal and small-scale mining, and can a cooperative get a licence?
+    category: asm
+    owner: Licensing
+    answer: |
+      "Artisanal" mining usually means mining with simple, mostly manual tools. Rwanda's mining law does not create a separate artisanal licence: mining licences are small-scale, medium-scale or large-scale (Article 7 of Law n° 072/2024), and the criteria are set by RMB regulations.
+      Cooperatives can hold licences: the law's definition of a "person" includes a cooperative (Article 2(u)). Many Rwandan mines are run by cooperatives and small companies, some with artisanal techniques and some mechanised.
+      For how a mining cooperative is registered and then licensed, call RMB's toll-free line 2930 or write to info@rmb.gov.rw.
+
+  - question: What are the Kinyarwanda and French words for common mining terms?
+    category: general
+    owner: RMB Communications
+    answer: |
+      English / Kinyarwanda / French:
+      - mine: ikirombe / mine
+      - mining (of minerals): ubucukuzi bw'amabuye y'agaciro / exploitation minière
+      - minerals: amabuye y'agaciro / minerais, substances minérales
+      - quarry: kariyeri / carrière
+      - licence: uruhushya (plural impushya) / permis, licence
+      - miner: umucukuzi / mineur
+      - cooperative: koperative / coopérative
+      - cassiterite (tin ore): gasegereti / cassitérite
+      - coltan: koluta / coltan
+      - wolfram (tungsten ore): wolufuramu / wolframite
+      - gold: zahabu / or
+      - royalty (tax on minerals): umusoro ku mabuye y'agaciro / redevance minière
 
 needs_rmb:
   # Expected questions (from testing and from the knowledge gaps) that none of the documents answer.
   # RMB should write an official answer for each, or provide the document that contains it.
   - The fee for each licence type (application, renewal, transfer).
-  - The step-by-step application procedure and required documents (and whether it is online).
-  - RMB office opening hours (weekdays and Saturday).
-  - How to obtain the ICGLR certificate for a mineral export, and how long it takes.
+  - The full list of documents required for each licence application on GIMCS (the general steps are answered).
+  - RMB office opening hours (weekdays and Saturday). The answer currently says to call 2930 first.
+  - How long it takes to obtain an ICGLR certificate on MCIS (where to apply is answered).
   - How an artisanal mining cooperative registers (with RCA) and then obtains a licence.
   - Whether VAT applies to mineral exports (Rwanda Revenue Authority matter).
   - Whether foreign investors or companies can hold each type of licence, and any conditions.

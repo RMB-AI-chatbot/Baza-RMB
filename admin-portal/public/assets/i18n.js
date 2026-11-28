@@ -271,6 +271,10 @@
     "Processing": ["En traitement", "Biri gutunganywa"], "Failed": ["Échec", "Byanze"], "Draft, not used": ["Brouillon, non utilisé", "Umushinga, ntukoreshwa"],
     "Active, needs review": ["Actif, à vérifier", "Birakoreshwa, bikeneye isuzuma"], "Indexed & Active": ["Indexé et actif", "Byatunganyijwe kandi birakoreshwa"],
     "Document updated": ["Document mis à jour", "Inyandiko yavuguruwe"], "Re-indexing in the background": ["Réindexation en arrière-plan", "Biri kongera gutunganywa"],
+    "Turn off": ["Désactiver", "Hagarika"], "Turn on": ["Activer", "Tangiza"],
+    "Turn off the FAQ document? The assistant stops using all FAQ answers until you turn it on again. The answers themselves are kept.": [
+      "Désactiver le document FAQ ? L'assistant n'utilisera plus aucune réponse de la FAQ jusqu'à sa réactivation. Les réponses sont conservées.",
+      "Guhagarika inyandiko ya FAQ? Umufasha arareka gukoresha ibisubizo byose bya FAQ kugeza uyitangije. Ibisubizo ubwabyo birabikwa."],
     "Retire this document? The assistant will stop using it.": ["Retirer ce document ? L'assistant cessera de l'utiliser.", "Kuvanaho iyi nyandiko? Umufasha azareka kuyikoresha."],
 
     // ---- analytics

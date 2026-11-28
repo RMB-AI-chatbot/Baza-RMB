@@ -125,22 +125,41 @@ def _faq_drafts(args) -> int:
     review = date.today() + timedelta(days=180)
 
     async def run():
-        existing = {e["question"].strip().lower() for e in await faq.list_entries(None) if e["status"] != "retired"}
-        added = skipped = 0
+        existing = {e["question"].strip().lower(): e for e in await faq.list_entries(None) if e["status"] != "retired"}
+        added = skipped = updated = published = 0
         for d in drafts:
-            if d["question"].strip().lower() in existing:
-                skipped += 1
+            q, a = d["question"].strip(), d["answer"].strip()
+            e = existing.get(q.lower())
+            if e:
+                # --update: refresh entries this loader wrote whose text changed in the file (they go back to draft).
+                if args.update and e["created_by"] == args.author and (e["answer"].strip() != a or e["category"] != d.get("category")):
+                    await faq.update(e["id"], {"answer": a, "category": d.get("category")}, args.author)
+                    updated += 1
+                else:
+                    skipped += 1
                 continue
-            await faq.create(question=d["question"], answer=d["answer"].strip(), owner=d.get("owner") or "RMB",
+            await faq.create(question=q, answer=a, owner=d.get("owner") or "RMB",
                              created_by=args.author, category=d.get("category"), review_date=review,
                              source_type="gap" if d.get("gap") else "manual",
                              source_ref=str(d["gap"]) if d.get("gap") else None)
             added += 1
+        if args.publish:
+            # Publishes every draft (four-eyes: the approver must differ from each draft's author).
+            for e in await faq.list_entries("draft"):
+                if e["created_by"].strip().lower() == args.approver.strip().lower():
+                    continue
+                if "[RMB:" in e["answer"]:
+                    print(f"  not published (still has an [RMB: ...] gap): #{e['id']} {e['question']}")
+                    continue
+                await faq.publish(e["id"], args.approver)
+                published += 1
         await close_pool()
-        return added, skipped
+        return added, skipped, updated, published
 
-    added, skipped = asyncio.run(run())
-    print(f"{added} FAQ draft(s) added, {skipped} already there. Publish them in the portal: FAQ answers -> Awaiting approval.")
+    added, skipped, updated, published = asyncio.run(run())
+    print(f"{added} FAQ draft(s) added, {updated} updated, {skipped} unchanged, {published} published to the FAQ document.")
+    if not args.publish:
+        print("Publish them in the portal: FAQ answers -> Awaiting approval.")
     for item in data.get("needs_rmb") or []:
         print(f"  needs an RMB answer: {item}")
     return 0
@@ -180,6 +199,9 @@ def main(argv: list[str] | None = None) -> int:
     pf = sub.add_parser("faq-drafts", help="load prepared FAQ answers as drafts for RMB to review")
     pf.add_argument("file")
     pf.add_argument("--author", default="Baza-RMB setup (prepared from the official laws, to be checked)")
+    pf.add_argument("--update", action="store_true", help="also refresh entries from this file whose text changed")
+    pf.add_argument("--publish", action="store_true", help="publish all drafts into the FAQ document (four-eyes: --approver)")
+    pf.add_argument("--approver", default="Baza-RMB project team (pre-launch content, RMB to review)")
     pf.set_defaults(fn=_faq_drafts)
 
     pc = sub.add_parser("check-config", help="check the settings are safe for production")

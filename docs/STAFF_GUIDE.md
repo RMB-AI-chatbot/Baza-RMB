@@ -48,7 +48,7 @@ Menu items you do not have access to are hidden.
 | **Cases** | complaints, illegal-mining reports, meeting and data requests registered by the assistant. Each has a reference (`RMB-2026-XXXXXX`) that the person uses to check progress. Open a case to change its status, assign it, set the priority and add notes. Urgent ones are at the top; ones the AI judged irrelevant or spam are hidden unless you choose to show them |
 | **Knowledge gaps** | questions the assistant could not answer from its documents. For each: write an FAQ answer, or mark it resolved / ignored |
 | **FAQ answers** | answers written by RMB staff for common questions the documents do not cover. **Four-eyes rule:** an answer is used by the assistant only after a *different* officer (Licensing Officer or Super Admin) approves it |
-| **AI Knowledge** | the documents the assistant answers from: upload a new PDF, replace a version, retire an outdated one, see how it was split into passages |
+| **AI Knowledge** | the documents the assistant answers from: upload a new PDF, replace a version, retire an outdated one, see how it was split into passages. All published FAQ answers form one document, **RMB Official FAQ**: **Turn off** stops the assistant using every FAQ answer at once (the answers are kept), **Turn on** brings them back. New FAQ answers join this document automatically when they are published |
 | **Analytics** | trends, topics, most-used documents; export to CSV |
 | **Users & Roles** (super admin) | add staff, change roles, reset passwords or two-factor sign-in, deactivate accounts |
 | **Settings** | welcome message, suggested questions, emergency contacts, tone |

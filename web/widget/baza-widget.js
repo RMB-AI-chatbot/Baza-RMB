@@ -29,6 +29,8 @@
       placeholder: "Type your message...", footer: "AI can make mistakes. Please verify from official resources.",
       hello: "Hi 👋 I'm", open: "Open the RMB assistant", close: "Close the assistant", send: "Send", language: "Language", newChat: "New conversation",
       sources: "Sources", helpful: "Was this helpful?", thanks: "Thank you for your feedback.",
+      moreInfo: "For more info", moreIntro: "Talk to RMB directly:", tollFree: "Toll-free (free call)", phone: "Phone",
+      email: "Email", website: "Website", office: "Office", online: "Online service",
       anonymous: "Stay anonymous", confidential: "Your report is confidential.", submit: "Submit", check: "Check status",
       sending: "Sending…", required: "Please fill in the required fields.", copy: "Copy", copied: "Copied",
       emergency: "Emergency contacts", example: "example", error: "The assistant is unavailable right now. Please try again later, or contact RMB:",
@@ -41,6 +43,8 @@
       placeholder: "Écrivez votre message...", footer: "L'IA peut se tromper. Vérifiez auprès des sources officielles.",
       hello: "Bonjour 👋 je suis", open: "Ouvrir l'assistant RMB", close: "Fermer l'assistant", send: "Envoyer", language: "Langue", newChat: "Nouvelle conversation",
       sources: "Sources", helpful: "Cette réponse vous a-t-elle aidé ?", thanks: "Merci pour votre avis.",
+      moreInfo: "Plus d'informations", moreIntro: "Contactez directement RMB :", tollFree: "Numéro gratuit", phone: "Téléphone",
+      email: "E-mail", website: "Site web", office: "Bureau", online: "Service en ligne",
       anonymous: "Rester anonyme", confidential: "Votre signalement est confidentiel.", submit: "Envoyer", check: "Vérifier",
       sending: "Envoi…", required: "Veuillez remplir les champs obligatoires.", copy: "Copier", copied: "Copié",
       emergency: "Contacts d'urgence", example: "exemple", error: "L'assistant est indisponible pour le moment. Réessayez plus tard ou contactez RMB :",
@@ -53,6 +57,8 @@
       placeholder: "Andika ubutumwa bwawe...", footer: "AI ishobora kwibeshya. Genzura mu nyandiko z'ubuyobozi.",
       hello: "Muraho 👋 ndi", open: "Fungura umufasha wa RMB", close: "Funga umufasha", send: "Ohereza", language: "Ururimi", newChat: "Ikiganiro gishya",
       sources: "Aho byavuye", helpful: "Iki gisubizo cyagufashije?", thanks: "Murakoze ku gitekerezo cyanyu.",
+      moreInfo: "Andi makuru", moreIntro: "Vugana na RMB mu buryo butaziguye:", tollFree: "Umurongo utishyurwa", phone: "Telefoni",
+      email: "Imeyili", website: "Urubuga", office: "Ibiro", online: "Serivisi kuri murandasi",
       anonymous: "Ntushaka kumenyekana", confidential: "Amakuru utanze ni ibanga.", submit: "Ohereza", check: "Reba",
       sending: "Biroherezwa…", required: "Uzuza ibisabwa byose.", copy: "Kopiya", copied: "Byakopowe",
       emergency: "Nimero z'ubutabazi", example: "urugero", error: "Umufasha ntaboneka ubu. Ongera ugerageze nyuma cyangwa uvugane na RMB:",
@@ -79,12 +85,16 @@
     phone: "M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z",
     thumb: "M6.633 10.25c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 0 1 2.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 0 0 .322-1.672V2.75a.75.75 0 0 1 .75-.75 2.25 2.25 0 0 1 2.25 2.25c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282m0 0h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 0 1-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 0 0-1.423-.23H5.904m10.598-9.75H14.25M5.904 18.5c.083.205.173.405.27.602.197.4-.078.898-.523.898h-.908c-.889 0-1.713-.518-1.972-1.368a12 12 0 0 1-.521-3.507c0-1.553.295-3.036.831-4.398C3.387 9.953 4.167 9.5 5 9.5h1.053c.472 0 .745.556.5.96a8.958 8.958 0 0 0-1.302 4.665c0 1.194.232 2.333.654 3.375Z",
     alert: "M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z",
+    mail: "M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75",
+    pin: "M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z",
+    info: "m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z",
   };
   const ICON = {
     // Heroicons has no headset icon; this one is drawn to match the Figma launcher.
     headset: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/></svg>`,
     close: svg(H.x, 22, 1.8), send: svg(H.send, 16, 1.8), globe: svg(H.globe, 19), chevron: svg(H.chevron, 12, 2), refresh: svg(H.refresh, 17),
     doc: svg(H.doc, 18), shield: svg(H.shield, 18), book: svg(H.book, 18), chart: svg(H.chart, 18), phone: svg(H.phone, 16),
+    mail: svg(H.mail, 16), pin: svg(H.pin, 16), info: svg(H.info, 17),
     up: svg(H.thumb, 15), down: `<span style="display:inline-flex;transform:rotate(180deg)">${svg(H.thumb, 15)}</span>`, alert: svg(H.alert, 18),
   };
   // RMB mark drawn inline: the white version sits on the blue launcher (Figma), the blue one is the
@@ -226,7 +236,22 @@
   @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
   .extra { margin-top: 8px; padding-top: 8px; border-top: 1px solid #edf1f4; font-size: 12.5px; }
   .sources b { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 3px; }
+  details.sources > summary { cursor: pointer; font-size: 12px; color: var(--muted); list-style: none; }
+  details.sources > summary::-webkit-details-marker, details.more > summary::-webkit-details-marker { display: none; }
+  details.sources > summary::before { content: "▸ "; } details.sources[open] > summary::before { content: "▾ "; }
   .sources a, .sources span { display: block; color: var(--brand); text-decoration: none; margin: 2px 0; }
+  /* "For more info": RMB contacts and the right online service for the topic. */
+  details.more { margin: 2px 0 8px; }
+  details.more > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-weight: 600;
+    font-size: 13px; color: var(--brand); border: 1px solid #b9d3e4; background: #f2f8fc; border-radius: 999px; padding: 5px 12px;
+    transition: background .2s, border-color .2s; }
+  details.more > summary:hover, details.more[open] > summary { background: #e3f0f8; border-color: var(--brand); }
+  details.more p { margin: 8px 0 4px; font-size: 12.5px; color: var(--muted); }
+  .mi { display: flex; gap: 10px; align-items: flex-start; padding: 7px 4px; border-top: 1px solid var(--line); color: var(--ink);
+    text-decoration: none; font-size: 13.5px; line-height: 18px; }
+  a.mi:hover { background: #f5f9fc; }
+  .mi small { display: block; font-size: 11.5px; color: var(--muted); }
+  .mi-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #e9f2f8; color: var(--brand); display: grid; place-items: center; }
   .sources a:hover { text-decoration: underline; }
   .disclaimer { color: var(--muted); font-size: 11.5px; margin-top: 6px; }
   .notice { color: var(--muted); font-style: italic; font-size: 12px; margin-top: 6px; }
@@ -480,11 +505,13 @@
           `<a href="tel:${esc(String(c.value).replace(/[^\d+]/g, ""))}">${ICON.phone}<span>${esc(c.value)}<small>${esc(c.label)}${c.placeholder ? "" : ""}</small></span></a>`).join("")}</div>`;
       }
       const extra = [];
-      if (d.sources && d.sources.length) {
-        extra.push(`<div class="sources"><b>${esc(tt("sources"))}</b>${d.sources.map((s) => {
+      if (d.sources && d.sources.length && !d.pending) {
+        // "For more info": people to call or write to (and the right online service), rather than a document link.
+        extra.push(this.moreInfo(d, tt));
+        extra.push(`<details class="sources"><summary>${esc(tt("sources"))} (${d.sources.length})</summary>${d.sources.map((s) => {
           const label = `[${s.n}] ${s.short_title}${s.section ? ", " + s.section : ""}${s.page ? ", p. " + s.page : ""}`;
           return s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(label)}</a>` : `<span>${esc(label)}</span>`;
-        }).join("")}</div>`);
+        }).join("")}</details>`);
       }
       if (d.disclaimer) extra.push(`<div class="disclaimer">${esc(d.disclaimer)}</div>`);
       if (d.notice) extra.push(`<div class="notice">${esc(d.notice)}</div>`);
@@ -496,6 +523,24 @@
       if (extra.length) html += `<div class="extra">${extra.join("")}</div>`;
       bubble.innerHTML = html;
       bubble.querySelectorAll(".feedback button").forEach((b) => b.addEventListener("click", () => this.feedback(d, +b.dataset.r, bubble)));
+    }
+
+    moreInfo(d, tt) {
+      const c = (this.config && this.config.contacts) || {};
+      const svc = ((this.config && this.config.online_services) || []).filter((o) => (o.topics || []).includes(d.category));
+      const tel = (v) => esc(String(v).replace(/[^\d+]/g, ""));
+      const row = (icon, label, value, href) => `<a class="mi" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>` +
+        `<span class="mi-ic">${icon}</span><span><small>${esc(label)}</small>${esc(value)}</span></a>`;
+      const rows = [
+        c.toll_free && row(ICON.phone, tt("tollFree"), c.toll_free, `tel:${tel(c.toll_free)}`),
+        c.phone && row(ICON.phone, tt("phone"), c.phone, `tel:${tel(c.phone)}`),
+        c.email && row(ICON.mail, tt("email"), c.email, `mailto:${esc(c.email)}`),
+        ...svc.map((o) => row(ICON.globe, `${tt("online")} · ${o.name}`, (o.descriptions && o.descriptions[d.language || this.lang]) || o.description || o.url, esc(o.url))),
+        c.website && row(ICON.globe, tt("website"), c.website.replace(/^https?:\/\//, ""), esc(c.website)),
+        c.address && `<div class="mi"><span class="mi-ic">${ICON.pin}</span><span><small>${esc(tt("office"))}</small>${esc(c.address)}</span></div>`,
+      ].filter(Boolean);
+      if (!rows.length) return "";
+      return `<details class="more"><summary>${ICON.info}${esc(tt("moreInfo"))}</summary><p>${esc(tt("moreIntro"))}</p>${rows.join("")}</details>`;
     }
 
     renderForm(f, lang) {

@@ -57,6 +57,24 @@ DEFAULTS: dict[str, Any] = {
         "website": "https://www.rmb.gov.rw",
         "source": "Lake Kivu Basin prospectus, p. 11",
     },
+    # Shown under "For more info" when an answer is about one of their topics (categories from the router).
+    # Source: rmb.gov.rw "Sites & Apps" page (web-sites-apps).
+    "online_services": [
+        {"name": "GIMCS online portal", "url": "https://gimcs.rmb.gov.rw",
+         "topics": ["licensing", "geology", "asm", "health_safety", "environment"],
+         "description": {
+             "en": "Apply online for mining and quarry licences, blasting-material recommendations and mineral sample permits.",
+             "fr": "Demandes en ligne de permis miniers et de carrière, de recommandations pour explosifs et de permis d'échantillons.",
+             "rw": "Saba kuri murandasi impushya z'ubucukuzi na kariyeri, ibyemezo by'ibiturika n'impushya z'ingero z'amabuye.",
+         }},
+        {"name": "MCIS portal", "url": "https://www.mcis.rmb.gov.rw",
+         "topics": ["mineral_trading", "taxation"],
+         "description": {
+             "en": "Apply online for Mineral Export Certificates and ICGLR certificates.",
+             "fr": "Demandes en ligne de certificats d'exportation de minerais et de certificats CIRGL.",
+             "rw": "Saba kuri murandasi ibyemezo byo kohereza amabuye mu mahanga n'ibyemezo bya ICGLR.",
+         }},
+    ],
     # Retrieval confidence floor (cosine similarity). Bounded to avoid misconfiguration.
     "min_vector_score": None,
 }

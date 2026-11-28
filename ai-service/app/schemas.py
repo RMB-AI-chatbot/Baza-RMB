@@ -98,3 +98,4 @@ class WidgetConfig(BaseModel):
     suggestions: list[str]
     languages: list[str]
     contacts: dict[str, Any]
+    online_services: list[dict[str, Any]] = []

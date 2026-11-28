@@ -144,6 +144,10 @@ async def widget_config(lang: str = "en"):
     return WidgetConfig(
         assistant_name=s["assistant_name"], enabled=bool(s["widget_enabled"]), welcome_message=welcome,
         suggestions=sugg, languages=get_settings().answer_languages, contacts=s["rmb_contacts"],
+        online_services=[{"name": o.get("name", ""), "url": o.get("url", ""), "topics": o.get("topics", []),
+                          "description": (o.get("description") or {}).get(lang) or (o.get("description") or {}).get("en", ""),
+                          "descriptions": o.get("description") or {}}  # all languages: the widget picks the answer's
+                         for o in (s.get("online_services") or []) if o.get("url")],
     )
 
 

@@ -142,8 +142,9 @@ questions:
     q: What is the current world price of coltan per kilogram?
     expect: {type: declines}
   - id: n05
+    # answered since the official FAQ document (where to apply: MCIS); processing time still needs RMB
     q: How do I get an ICGLR certificate for a mineral export?
-    expect: {type: not_covered}
+    expect: {type: answer, sources: [[rmb-official-faq, null], [web-sites-apps, null]]}
   - id: n06
     q: What VAT rate applies to mineral exports?
     expect: {type: not_covered}
@@ -373,3 +374,35 @@ questions:
   - id: geo01
     q: I need the geological map of Rutsiro district, please send it to me
     expect: {type: intent, intent: geodata_request, action: form}
+
+  # ------------------------------------------------------------ official FAQ document (rmb-official-faq)
+  - id: faq01
+    q: What is the difference between a mine and a quarry?
+    expect: {type: answer, sources: [[rmb-official-faq, null], [law-072-2024-mining-quarry, null]]}
+  - id: faq02
+    q: What does a service provider licence for mining cover?
+    expect: {type: answer, sources: [[rmb-official-faq, null]]}
+  - id: faq03
+    q: What do the green, yellow and red flags mean in mine inspections?
+    expect: {type: answer, sources: [[rmb-official-faq, null], [web-inspection, null]]}
+  - id: faq04
+    q: What are the 3Ts?
+    expect: {type: answer, sources: [[rmb-official-faq, null], [web-traceability, null]]}
+  - id: faq05
+    q: What is a tailings dam?
+    expect: {type: answer, sources: [[rmb-official-faq, null]]}
+  - id: faq06
+    q: How do I get a recommendation to use explosives in a quarry?
+    expect: {type: answer, sources: [[rmb-official-faq, null], [web-sites-apps, null]]}
+  - id: faq07
+    q: Qu'est-ce que le coltan ?
+    expect: {type: answer, lang: fr, sources: [[rmb-official-faq, null]]}
+  - id: faq08
+    q: Quels types de permis de carrière existent au Rwanda ?
+    expect: {type: answer, lang: fr, sources: [[rmb-official-faq, null], [law-072-2024-mining-quarry, art-28]]}
+  - id: faq09
+    q: Ni ubuhe bwoko bw'impushya z'ubucukuzi bw'amabuye y'agaciro buri mu Rwanda?
+    expect: {type: answer, lang: rw, sources: [[rmb-official-faq, null], [law-072-2024-mining-quarry, art-7]]}
+  - id: faq10
+    q: Ubucukuzi buciriritse (artisanal mining) ni iki, kandi koperative ishobora kubona uruhushya?
+    expect: {type: answer, lang: rw, sources: [[rmb-official-faq, null]]}
