@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RMB website (mock) with the baza-RMB assistant</title>
+<title>Rwanda Mines, Petroleum and Gas Board (RMB)</title>
+<link rel="icon" type="image/png" href="/widget/rmb-logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
   :root { --sky:#1a9ad6; --ink:#1d2733; --muted:#6b7785; --line:#e3e8ee; }
@@ -22,8 +23,8 @@
   .brand b { display:block; color:var(--sky); font-size:28px; letter-spacing:.5px; line-height:1; font-weight:800; }
   .brand small { display:block; font-size:11px; font-weight:600; color:#1d2b3a; line-height:1.2; max-width:150px; }
   nav.main { display:flex; gap:26px; font-size:13.5px; font-weight:700; letter-spacing:.02em; }
-  nav.main a { color:#1d2733; text-decoration:none; } nav.main a.on { color:var(--sky); }
-  .tools { margin-left:auto; display:flex; align-items:center; gap:18px; font-size:13px; font-weight:700; }
+  nav.main a { color:#1d2733; text-decoration:none; white-space:nowrap; } nav.main a.on { color:var(--sky); }
+  .tools { margin-left:auto; display:flex; align-items:center; gap:18px; font-size:13px; font-weight:700; white-space:nowrap; }
   .tools .social { display:flex; gap:12px; padding-left:16px; border-left:1px solid var(--line); color:#2a3440; }
   .hero { background: linear-gradient(120deg, #0c3e60 0%, #0c5a89 55%, #1a9ad6 100%); color:#fff; }
   .hero .in { max-width:1200px; margin:0 auto; padding:72px 24px; }
@@ -33,7 +34,7 @@
   .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:0 6px 20px rgba(15,40,60,.06); }
   .card h3 { margin:0 0 6px; font-size:16px; } .card p { margin:0; color:var(--muted); font-size:14px; }
   .mock { max-width:1200px; margin:0 auto 40px; padding:0 24px; color:var(--muted); font-size:12.5px; }
-  @media (max-width: 900px) { nav.main, .tools .social { display:none; } .hero h1 { font-size:28px; } }
+  @media (max-width: 1100px) { nav.main, .tools .social { display:none; } .hero h1 { font-size:28px; } }
 </style>
 </head>
 <body>
@@ -64,6 +65,6 @@
   <!-- Plain white page, as in the Figma "Side view": only the RMB header and the assistant. -->
 
   <!-- baza-RMB assistant: the only line the RMB website (TYPO3) needs -->
-  <script src="/widget/baza-widget.js?v=10" data-api-base="/api/v1" data-lang="en" defer></script>
+  <script src="/widget/baza-widget.js?v=12" data-api-base="/api/v1" data-lang="en" defer></script>
 </body>
 </html>

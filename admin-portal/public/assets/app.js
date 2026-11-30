@@ -343,12 +343,12 @@
   async function dashboard() {
     const [d, recent] = await Promise.all([api(`analytics/summary?days=${S.days}`), can("conversations") ? api(`conversations?limit=6&days=${S.days}`) : []]);
     const t = d.totals, topics = topicsPanel(d.by_category);
-    view().innerHTML = head("Dashboard", "Overview of RMB chatbot activity, multilingual inference telemetry, and concession inquiry insights.",
+    view().innerHTML = head("Dashboard", "Overview of the assistant's conversations, answers and topics in English, French and Kinyarwanda.",
       `${periodSelect()}${exportBtn()}`) +
       `<div class="cards">
-        ${stat("Total conversations", cnum(t.conversations), `<span>Answered worldwide · ${num(t.questions)} questions</span>`)}
+        ${stat("Total conversations", cnum(t.conversations), `<span>${num(t.questions)} questions asked</span>`)}
         ${stat("AI response rate", cpct(t.answer_rate), "<span>Answered from official documents</span>")}
-        ${stat("Average latency", csec(t.median_latency_ms), `<span>RAG vector lookup · 90% under ${secs(t.p90_latency_ms)}</span>`)}
+        ${stat("Average response time", csec(t.median_latency_ms), `<span>90% answered in under ${secs(t.p90_latency_ms)}</span>`)}
       </div>
       <div class="grid2">${trendPanel("trend", "Conversation &amp; Active User Trends", "Daily inquiry volume &amp; engagement across the selected period")}${topics.html}</div>
       ${can("conversations") ? `<div class="panel"><div class="panel-head"><div><h2 class="sm">Recent Conversations</h2><p class="sub">Incoming international inquiries and verified AI classifications</p></div>
@@ -381,11 +381,11 @@
         <span class="muted small filter-count">${T("{n} conversations", {n: num(list.length)})}</span></div>`;
     const totalTickets = d.by_category.reduce((a, b) => a + b.n, 0);
     const max = Math.max(1, ...d.by_category.map((c) => c.n));
-    view().innerHTML = head("All Conversations", "Cross-sector registry, automated AI categorization telemetry, and live inquiry records across all mining governance domains in Rwanda.",
+    view().innerHTML = head("All Conversations", "Every conversation with the assistant, sorted by topic automatically.",
       `${periodSelect()}${exportBtn()}`) +
       `<div class="cards">${stat("Total logged records", cnum(t.conversations), "<span>conversations</span>")}
-        ${stat("Autonomous resolution", cpct(t.answer_rate), `<span><b>${num(t.answered)}</b> Resolved</span>`)}
-        ${stat("Triage &amp; latency", csec(t.median_latency_ms), `<span>${t.median_latency_ms && t.median_latency_ms < 3000 ? "Ultra-fast" : "Median response"}</span>`)}</div>
+        ${stat("Answered by the assistant", cpct(t.answer_rate), `<span><b>${num(t.answered)}</b> answered</span>`)}
+        ${stat("Response time", csec(t.median_latency_ms), `<span>${t.median_latency_ms && t.median_latency_ms < 3000 ? "Ultra-fast" : "Median response"}</span>`)}</div>
       <div class="panel"><h2>Sector Demand &amp; AI Classification Telemetry</h2><p class="sub">Distribution of ${num(totalTickets)} tickets categorized across Rwandan mineral regulatory mandates.</p>
         <div class="tiles">${d.by_category.map((c, i) => `<div class="tile ${c.category === "complaints" ? "danger" : ""}" data-cat="${esc(c.category)}">
           <div class="h"><span>${esc(catLabel(c.category))}</span><span>${num(c.n)}</span></div><div class="d">${esc((CAT[c.category] || ["", ""])[1])}</div>
@@ -408,11 +408,11 @@
 
   // ---------------------------------------------------------------- Category pages (Figma: Mining Licenses, Investment, Complaints, Other)
   const PAGE_COPY = {
-    licensing: {title: "Mining Licenses & Concessions", sub: "Real-time AI inquiry telemetry, cadastre cross-verification, and complete applicant registry for artisanal, small-scale, and commercial exploitation licenses across Rwanda.",
+    licensing: {title: "Mining Licenses & Concessions", sub: "Questions about mining and quarry licences: types, applications, renewals, transfers and obligations.",
       chart: ["Concessions in time", "Monthly licence inquiries and how the assistant handled them."], table: ["Citizen & Investor License Requests Roster", "All incoming requests categorized under Mining Licenses, with the assistant's handling and live AI status."]},
-    investment: {title: "Mining Investment & Joint Ventures", sub: "Real-time telemetry on international capital commitments, mineral beneficiation incentives, RDB joint-venture agreements, and tax exemption inquiries across Rwanda's mining sector.",
+    investment: {title: "Mining Investment & Joint Ventures", sub: "Questions about investment opportunities, mineral processing, incentives and taxes in Rwanda's mining sector.",
       chart: ["Investments & funds-required inquires over years", "Inquiry intensity by month, compared year on year"], table: ["Investment inquires", "All incoming requests categorized under Investment, Petroleum & Gas and Geological data."]},
-    complaints: {title: "Citizen Complaints & Whistleblower Registry", sub: "Automated triage, urgency scoring, and inspector assignment for mine concession disputes, illegal extraction, and river siltation reports across Rwanda.",
+    complaints: {title: "Citizen Complaints & Reports", sub: "Complaints and reports received through the assistant (damage to land or property, illegal mining, pollution), with their urgency.",
       chart: ["Complaints-related inquiry rise across the years", "Inquiry intensity by month, compared year on year"], table: ["Complaints inquires", "Complaints and illegal-mining reports submitted through the assistant, with triage and contact details when given."]},
     other: {title: "Other Inquiries", sub: "Trade, taxation, environment, health & safety and general enquiries handled by the assistant.",
       chart: ["Inquiries in time", "Monthly volume of other enquiries"], table: ["Recent Conversations", "Incoming inquiries and verified AI classifications"]},
@@ -440,25 +440,25 @@
     // ---- cards
     let cards;
     if (P.id === "licensing") {
-      cards = stat("Total sector requests", cnum(TOT.conversations || 0), `<span>requested about mining.</span><span>${secs(latency)}</span>`) +
-        stat("AI first-contact resolution", cpct(answerRate), `<span>Avg Response Latency</span><span>${secs(latency)}</span>`) +
+      cards = stat("Conversations on this topic", cnum(TOT.conversations || 0), `<span>on this topic</span><span>${secs(latency)}</span>`) +
+        stat("Answered from official documents", cpct(answerRate), `<span>Average response time</span><span>${secs(latency)}</span>`) +
         stat("High-risk inquiries", cnum((TOT.not_covered || 0) + (TOT.handovers || 0) + (TOT.emergencies || 0)), "<span>Flagged</span>");
     } else if (P.id === "investment") {
       const meetings = can("cases_read") ? (await api("cases?relevance=all&limit=200")).filter((c) => c.type === "meeting_request" || c.type === "geodata_request").length : null;
-      cards = stat("Prospective deals", cnum(TOT.conversations || 0), "<span>Inquiries Logged</span>") +
-        stat("Answered from official documents", cpct(answerRate), "<span>RMB &amp; RDB investment prospectuses</span>") +
+      cards = stat("Investment questions", cnum(TOT.conversations || 0), "<span>conversations</span>") +
+        stat("Answered from official documents", cpct(answerRate), "<span>RMB investment prospectuses and laws</span>") +
         stat("Meeting &amp; data requests", meetings == null ? "–" : cnum(meetings), "<span>Investor follow-ups</span>");
     } else if (P.id === "complaints") {
       const urgent = casesList.filter((c) => c.triage_priority === "urgent").length;
       const done = casesList.filter((c) => c.status === "resolved" || c.status === "closed");
       const hrs = done.length ? done.reduce((a, c) => a + (new Date(c.updated_at) - new Date(c.created_at)), 0) / done.length / 36e5 : null;
       cards = stat("Total reported complaints", cnum(casesList.length), "<span>Inquiries</span>") +
-        stat("Urgent escalations", cnum(urgent), "<span>Automated triage &amp; officer notified</span>") +
+        stat("Urgent escalations", cnum(urgent), "<span>Marked urgent by the assistant</span>") +
         stat("Turnaround response", hrs == null ? "–" : cnum(Math.round(hrs), "h"), "<span>Average time to resolution</span>");
     } else {
       cards = stat("Total logged records", cnum(TOT.conversations || 0), "<span>conversations</span>") +
-        stat("Autonomous resolution", cpct(answerRate), `<span><b>${num(TOT.answered || 0)}</b> Resolved</span>`) +
-        stat("Triage &amp; latency", csec(latency), "<span>Median response</span>");
+        stat("Answered by the assistant", cpct(answerRate), `<span><b>${num(TOT.answered || 0)}</b> answered</span>`) +
+        stat("Response time", csec(latency), "<span>Median response</span>");
     }
 
     // ---- chart block
@@ -737,11 +737,11 @@
     const page = +(params.page || 0), size = 6;
     const d = await api("documents");
     const s = d.summary, docs = d.documents.slice().reverse(), rows = docs.slice(page * size, page * size + size);
-    view().innerHTML = head("AI Knowledge Base & RAG Vector Index", "Central vector index for Rwanda Mines, Petroleum and Gas Board statutes, gazettes, prospectuses and staff answers. Real-time document decomposition and embedding.",
+    view().innerHTML = head("AI Knowledge Base", "The official documents the assistant answers from: laws, gazettes, prospectuses, RMB web pages and the FAQ answers. Each document is split into passages and indexed when it is uploaded.",
       can("documents_write") ? `<button class="btn primary" id="toUpload">${ic("plus", 16, 2)} Upload Official Document</button>` : "") +
-      `<div class="cards four">${stat("Knowledge volume", `${cnum(s.documents)} docs`, `<span>Official gazettes &amp; decrees</span><b>${num(s.active)} active</b>`)}
+      `<div class="cards four">${stat("Knowledge volume", `${cnum(s.documents)} docs`, `<span>Laws, prospectuses, web pages &amp; FAQ</span><b>${num(s.active)} active</b>`)}
         ${stat("Indexed vectors", `${cnum(s.indexed_chunks)}`, "<span>Passages · EN / FR / RW</span>")}
-        ${stat("Embedding queue", `${cnum(s.processing)} files`, "<span>Tokenization active</span>")}
+        ${stat("Embedding queue", `${cnum(s.processing)} files`, "<span>Being processed</span>")}
         ${stat("Requires review", `${cnum(s.needs_review)} docs`, `<span>OCR / review flags</span><b>${num(s.review_overdue)} overdue</b>`)}</div>
       ${can("documents_write") ? `<div class="upload" id="drop"><div class="cloud">${ic("cloud-arrow-up", 30)}</div>
         <h3>Upload Official RMB Document.</h3><div class="types"><span>${ic("document-text", 14)} PDF (Scanned OCR &amp; Native)</span></div>
@@ -822,11 +822,11 @@
     view().innerHTML = head("Intelligence & Regulatory Analytics", "Real-time systemic oversight, investor inquiries, and algorithmic regulatory confidence.",
       `<div class="seg" id="chips">${[[7, "7D"], [30, "30D"], [90, "3M"], [180, "6M"], [365, "Custom"]].map(([n, l]) => `<button data-d="${n}" class="${S.days === n ? "on" : ""}">${l}</button>`).join("")}</div>
        ${exportBtn()}`) +
-      `<div class="cards">${stat("Total global inquiries", cnum(t.questions), `<span>${num(t.conversations)} conversations</span>`)}
+      `<div class="cards">${stat("Total questions", cnum(t.questions), `<span>${num(t.conversations)} conversations</span>`)}
         ${stat("User satisfaction", fb ? cnum(Math.round((100 * t.thumbs_up) / fb), "%") : "–",
           fb ? `<span>${T("{n} ratings", {n: num(fb)})}: <b class="pos">${T("{n} helpful", {n: num(t.thumbs_up)})}</b> · <b class="neg">${T("{n} not helpful", {n: num(t.thumbs_down)})}</b></span>`
              : `<span>${T("No ratings yet")}</span>`)}
-        ${stat("Gazette law alignment", cpct(t.answer_rate), "<span>Queries answered from official gazettes &amp; documents</span>")}</div>
+        ${stat("Answered from documents", cpct(t.answer_rate), "<span>Questions answered from the official documents</span>")}</div>
       <div class="grid2">${trendPanel("trend2", "Conversation Volume &amp; Intent Trajectory", "Temporal distribution of inquiries over the selected period", ["Conversations", "Questions"])}${topics.html}</div>
       <div class="grid-half"><div class="panel"><h2 class="sm">Most Cited Official Documents</h2><p class="sub">Which documents the assistant's answers rely on</p>
           ${d.top_documents.length ? `<div class="table-wrap"><table><thead><tr><th>Document</th><th style="text-align:right">Citations</th><th style="text-align:right">Share</th></tr></thead><tbody>${(() => { const tot = d.top_documents.reduce((a, x) => a + x.citations, 0) || 1; return d.top_documents.map((x) =>
@@ -860,7 +860,7 @@
       `<button class="btn primary" id="add">${ic("user-plus", 16)} Add Staff Account</button>`) +
       `<div class="cards">${stat("Directory scope", cnum(active), '<span style="color:var(--brand);font-weight:600">Active accounts</span>')}
         ${stat("Two-factor sign-in", cnum(with2fa), `<span>of ${active} active accounts${d.require_2fa ? " · required" : ""}</span>`)}
-        ${stat("Session integrity", cnum(today), "<span>Logged In Today</span>")}</div>
+        ${stat("Staff sign-ins", cnum(today), "<span>Logged In Today</span>")}</div>
       <div class="panel"><h2>RMB Administrative Staff Directory</h2><p class="sub">Click an account to change its role, reset its password or two-factor sign-in, or deactivate it.</p>
         <div class="table-wrap"><table><thead><tr><th>Staff member</th><th>Email address</th><th>Assigned role</th><th>Two-factor</th><th>Date added</th><th>Last login</th><th></th></tr></thead><tbody>
         ${d.users.map((u, i) => `<tr class="click" data-user="${u.id}" style="${u.active ? "" : "opacity:.55;"}animation-delay:${i * .04}s">
@@ -1062,7 +1062,7 @@
           <h3 style="font-size:14px;margin:20px 0 10px">RMB contacts</h3>
           <div class="row2">${["email", "phone", "toll_free", "website"].map((k) => `<label class="field"><span>${k.replace("_", " ").replace(/^./, (m) => m.toUpperCase())}</span><input data-contact="${k}" value="${esc((s.rmb_contacts || {})[k] || "")}" ${dis}></label>`).join("")}</div>
           <label class="field"><span>Address</span><input data-contact="address" value="${esc((s.rmb_contacts || {}).address || "")}" ${dis}></label></div>
-        <div class="panel"><h2 class="sm">Section D: Security &amp; Audit</h2><p class="sub">Statutory data governance and access control</p>
+        <div class="panel"><h2 class="sm">Section D: Security &amp; Audit</h2><p class="sub">Data protection and access control</p>
           <div class="toggle"><div><b>Session Inactivity Timeout</b><div class="muted">Forces re-authentication</div></div><b>${S.me.session_minutes} minutes inactivity</b></div>
           <div class="toggle"><div><b>Two-Factor Authentication (2FA)</b><div class="muted">Authenticator app code (Google Authenticator, Microsoft Authenticator, Authy) after the password</div></div>${S.me.require_2fa ? '<span class="pill green">REQUIRED FOR ALL STAFF</span>' : '<span class="pill amber">OPTIONAL</span>'}</div>
           <div class="toggle"><div><b>Login protection</b><div class="muted">Lockout after 5 failed attempts in 15 minutes</div></div><span class="pill green">ACTIVE</span></div>

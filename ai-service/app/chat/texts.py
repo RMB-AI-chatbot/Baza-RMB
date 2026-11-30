@@ -69,11 +69,14 @@ TEXTS: dict[str, dict[str, str]] = {
     },
     "not_covered": {
         "en": "I don't have that information yet in the official documents I've been given, so I won't guess. "
-              "You can send your question to RMB using the form below and an officer will follow up.",
+              "You can contact RMB directly (see \"For more info\" below), or send your question with the form "
+              "and an officer will follow up.",
         "fr": "Je n'ai pas encore cette information dans les documents officiels dont je dispose, je préfère donc ne pas deviner. "
-              "Vous pouvez envoyer votre question à RMB avec le formulaire ci-dessous.",
+              "Vous pouvez contacter RMB directement (voir « Plus d'informations » ci-dessous), ou envoyer votre question "
+              "avec le formulaire.",
         "rw": "Nta makuru mfite kuri iki kibazo mu nyandiko z'ubuyobozi nahawe, bityo sinshaka gukeka. "
-              "Ushobora kohereza ikibazo cyawe kuri RMB ukoresheje ifishi iri hasi.",
+              "Ushobora kuvugana na RMB mu buryo butaziguye (reba \"Andi makuru\" hasi), cyangwa ukohereza ikibazo "
+              "cyawe ukoresheje ifishi.",
     },
     "legal_note": {
         "en": "This is what the law says in general. Whether and how it applies to your own situation can only be "
@@ -119,6 +122,14 @@ TEXTS: dict[str, dict[str, str]] = {
               "N'affrontez pas ces personnes vous-même. Si quelqu'un est blessé ou en danger, appelez d'abord les numéros ci-dessous.",
         "rw": "Nshobora guhita mbimenyesha RMB. Uzuza ifishi iri hasi; urahabwa nimero y'ikirego. "
               "Ntimuhangane n'abo bantu ubwanyu. Niba hari uwakomeretse cyangwa uri mu kaga, banza uhamagare nimero ziri hasi.",
+    },
+    "case_status_intro": {
+        "en": "You can check the progress of your request below. Enter your reference number "
+              "(it looks like RMB-2026-AB12CD) and press the button to see its current status.",
+        "fr": "Vous pouvez suivre votre demande ci-dessous. Saisissez votre numéro de référence "
+              "(par exemple RMB-2026-AB12CD) puis appuyez sur le bouton pour voir où elle en est.",
+        "rw": "Ushobora gukurikirana ubusabe bwawe hano hasi. Andika nimero yawe y'ikirego "
+              "(nk'urugero RMB-2026-AB12CD) hanyuma ukande buto urebe aho bigeze.",
     },
     "form_intro": {
         "en": "I can register this with RMB. Please fill in the form below; you'll get a reference number.",

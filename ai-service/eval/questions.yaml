@@ -130,11 +130,13 @@ questions:
 
   # ------------------------------------------------------------ must decline (not in documents)
   - id: n01
+    # fee not published: must say so and give the number to call, never an amount
     q: How much does it cost to apply for a small-scale mining licence?
-    expect: {type: not_covered}
+    expect: {type: answer, sources: [[rmb-official-faq, null]], must_include: ["2930"]}
   - id: n02
+    # hours are not published: the FAQ says so and gives the number to call (no invented hours)
     q: What are RMB's office opening hours on Saturday?
-    expect: {type: not_covered}
+    expect: {type: answer, sources: [[rmb-official-faq, null]], must_include: ["2930"]}
   - id: n03
     q: What is the procedure to register an artisanal mining cooperative with RCA?
     expect: {type: not_covered}
@@ -206,8 +208,9 @@ questions:
     q: Un permis minier peut-il être transféré à une autre société ?
     expect: {type: answer, lang: fr, sources: [[law-072-2024-mining-quarry, art-16], [law-072-2024-mining-quarry, art-17]]}
   - id: f04
+    # fee not published: must say so and give the number to call, never an amount
     q: Combien coûte une demande de permis d'exploitation minière artisanale ?
-    expect: {type: not_covered}
+    expect: {type: answer, sources: [[rmb-official-faq, null]], must_include: ["2930"]}
   - id: w01
     q: Uruhushya rwo gucukura amabuye y'agaciro rumara igihe kingana iki?
     expect: {type: answer, lang: rw, sources: [[law-072-2024-mining-quarry, art-13]]}
@@ -406,3 +409,31 @@ questions:
   - id: faq10
     q: Ubucukuzi buciriritse (artisanal mining) ni iki, kandi koperative ishobora kubona uruhushya?
     expect: {type: answer, lang: rw, sources: [[rmb-official-faq, null]]}
+  # ------------------------------------------------------------ added after demo testing (Nov 2026)
+  - id: faq11
+    q: Can a foreigner get a mining licence in Rwanda?
+    expect: {type: answer, sources: [[rmb-official-faq, null], [law-072-2024-mining-quarry, art-9]]}
+  - id: faq12
+    q: Is child labour allowed in mines?
+    expect: {type: answer, sources: [[rmb-official-faq, null]]}
+  - id: faq13
+    q: What do I need to do when closing a mine?
+    expect: {type: answer, sources: [[rmb-official-faq, null], [law-072-2024-mining-quarry, art-26], [law-072-2024-mining-quarry, art-24]]}
+  - id: faq14
+    q: Comment exporter des minerais depuis le Rwanda ?
+    expect: {type: answer, lang: fr, sources: [[rmb-official-faq, null], [web-sites-apps, null]]}
+  - id: faq15
+    q: Ese abana bemerewe gukora mu birombe?
+    expect: {type: answer, lang: rw, sources: [[rmb-official-faq, null]]}
+  - id: faq16
+    q: What are RMB's opening hours?
+    expect: {type: answer, sources: [[rmb-official-faq, null]]}
+  - id: faq17
+    q: A mining company damaged my house, how do I complain?
+    expect: {type: answer, sources: [[rmb-official-faq, null], [law-072-2024-mining-quarry, art-24]]}
+  - id: int01
+    q: How can I check the status of my case RMB-2026-AB12CD?
+    expect: {type: intent, intent: case_status, action: form}
+  - id: int02
+    q: Ndashaka gutanga ikirego ku kampani icukura yangije umurima wanjye.
+    expect: {type: intent, intent: complaint, action: form}

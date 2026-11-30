@@ -167,3 +167,25 @@ def test_triage_rules_without_model():
     assert (urgent.relevance, urgent.priority) == ("relevant", "urgent")
     normal = rule_based("description: the company has not paid compensation for my land")
     assert (normal.relevance, normal.priority) == ("unclear", "normal")  # a human decides
+
+
+def test_citations_are_renumbered_in_order_of_appearance():
+    from types import SimpleNamespace
+
+    from app.chat.service import _renumber_citations
+
+    def chunk(doc, sec):
+        return SimpleNamespace(citation=lambda: {"document_id": doc, "section": sec})
+
+    chunks = [chunk("law", "Article 1"), chunk("faq", "FAQ #2"), chunk("law", "Article 9"), chunk("faq", "FAQ #2")]
+    text, sources = _renumber_citations("Apply online [3]. Fees are set by RMB [2][4][9].", chunks)
+    assert text == "Apply online [1]. Fees are set by RMB [2]."
+    assert [(s["n"], s["section"]) for s in sources] == [(1, "Article 9"), (2, "FAQ #2")]
+
+
+def test_kinyarwanda_gas_term_is_corrected():
+    from app.chat.service import _fix_rw_terms
+
+    assert _fix_rw_terms("amabuye, peteroli n’umwuka w’ikirere.") == "amabuye, peteroli na gaze."
+    assert _fix_rw_terms("Peteroli n'umwuka") == "Peteroli na gaze"
+    assert _fix_rw_terms("umwuka mwiza mu kirombe") == "umwuka mwiza mu kirombe"  # air (ventilation) is left alone

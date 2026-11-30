@@ -36,7 +36,7 @@
       emergency: "Emergency contacts", example: "example", error: "The assistant is unavailable right now. Please try again later, or contact RMB:",
       status: {new: "Received", assigned: "Assigned to an officer", in_progress: "In progress", waiting_for_user: "Waiting for your reply",
                resolved: "Resolved", closed: "Closed"},
-      statusLine: "Status", routed: "Handled by", tooLong: "Your message is too long (2000 characters maximum).",
+      statusLine: "Status", routed: "Handled by", notFound: "No request was found with this reference number. Please check it and try again.", registered: "Your request has been registered and sent to RMB. Keep this reference number to check its status:", tooLong: "Your message is too long (2000 characters maximum).",
     },
     fr: {
       org: "Office rwandais des mines, du pétrole et du gaz", sub: "Assistant IA", ask: "Voici quelques questions que vous pouvez me poser :",
@@ -50,7 +50,7 @@
       emergency: "Contacts d'urgence", example: "exemple", error: "L'assistant est indisponible pour le moment. Réessayez plus tard ou contactez RMB :",
       status: {new: "Reçue", assigned: "Attribuée à un agent", in_progress: "En cours", waiting_for_user: "En attente de votre réponse",
                resolved: "Résolue", closed: "Clôturée"},
-      statusLine: "État", routed: "Traitée par", tooLong: "Votre message est trop long (2000 caractères maximum).",
+      statusLine: "État", routed: "Traitée par", notFound: "Aucune demande ne correspond à ce numéro de référence. Vérifiez-le et réessayez.", registered: "Votre demande a été enregistrée et transmise à RMB. Gardez ce numéro de référence pour suivre son état :", tooLong: "Votre message est trop long (2000 caractères maximum).",
     },
     rw: {
       org: "Urwego rw'Igihugu rushinzwe Mine, Peteroli na Gaz", sub: "Umufasha wa AI", ask: "Dore ibyo ushobora kumbaza:",
@@ -64,7 +64,7 @@
       emergency: "Nimero z'ubutabazi", example: "urugero", error: "Umufasha ntaboneka ubu. Ongera ugerageze nyuma cyangwa uvugane na RMB:",
       status: {new: "Byakiriwe", assigned: "Byahawe umukozi", in_progress: "Birimo gukorwa", waiting_for_user: "Turategereje igisubizo cyawe",
                resolved: "Byakemutse", closed: "Byarangiye"},
-      statusLine: "Aho bigeze", routed: "Bikurikiranwa na", tooLong: "Ubutumwa bwawe ni burebure cyane (inyuguti 2000 ntarengwa).",
+      statusLine: "Aho bigeze", routed: "Bikurikiranwa na", notFound: "Nta busabe bubonetse bufite iyi nimero. Yigenzure wongere ugerageze.", registered: "Ubusabe bwawe bwanditswe kandi bwoherejwe kuri RMB. Bika iyi nimero kugira ngo ukurikirane aho bugeze:", tooLong: "Ubutumwa bwawe ni burebure cyane (inyuguti 2000 ntarengwa).",
     },
   };
   const LANG_NAMES = {en: "English", fr: "Français", rw: "Kinyarwanda"};
@@ -311,6 +311,7 @@
     .panel:not([hidden]) ~ .launcher { display: none; }
     .hello { right: 76px; bottom: 20px; }
     .hbtn.closeb { display: inline-flex; }
+    .titles b { font-size: 15px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   }`;
 
   // ------------------------------------------------------------------ component
@@ -505,6 +506,8 @@
           `<a href="tel:${esc(String(c.value).replace(/[^\d+]/g, ""))}">${ICON.phone}<span>${esc(c.value)}<small>${esc(c.label)}${c.placeholder ? "" : ""}</small></span></a>`).join("")}</div>`;
       }
       const extra = [];
+      // No answer in the documents: still give the person someone to call.
+      if (d.action === "not_covered" && !d.pending) extra.push(this.moreInfo(d, tt));
       if (d.sources && d.sources.length && !d.pending) {
         // "For more info": people to call or write to (and the right online service), rather than a document link.
         extra.push(this.moreInfo(d, tt));
@@ -556,7 +559,7 @@
         return `<label class="${x.contact ? "contact" : ""}">${esc(x.label)}${req}${input}</label>`;
       };
       form.innerHTML = `<h4>${esc(f.title)}</h4>${f.confidential ? `<div class="conf">${esc(tt("confidential"))}</div>` : ""}
-        ${f.anonymous_allowed ? `<label class="check"><input type="checkbox" name="__anon" ${f.anonymous_default ? "checked" : ""}> ${esc(tt("anonymous"))}</label>` : ""}
+        ${f.anonymous_allowed && !f.lookup ? `<label class="check"><input type="checkbox" name="__anon" ${f.anonymous_default ? "checked" : ""}> ${esc(tt("anonymous"))}</label>` : ""}
         ${f.fields.map(field).join("")}
         <button class="btn" type="submit">${esc(f.lookup ? tt("check") : tt("submit"))}</button><div class="result" aria-live="polite"></div>`;
       const anon = form.querySelector("[name=__anon]");
@@ -567,7 +570,7 @@
     }
 
     async submitForm(f, form, lang) {
-      const tt = (k) => tt(k, lang);
+      const tt = (k) => this.t(k, lang);
       const out = form.querySelector(".result"), btn = form.querySelector(".btn");
       const anon = !!(form.querySelector("[name=__anon]") || {}).checked;
       const fields = {};
@@ -586,14 +589,14 @@
           r = await fetch(`${CFG.apiBase}/cases/${encodeURIComponent((fields.reference || "").toUpperCase())}`);
           j = await r.json().catch(() => ({}));
           out.innerHTML = r.ok ? `${esc(tt("statusLine"))}: <b>${esc(tt("status")[j.status] || j.status)}</b><br>${esc(tt("routed"))}: ${esc(j.routed_to)}`
-                               : `<span class="err">${esc(j.detail || "Error")}</span>`;
+                               : `<span class="err">${esc((r.status === 404 || r.status === 422) ? tt("notFound") : (typeof j.detail === "string" ? j.detail : tt("error")))}</span>`;
         } else {
           r = await fetch(`${CFG.apiBase}/cases`, {method: "POST", headers: {"Content-Type": "application/json"},
             body: JSON.stringify({session_id: this.state.sessionId, type: f.type, fields, anonymous: anon})});
           j = await r.json().catch(() => ({}));
           if (r.ok) {
             form.querySelectorAll("input,textarea").forEach((el) => { el.disabled = true; });
-            out.innerHTML = `${esc(j.message)}<div class="ref"><span>${esc(j.reference_number)}</span><button type="button">${esc(tt("copy"))}</button></div>`;
+            out.innerHTML = `${esc(tt("registered"))}<div class="ref"><span>${esc(j.reference_number)}</span><button type="button">${esc(tt("copy"))}</button></div>`;
             out.querySelector(".ref button").addEventListener("click", (e) => {
               navigator.clipboard && navigator.clipboard.writeText(j.reference_number);
               e.target.textContent = tt("copied");

@@ -59,15 +59,18 @@ drafts:
       - Cancellation: possible for the faults in Article 53 (not starting operations on time, not paying, not respecting licence conditions, transferring the licence illegally). After cancellation, the holder has 90 days to rehabilitate the site where necessary, clear liabilities and finish any other activity RMB indicates (Article 37(2)).
       An inspector may also suspend operations immediately when they endanger people's health and safety (Article 42).
 
-  - question: What must a mining company do when it stops mining or gives up its licence area?
+  - question: How do I close a mine, and what must a company do when it stops mining or gives up its licence area?
     category: environment
     owner: Mining Operations and Environment
     answer: |
       Under Law n° 072/2024:
-      - Give RMB at least 90 days' notice, provide a map with the coordinates of the area and detailed activity reports (Article 26(1)).
+      - Tell RMB in advance: one year before closing a mine for good, six months before suspending operations for a time, and three months before reducing operations (Article 24(1)(h)).
+      - To give up all or part of the licence area, give RMB at least 90 days' notice, provide a map with the coordinates of the area and detailed activity reports (Article 26(1)).
       - Submit a tax clearance certificate, a document from the district labour inspectorate showing no liabilities to employees, and a rehabilitation certificate (Article 26(2)).
       - Rehabilitate the site: fill boreholes and excavations, plant trees, remove buildings and level the land, based on the environmental impact assessment (Article 39).
       - Every licence holder must have a rehabilitation plan with a budget (Article 40) and provide a rehabilitation guarantee (Article 41). The holder stays responsible for the environment until a final rehabilitation certificate is issued (Article 40(2)).
+      - Failing to rehabilitate a mining site is a fault with an administrative fine of FRW 5,000,000 to 10,000,000, and the holder is ordered to restore the site (Article 55).
+      For the steps for your licence, contact RMB: toll-free 2930 or info@rmb.gov.rw.
 
   - question: Minerals were found on my land. What are my rights as the landowner?
     category: licensing
@@ -406,6 +409,60 @@ drafts:
       - gold: zahabu / or
       - royalty (tax on minerals): umusoro ku mabuye y'agaciro / redevance minière
 
+  # ---------------------------------------------------------------------------------------------
+  # Questions from demo testing that the documents did not answer well (November 2026)
+  # ---------------------------------------------------------------------------------------------
+  - question: What are RMB's office opening hours?
+    category: general
+    owner: RMB Communications
+    answer: |
+      RMB's office opening hours are not published in the documents I use, so please call the toll-free line 2930 (free) or +250 788 386 220 before you visit, or write to info@rmb.gov.rw.
+      The office is at KN 3 Avenue, Nyarugenge, Kigali (P.O. Box 937).
+      Many services do not need a visit: licence applications are made online on the GIMCS portal (gimcs.rmb.gov.rw), mineral export and ICGLR certificates on the MCIS portal (www.mcis.rmb.gov.rw), and you can send a question, complaint or report to RMB through this assistant at any time.
+
+  - question: Can a foreigner or a foreign company get a mining licence in Rwanda?
+    category: investment
+    owner: Licensing
+    answer: |
+      Law n° 072/2024 on mining and quarry operations does not reserve mining licences for Rwandan citizens: an applicant addresses the application to RMB through the One Stop Center (Article 9), and RMB grants licences on the recommendation of its assessment committee (Article 11).
+      Licence holders, including foreign-owned ones, must give preference to Rwandan contractors, Rwandan materials and services when they are competitive (Article 72).
+      RMB invites foreign investment: its investment prospectuses present opportunities in exploration, mining, mineral processing and, for petroleum in the Lake Kivu Basin, state that 100% foreign ownership is permitted.
+      Investors usually register a company in Rwanda with the Rwanda Development Board (RDB). For the conditions that apply to a specific licence type, contact RMB: toll-free 2930 or info@rmb.gov.rw.
+
+  - question: Is child labour allowed in mines and quarries?
+    category: health_safety
+    owner: Mining Operations and Environment
+    answer: |
+      No. Rwanda's labour law (Law n° 66/2018 regulating labour in Rwanda) does not allow a child under 16 to be employed in any enterprise, even as an apprentice, and young people under 18 may not do dangerous work. Work in mines and quarries is classified among the worst forms of child labour, so children must not work in mining or quarry sites.
+      Mining law also requires every licence holder to recruit and manage workers according to the labour law and to meet health and safety standards (Law n° 072/2024, Article 24).
+      To report children working at a mine or quarry, call RMB's toll-free line 2930, write to info@rmb.gov.rw, or tell this assistant "I want to report illegal mining". If a child is in danger right now, call 112.
+
+  - question: How do I export minerals from Rwanda?
+    category: mineral_trading
+    owner: Mineral Certification
+    answer: |
+      1. Hold the right licence: only holders of a mineral trading licence, a mining licence or a smelting/processing company may buy, keep and sell minerals (Law n° 072/2024, Articles 7 and 20).
+      2. Have the minerals analysed: RMB's laboratory carries out the chemical analysis of minerals to be exported.
+      3. Apply online on RMB's MCIS portal (www.mcis.rmb.gov.rw) for a Mineral Export Certificate and, for tin, tantalum, tungsten and gold, the ICGLR certificate that shows the minerals are conflict-free.
+      4. Pay the taxes: the mining royalty, and for minerals exported in raw form the export tax (for example 2% of the norm value for base metals and 0.5% for gold), declared and paid before export (Law n° 056/2024, Articles 5 and 10).
+      Minerals must also carry traceability tags and logbooks from the mine. For fees and processing times, call RMB's toll-free line 2930 or write to info@rmb.gov.rw.
+
+  - question: How can I check the status of my complaint, report or request to RMB?
+    category: general
+    owner: RMB Communications
+    answer: |
+      When you send a complaint, report or request through this assistant you receive a reference number such as RMB-2026-AB12CD.
+      To check its progress, tell the assistant "check my case" and enter your reference number: it shows the current status (for example received, assigned to an officer, in progress or resolved).
+      You can also call RMB's toll-free line 2930 or write to info@rmb.gov.rw and give your reference number.
+
+  - question: How do I complain about damage caused by a mining or quarry company (to my land, house, crops or water)?
+    category: complaints
+    owner: Mining Operations and Environment
+    answer: |
+      Tell this assistant "I want to file a complaint" and fill in the short form: say where it happened, what was damaged, the company if you know it, and when. You receive a reference number to follow up, and an RMB officer handles the case. You can also call the toll-free line 2930 or write to info@rmb.gov.rw.
+      Under Law n° 072/2024, a licence holder must pay fair compensation for damage to land and other property caused by its operations (Article 24) and must compensate the landowner before starting to mine (Article 4). A company that causes damage to infrastructure or community property can be ordered to repair it or pay compensation (Articles 55 and 60).
+      If anyone is in danger right now (collapse, flooding, landslide, injury), call 112 first.
+
 needs_rmb:
   # Expected questions (from testing and from the knowledge gaps) that none of the documents answer.
   # RMB should write an official answer for each, or provide the document that contains it.
@@ -415,5 +472,5 @@ needs_rmb:
   - How long it takes to obtain an ICGLR certificate on MCIS (where to apply is answered).
   - How an artisanal mining cooperative registers (with RCA) and then obtains a licence.
   - Whether VAT applies to mineral exports (Rwanda Revenue Authority matter).
-  - Whether foreign investors or companies can hold each type of licence, and any conditions.
+  - Any conditions for foreign investors or companies on specific licence types (the general position is answered).
   - How long RMB takes to respond to a new licence application.

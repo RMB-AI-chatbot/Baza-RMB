@@ -48,6 +48,7 @@ _CITE_RE = re.compile(r"\[(\d{1,2})\]")
 _HOW_ARE_YOU = re.compile(r"\b(how are (you|u)|how r u|how's it going|how do you do|ça va|comment (vas-tu|allez-vous)|"
                           r"amakuru|bite|mumeze mute|umeze ute)\b", re.IGNORECASE)
 REGULATORY_TYPES = {"law", "regulation"}
+_CASE_REF = re.compile(r"\bRMB-\d{4}-[A-Z0-9]{4,8}\b", re.IGNORECASE)  # case reference, e.g. RMB-2026-AB12CD
 
 
 @dataclass
@@ -122,6 +123,39 @@ def _sources_for(chunks, cited: set[int]) -> list[dict]:
     return out
 
 
+_RW_GAS = re.compile(r"\b(peteroli)\s+n[’']\s*umwuka(?:\s+w[’']\s*ikirere)?", re.IGNORECASE)
+
+
+def _fix_rw_terms(text: str) -> str:
+    """Kinyarwanda: "petroleum and gas" is "peteroli na gaze"; models often write "umwuka (w'ikirere)" (= air)."""
+    return _RW_GAS.sub(lambda m: f"{m.group(1)} na gaze", text)
+
+
+def _renumber_citations(answer: str, chunks) -> tuple[str, list[dict]]:
+    """Number the cited sources 1, 2, 3 ... in the order they first appear in the answer.
+
+    Two passages of the same section become one source, and citations to passages that were
+    not retrieved are dropped, so the answer never shows [3][5] next to a list without [1].
+    """
+    mapping: dict[int, int] = {}
+    by_key: dict[tuple, int] = {}
+    sources: list[dict] = []
+    for m in _CITE_RE.finditer(answer):
+        old = int(m.group(1))
+        if old in mapping or not 0 < old <= len(chunks):
+            continue
+        cit = chunks[old - 1].citation()
+        key = (cit["document_id"], cit["section"])
+        if key not in by_key:
+            cit["n"] = len(sources) + 1
+            sources.append(cit)
+            by_key[key] = cit["n"]
+        mapping[old] = by_key[key]
+    text = _CITE_RE.sub(lambda m: f"[{mapping[int(m.group(1))]}]" if int(m.group(1)) in mapping else "", answer)
+    text = re.sub(r"(\[\d+\])(?:\s*\1)+", r"\1", text)  # "[1][1]" -> "[1]"
+    return text, sources
+
+
 class ChatService:
     def __init__(self):
         self.s = get_settings()
@@ -178,9 +212,13 @@ class ChatService:
         if route.intent in forms.INTENT_TO_FORM:
             form_type = forms.INTENT_TO_FORM[route.intent]
             prefill = {"description": message} if form_type in ("grievance", "illegal_mining_report") else {}
+            if form_type == "case_status":
+                ref = _CASE_REF.search(message)
+                prefill = {"reference": ref.group(0).upper()} if ref else {}
             result.action, result.form = "form", forms.form_payload(form_type, prefill, ans_lang)
-            result.answer = t("form_intro", ans_lang)
-            if mentions_urgency(message):
+            # A status check is not a new request: no "you'll get a reference number".
+            result.answer = t("case_status_intro" if form_type == "case_status" else "form_intro", ans_lang)
+            if form_type != "case_status" and mentions_urgency(message):
                 # "Emergency! someone is mining in my field": the report form, plus the numbers
                 # in case anyone is in danger.
                 result.answer = t("form_intro_urgent", ans_lang)
@@ -302,8 +340,13 @@ class ChatService:
         cited = {int(n) for n in _CITE_RE.findall(answer) if 0 < int(n) <= len(res.chunks)}
         if not cited:
             log.warning("answer without citations (session %s)", sid)
+        if ans_lang == "rw":
+            answer = _fix_rw_terms(answer)
+        if cited:
+            answer, result.sources = _renumber_citations(answer, res.chunks)
+        else:
+            result.sources = _sources_for(res.chunks[:2], set())
         result.answer = answer
-        result.sources = _sources_for(res.chunks, cited) if cited else _sources_for(res.chunks[:2], set())
         cited_chunks = [res.chunks[i - 1] for i in cited] if cited else res.chunks[:2]
         if any(c.doc_type in REGULATORY_TYPES for c in cited_chunks):
             result.disclaimer = t("disclaimer", ans_lang)

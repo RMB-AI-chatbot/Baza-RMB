@@ -1,0 +1,44 @@
+# Questions RMB staff and the public are likely to ask in a demo ("lang|question").
+en|What is RMB and what does it do?
+en|How do I apply for a mining licence?
+en|How much does a mining licence cost?
+en|How long is an exploration licence valid?
+en|Can a foreigner get a mining licence in Rwanda?
+en|What are the obligations of a mining licence holder?
+en|What is the royalty rate on gold?
+en|What minerals does Rwanda produce?
+en|Is there oil in Lake Kivu?
+en|What is methane gas extraction in Lake Kivu?
+en|How do I report illegal mining in my village?
+en|I want to file a complaint about a mining company that destroyed my farm.
+en|What happens if a mining company pollutes a river?
+en|What must a mine do to protect workers' safety?
+en|Is child labour allowed in mines?
+en|What are RMB's opening hours?
+en|Where is RMB located?
+en|How can I check the status of my case RMB-2026-000123?
+en|Who is the CEO of RMB?
+en|What investment opportunities are there in Rwanda's mining sector?
+en|What is a landslide risk area and how does RMB monitor geohazards?
+en|How do I become a mineral trader?
+en|What is the penalty for mining without a licence?
+en|Can my licence be cancelled?
+en|How do I renew my quarry licence?
+en|What do I need to do when closing a mine?
+en|Do I need an environmental impact assessment to open a mine?
+en|Can I buy gold from artisanal miners and export it?
+en|What is the weather in Kigali today?
+en|Can you write me a poem about football?
+fr|Comment obtenir un permis d'exploitation minière au Rwanda ?
+fr|Quel est le taux de redevance sur l'étain ?
+fr|Où se trouvent les bureaux de RMB ?
+fr|Je veux signaler une exploitation minière illégale.
+fr|Quelles sont les obligations environnementales d'une mine ?
+fr|Comment exporter des minerais depuis le Rwanda ?
+rw|RMB ikora iki?
+rw|Nasaba nte uruhushya rwo gucukura amabuye y'agaciro?
+rw|Uruhushya rwo gucukura rumara igihe kingana iki?
+rw|Ndashaka gutanga ikirego ku kampani icukura yangije umurima wanjye.
+rw|Ibiro bya RMB biherereye he?
+rw|Ese abana bemerewe gukora mu birombe?
+rw|Umusoro ku zahabu ungana iki?

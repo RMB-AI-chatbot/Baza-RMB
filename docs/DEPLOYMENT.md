@@ -252,7 +252,9 @@ alias dc='docker compose -f docker-compose.yml -f docker-compose.prod.yml'
 dc logs -f --tail 100 ai                  # AI service log (also: portal, cases, nginx, db)
 dc restart ai
 dc exec ai python -m app.cli stats        # documents and chunk counts
-dc exec ai python -m eval.run_eval --full # answer-quality test (uses the LLM: about 80 questions)
+dc exec ai python -m eval.run_eval --full # answer-quality test (uses the LLM: about 130 questions)
+dc exec ai python -m eval.ask_batch eval/demo_questions.txt   # ask realistic questions (EN/FR/RW), answers to data/eval_results/
+dc exec ai python -m app.cli faq-drafts /data/faq_drafts.yaml --update --publish   # load new/changed prepared FAQ answers
 ```
 
 **Updating the code:** `git pull && scripts/deploy.sh`. Database changes are applied automatically (new files in
