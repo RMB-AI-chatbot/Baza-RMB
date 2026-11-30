@@ -271,9 +271,10 @@ input[type=range] { width: 100%; accent-color: #f59e0b; height: 6px; }
 
 /* login */
 .login-page { display: grid; place-items: center; min-height: 100vh; background: radial-gradient(1200px 600px at 10% -10%, #e6f0f6, transparent), #f8fafc; }
-.login-card { background: #fff; border: 1px solid var(--line-2); border-radius: 16px; padding: 36px; width: min(420px, 92vw); box-shadow: var(--shadow-lg); animation: popIn .4s var(--ease); }
+.login-card { margin: 0; background: #fff; border: 1px solid var(--line-2); border-radius: 16px; padding: 36px; width: min(420px, 92vw); box-shadow: var(--shadow-lg); animation: popIn .4s var(--ease); }
 .login-card h1 { font-size: 22px; line-height: 28px; margin: 26px 0 4px; font-weight: 600; } .login-card p { margin: 0 0 6px; font-size: 14px; }
 .login-card label { display: block; margin-top: 16px; font-weight: 600; font-size: 13px; }
+.login-card form .btn.wide { margin: 20px 0 14px; }
 .login-card input { width: 100%; margin-top: 6px; height: 44px; padding: 0 12px; border: 1px solid var(--input); border-radius: var(--r); transition: border-color .2s, box-shadow .2s; }
 .login-card input:focus { outline: 0; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(1,97,145,.12); }
 

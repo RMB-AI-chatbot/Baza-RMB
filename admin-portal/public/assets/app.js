@@ -106,7 +106,7 @@
 
   // ---------------------------------------------------------------- domain labels
   const CAT = {
-    licensing: ["Mining Licenses", "Artisanal, Small & Large Scale Concessions, Exploration renewals", "#016191"],
+    licensing: ["Mining Licences", "Artisanal, Small & Large Scale Concessions, Exploration renewals", "#016191"],
     investment: ["Investment & FDI", "Smelting incentives, Special Economic Zones, Foreign Cap repatriation", "#4b5f7f"],
     mineral_trading: ["Mineral Trading & ICGLR", "3T Tagging, Chain-of-Custody, Export Permits, Conflict-Free Seals", "#1e293b"],
     taxation: ["Taxes & Royalties", "Mining royalty, export tax, declaration and payment", "#f59e0b"],
@@ -137,9 +137,9 @@
     return `<span class="pill green dot">Indexed &amp; Active</span>`;
   };
 
-  // Conversation sub-pages (Figma: Mining Licenses / Investment / Complaints / Other Inquiries)
+  // Conversation sub-pages (Figma: Mining Licences / Investment / Complaints / Other Inquiries)
   const SUBPAGES = [
-    {id: "licensing", label: "Mining Licenses", cats: ["licensing", "asm"]},
+    {id: "licensing", label: "Mining Licences", cats: ["licensing", "asm"]},
     {id: "investment", label: "Investment", cats: ["investment", "petroleum_gas", "geology"]},
     {id: "complaints", label: "Complaints", cats: ["complaints"]},
     {id: "other", label: "Other Inquiries", cats: ["general", "mineral_trading", "taxation", "environment", "health_safety"]},
@@ -406,10 +406,10 @@
     $("#export").addEventListener("click", () => csv("rmb-conversations.csv", list));
   }
 
-  // ---------------------------------------------------------------- Category pages (Figma: Mining Licenses, Investment, Complaints, Other)
+  // ---------------------------------------------------------------- Category pages (Figma: Mining Licences, Investment, Complaints, Other)
   const PAGE_COPY = {
-    licensing: {title: "Mining Licenses & Concessions", sub: "Questions about mining and quarry licences: types, applications, renewals, transfers and obligations.",
-      chart: ["Concessions in time", "Monthly licence inquiries and how the assistant handled them."], table: ["Citizen & Investor License Requests Roster", "All incoming requests categorized under Mining Licenses, with the assistant's handling and live AI status."]},
+    licensing: {title: "Mining Licences & Concessions", sub: "Questions about mining and quarry licences: types, applications, renewals, transfers and obligations.",
+      chart: ["Concessions in time", "Monthly licence inquiries and how the assistant handled them."], table: ["Citizen & Investor Licence Requests Roster", "All incoming requests categorized under Mining Licences, with the assistant's handling and live AI status."]},
     investment: {title: "Mining Investment & Joint Ventures", sub: "Questions about investment opportunities, mineral processing, incentives and taxes in Rwanda's mining sector.",
       chart: ["Investments & funds-required inquires over years", "Inquiry intensity by month, compared year on year"], table: ["Investment inquires", "All incoming requests categorized under Investment, Petroleum & Gas and Geological data."]},
     complaints: {title: "Citizen Complaints & Reports", sub: "Complaints and reports received through the assistant (damage to land or property, illegal mining, pollution), with their urgency.",

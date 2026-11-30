@@ -50,6 +50,7 @@
       emergency: "Contacts d'urgence", example: "exemple", error: "L'assistant est indisponible pour le moment. Réessayez plus tard ou contactez RMB :",
       status: {new: "Reçue", assigned: "Attribuée à un agent", in_progress: "En cours", waiting_for_user: "En attente de votre réponse",
                resolved: "Résolue", closed: "Clôturée"},
+      units: {"Complaints and community relations": "Plaintes et relations avec les communautés", "Inspection and enforcement unit": "Unité d'inspection et de contrôle", "Investment promotion team": "Équipe de promotion des investissements", "Geology and laboratory services": "Services de géologie et de laboratoire", "Licensing department": "Service des permis", "Legal unit": "Service juridique", "Customer care": "Service clientèle"},
       statusLine: "État", routed: "Traitée par", notFound: "Aucune demande ne correspond à ce numéro de référence. Vérifiez-le et réessayez.", registered: "Votre demande a été enregistrée et transmise à RMB. Gardez ce numéro de référence pour suivre son état :", tooLong: "Votre message est trop long (2000 caractères maximum).",
     },
     rw: {
@@ -64,6 +65,7 @@
       emergency: "Nimero z'ubutabazi", example: "urugero", error: "Umufasha ntaboneka ubu. Ongera ugerageze nyuma cyangwa uvugane na RMB:",
       status: {new: "Byakiriwe", assigned: "Byahawe umukozi", in_progress: "Birimo gukorwa", waiting_for_user: "Turategereje igisubizo cyawe",
                resolved: "Byakemutse", closed: "Byarangiye"},
+      units: {"Complaints and community relations": "Ishami ry'ibirego n'imibanire n'abaturage", "Inspection and enforcement unit": "Ishami ry'igenzura", "Investment promotion team": "Itsinda riteza imbere ishoramari", "Geology and laboratory services": "Serivisi za jewoloji na laboratwari", "Licensing department": "Ishami ritanga impushya", "Legal unit": "Ishami ry'amategeko", "Customer care": "Serivisi yakira abakiriya"},
       statusLine: "Aho bigeze", routed: "Bikurikiranwa na", notFound: "Nta busabe bubonetse bufite iyi nimero. Yigenzure wongere ugerageze.", registered: "Ubusabe bwawe bwanditswe kandi bwoherejwe kuri RMB. Bika iyi nimero kugira ngo ukurikirane aho bugeze:", tooLong: "Ubutumwa bwawe ni burebure cyane (inyuguti 2000 ntarengwa).",
     },
   };
@@ -133,12 +135,16 @@
     (sources || []).forEach((s) => { byN[s.n] = s; });
     const inline = (t) => esc(t)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\[(\d{1,2})\]/g, (m, n) => {
-        const s = byN[n];
-        if (!s) return "";
-        const label = `${s.short_title}${s.section ? ", " + s.section : ""}${s.page ? ", p. " + s.page : ""}`;
-        return s.url ? `<sup><a class="cite" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(label)}">${n}</a></sup>`
-                     : `<sup class="cite" title="${esc(label)}">${n}</sup>`;
+      // "[1][2]" -> one "[1, 2]" that never breaks across lines (and never reads as "12").
+      .replace(/(?:\[\d{1,2}\])+/g, (group) => {
+        const links = [...new Set(group.match(/\d{1,2}/g))].map((n) => {
+          const s = byN[n];
+          if (!s) return "";
+          const label = `${s.short_title}${s.section ? ", " + s.section : ""}${s.page ? ", p. " + s.page : ""}`;
+          return s.url ? `<a class="cite" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(label)}">${n}</a>`
+                       : `<span class="cite" title="${esc(label)}">${n}</span>`;
+        }).filter(Boolean);
+        return links.length ? `<sup class="cites">[${links.join(", ")}]</sup>` : "";
       });
     const out = [];
     let list = null;
@@ -228,8 +234,9 @@
   .row.user .bubble { background: var(--brand); color: #fff; border-color: var(--brand); border-radius: 16px 4px 16px 16px; }
   .bubble p { margin: 0 0 6px; } .bubble p:last-child { margin-bottom: 0; }
   .bubble ul, .bubble ol { margin: 4px 0 6px; padding-left: 20px; } .bubble li { margin: 2px 0; }
-  .cite { font-size: 10.5px; color: var(--brand); text-decoration: none; font-weight: 700; padding: 0 1px; }
+  .cite { font-size: 10.5px; color: var(--brand); text-decoration: none; font-weight: 600; padding: 0 1px; letter-spacing: -.02em; }
   a.cite:hover { text-decoration: underline; }
+  .cites { white-space: nowrap; color: var(--brand); font-size: 10.5px; font-weight: 600; margin-left: 1px; }
   .typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
   .typing i { width: 7px; height: 7px; border-radius: 50%; background: #9fb3c3; animation: blink 1.2s infinite; }
   .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
@@ -588,7 +595,7 @@
         if (f.lookup) {
           r = await fetch(`${CFG.apiBase}/cases/${encodeURIComponent((fields.reference || "").toUpperCase())}`);
           j = await r.json().catch(() => ({}));
-          out.innerHTML = r.ok ? `${esc(tt("statusLine"))}: <b>${esc(tt("status")[j.status] || j.status)}</b><br>${esc(tt("routed"))}: ${esc(j.routed_to)}`
+          out.innerHTML = r.ok ? `${esc(tt("statusLine"))}: <b>${esc(tt("status")[j.status] || j.status)}</b><br>${esc(tt("routed"))}: ${esc((tt("units") || {})[j.routed_to] || j.routed_to)}`
                                : `<span class="err">${esc((r.status === 404 || r.status === 422) ? tt("notFound") : (typeof j.detail === "string" ? j.detail : tt("error")))}</span>`;
         } else {
           r = await fetch(`${CFG.apiBase}/cases`, {method: "POST", headers: {"Content-Type": "application/json"},
