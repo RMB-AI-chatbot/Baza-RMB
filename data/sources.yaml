@@ -270,3 +270,425 @@ documents:
     version: live page
     review_date: 2027-05-31
     status: active
+
+  # ------------------------------------------------------------ more rmb.gov.rw pages, news and Rwanda Mining Week (added 2026-11-30)
+  # News and event pages change often: `python -m app.cli refresh-web` re-downloads them; retire old news when no longer useful.
+  - id: web-home
+    title: "RMB home page - vision, services and online portals (rmb.gov.rw)"
+    short_title: "RMB website - Home"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/
+    file: raw/web-home.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-board
+    title: "RMB Board of Directors (rmb.gov.rw)"
+    short_title: "RMB website - Board of Directors"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/about/board-of-directores
+    file: raw/web-board.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-ongoing-projects
+    title: "RMB ongoing projects (rmb.gov.rw)"
+    short_title: "RMB website - Ongoing projects"
+    doc_type: webpage
+    category: geology
+    source_url: https://www.rmb.gov.rw/mision-and-vision/ongoing-projects
+    file: raw/web-ongoing-projects.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-events
+    title: "RMB events - Rwanda Mining Week 2026 and EAPCE'27 (rmb.gov.rw)"
+    short_title: "RMB website - Events"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/announcements/events
+    file: raw/web-events.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news
+    title: "RMB news - latest headlines (rmb.gov.rw)"
+    short_title: "RMB website - News"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news
+    file: raw/web-news.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-pub-guidelines
+    title: "RMB publications - Guidelines (rmb.gov.rw)"
+    short_title: "RMB website - Guidelines"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/publications/guidelines
+    file: raw/web-pub-guidelines.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-pub-laws
+    title: "RMB publications - Laws (rmb.gov.rw)"
+    short_title: "RMB website - Laws"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/publications/laws
+    file: raw/web-pub-laws.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-pub-regulations
+    title: "RMB publications - Regulations (rmb.gov.rw)"
+    short_title: "RMB website - Regulations"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/publications/regulations
+    file: raw/web-pub-regulations.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-pub-ministerial-orders
+    title: "RMB publications - Ministerial orders (rmb.gov.rw)"
+    short_title: "RMB website - Ministerial orders"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/publications/ministerial-orders
+    file: raw/web-pub-ministerial-orders.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-pub-policies
+    title: "RMB publications - Policies (rmb.gov.rw)"
+    short_title: "RMB website - Policies"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/publications/policies
+    file: raw/web-pub-policies.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-pub-pitchbook
+    title: "RMB publications - Mining Investment Pitchbook (rmb.gov.rw)"
+    short_title: "RMB website - Pitchbook"
+    doc_type: webpage
+    category: investment
+    source_url: https://www.rmb.gov.rw/publications/pitchbook
+    file: raw/web-pub-pitchbook.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-pub-prospectus
+    title: "RMB publications - Investment prospectus (rmb.gov.rw)"
+    short_title: "RMB website - Investment prospectus"
+    doc_type: webpage
+    category: investment
+    source_url: https://www.rmb.gov.rw/publications/investment-prospectus
+    file: raw/web-pub-prospectus.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-05-31
+    status: active
+
+  - id: web-news-ceo-ghana-gold-board
+    title: "RMB news: RMB CEO engages Ghana Gold Board (21 Oct 2026) (rmb.gov.rw)"
+    short_title: "RMB news - RMB CEO engages Ghana Gold Board"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/rmb-ceo-alice-uwase-engages-ghana-gold-board-on-knowledge-exchange
+    file: raw/web-news-ceo-ghana-gold-board.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news-mining-in-motion
+    title: "RMB news: Mining in Motion: RMB CEO calls for African collaboration (19 Oct 2026) (rmb.gov.rw)"
+    short_title: "RMB news - Mining in Motion: RMB CEO calls for African coll"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/at-mining-in-motion-rmb-ceo-calls-for-greater-african-collaboration-to-advance-sustainable-mining-and-mineral-value-creation
+    file: raw/web-news-mining-in-motion.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news-aow2026-lake-kivu
+    title: "RMB news: Lake Kivu Basin at Africa Oil Week 2026 (3 Sep 2026) (rmb.gov.rw)"
+    short_title: "RMB news - Lake Kivu Basin at Africa Oil Week 2026"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/rwanda-showcases-lake-kivu-basin-investment-potential-at-aow2026-invites-global-industry-to-eapce27
+    file: raw/web-news-aow2026-lake-kivu.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news-eapce27-abstracts
+    title: "RMB news: EAPCE'27 call for abstracts (20 Aug 2026) (rmb.gov.rw)"
+    short_title: "RMB news - EAPCE'27 call for abstracts"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/eapce7-call-for-abstracts
+    file: raw/web-news-eapce27-abstracts.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news-kwibuka32
+    title: "RMB news: RDB, RMB and RCB honour Genocide victims - Kwibuka32 (23 Apr 2026) (rmb.gov.rw)"
+    short_title: "RMB news - RDB, RMB and RCB honour Genocide victims - Kwibu"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/rdb-rmb-and-rcb-honour-victims-of-the-1994-genocide-against-the-tutsi-1
+    file: raw/web-news-kwibuka32.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news-georgia-tech
+    title: "RMB news: RMB hosts Georgia Tech MBA students (24 Mar 2026) (rmb.gov.rw)"
+    short_title: "RMB news - RMB hosts Georgia Tech MBA students"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/rmb-hosted-mba-students-from-georgia-techs-scheller-college-of-business-1
+    file: raw/web-news-georgia-tech.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news-jica-bosai
+    title: "RMB news: RMB hosts JICA delegation - BOSAI disaster risk dialogue (11 Mar 2026) (rmb.gov.rw)"
+    short_title: "RMB news - RMB hosts JICA delegation - BOSAI disaster risk "
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/rmb-hosts-jica-delegation-ahead-of-bosai-disaster-risk-reduction-dialogue-1
+    file: raw/web-news-jica-bosai.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news-samruk-kazyna
+    title: "RMB news: President Kagame receives Samruk-Kazyna delegation (6 Mar 2026) (rmb.gov.rw)"
+    short_title: "RMB news - President Kagame receives Samruk-Kazyna delegati"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/his-excellency-president-paul-kagame-received-a-delegation-from-samruk-kazyna-1
+    file: raw/web-news-samruk-kazyna.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news-new-management
+    title: "RMB news: Newly appointed officials to RMB senior management (5 Mar 2026) (rmb.gov.rw)"
+    short_title: "RMB news - Newly appointed officials to RMB senior manageme"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/newly-appointed-officials-to-rmb-senior-management-1
+    file: raw/web-news-new-management.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-news-indonesia
+    title: "RMB news: RMB CEO and Ambassador of Indonesia discuss partnerships (17 Feb 2026) (rmb.gov.rw)"
+    short_title: "RMB news - RMB CEO and Ambassador of Indonesia discuss part"
+    doc_type: webpage
+    category: general
+    source_url: https://www.rmb.gov.rw/news-detail/rmb-ceo-and-ambassador-of-indonesia-to-rwanda-discuss-expanding-areas-of-partnerships-1
+    file: raw/web-news-indonesia.html
+    layout: webpage
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-rmw-home
+    title: "Rwanda Mining Week 2026 - overview, theme, who attends (rwandaminingweek.rw)"
+    short_title: "Rwanda Mining Week - Overview"
+    doc_type: webpage
+    category: general
+    source_url: https://rwandaminingweek.rw/
+    file: raw/web-rmw-home.html
+    layout: webpage
+    languages: [en]
+    owner: RMB - Rwanda Mining Week organising team (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-rmw-ceo-message
+    title: "Rwanda Mining Week 2026 - message from the RMB CEO (rwandaminingweek.rw)"
+    short_title: "Rwanda Mining Week - CEO message"
+    doc_type: webpage
+    category: general
+    source_url: https://rwandaminingweek.rw/about-us-2/
+    file: raw/web-rmw-ceo-message.html
+    layout: webpage
+    languages: [en]
+    owner: RMB - Rwanda Mining Week organising team (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-rmw-about-rwanda-mining
+    title: "Rwanda Mining Week - Rwanda's mining sector at a glance (rwandaminingweek.rw)"
+    short_title: "Rwanda Mining Week - Who we are"
+    doc_type: webpage
+    category: general
+    source_url: https://rwandaminingweek.rw/who-we-are/
+    file: raw/web-rmw-about-rwanda-mining.html
+    layout: webpage
+    languages: [en]
+    owner: RMB - Rwanda Mining Week organising team (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-rmw-programme
+    title: "Rwanda Mining Week 2026 - programme (rwandaminingweek.rw)"
+    short_title: "Rwanda Mining Week - Programme"
+    doc_type: webpage
+    category: general
+    source_url: https://rwandaminingweek.rw/programme/
+    file: raw/web-rmw-programme.html
+    layout: webpage
+    languages: [en]
+    owner: RMB - Rwanda Mining Week organising team (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-rmw-field-visits
+    title: "Rwanda Mining Week 2026 - field visits and technical tours (rwandaminingweek.rw)"
+    short_title: "Rwanda Mining Week - Field visits"
+    doc_type: webpage
+    category: general
+    source_url: https://rwandaminingweek.rw/field-visits/
+    file: raw/web-rmw-field-visits.html
+    layout: webpage
+    languages: [en]
+    owner: RMB - Rwanda Mining Week organising team (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-rmw-registration
+    title: "Rwanda Mining Week 2026 - registration packages and fees (rwandaminingweek.rw)"
+    short_title: "Rwanda Mining Week - Registration"
+    doc_type: webpage
+    category: general
+    source_url: https://rwandaminingweek.rw/index.php/register-1/
+    file: raw/web-rmw-registration.html
+    layout: webpage
+    languages: [en]
+    owner: RMB - Rwanda Mining Week organising team (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-rmw-sponsorship
+    title: "Rwanda Mining Week 2026 - sponsorship packages (rwandaminingweek.rw)"
+    short_title: "Rwanda Mining Week - Sponsorship"
+    doc_type: webpage
+    category: investment
+    source_url: https://rwandaminingweek.rw/sponsorship-packages/
+    file: raw/web-rmw-sponsorship.html
+    layout: webpage
+    languages: [en]
+    owner: RMB - Rwanda Mining Week organising team (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active
+
+  - id: web-rmw-exhibition
+    title: "Rwanda Mining Week 2026 - exhibition booths (rwandaminingweek.rw)"
+    short_title: "Rwanda Mining Week - Exhibition booths"
+    doc_type: webpage
+    category: investment
+    source_url: https://rwandaminingweek.rw/exhibition-booth/
+    file: raw/web-rmw-exhibition.html
+    layout: webpage
+    languages: [en]
+    owner: RMB - Rwanda Mining Week organising team (to be confirmed)
+    version: live page
+    review_date: 2027-03-31
+    status: active

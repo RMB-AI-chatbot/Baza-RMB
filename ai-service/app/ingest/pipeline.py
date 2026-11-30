@@ -215,7 +215,7 @@ def _web_rows(doc_row: dict, report: IngestReport, refetch: bool) -> tuple[list[
         snapshot.parent.mkdir(parents=True, exist_ok=True)
         snapshot.write_text(html, encoding="utf-8")
     html = snapshot.read_text(encoding="utf-8")
-    blocks, title = web.html_to_blocks(html)
+    blocks, title = web.html_to_blocks(html, doc_row["source_url"])
     report.pages = 1
     lang = (doc_row["languages"] or ["en"])[0]
     return _generic_rows(doc_row, blocks, lang, page_label="web page"), web.content_hash(blocks)

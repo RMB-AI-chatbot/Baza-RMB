@@ -189,3 +189,19 @@ def test_kinyarwanda_gas_term_is_corrected():
     assert _fix_rw_terms("amabuye, peteroli n’umwuka w’ikirere.") == "amabuye, peteroli na gaze."
     assert _fix_rw_terms("Peteroli n'umwuka") == "Peteroli na gaze"
     assert _fix_rw_terms("umwuka mwiza mu kirombe") == "umwuka mwiza mu kirombe"  # air (ventilation) is left alone
+
+
+def test_html_to_blocks_keeps_pdf_links_and_drops_widget_noise():
+    from app.ingest.web import html_to_blocks
+
+    html = """<html><body><main>
+      <h2>Guidelines</h2><p>00 Days</p><p>1 2 3 &gt;</p><td>300</td>
+      <div class="publication-download-link"><a href="/files/Mining_Safety_Standards.pdf">Mining Safety Standards</a></div>
+      <p>See the <a href="/files/inline.pdf">law</a> for details.</p>
+    </main></body></html>"""
+    blocks, _ = html_to_blocks(html, "https://www.rmb.gov.rw/publications/guidelines")
+    texts = [b.text for b in blocks]
+    assert "Mining Safety Standards (PDF: https://www.rmb.gov.rw/files/Mining_Safety_Standards.pdf)" in texts
+    assert "00 Days" not in texts and "1 2 3 >" not in texts
+    assert "300" in texts  # a lone number (e.g. a fee in a table) is kept
+    assert not any("inline.pdf" in t for t in texts)  # links inside paragraphs stay part of the paragraph
