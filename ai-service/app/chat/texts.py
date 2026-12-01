@@ -36,6 +36,21 @@ TEXTS: dict[str, dict[str, str]] = {
         "fr": "Je vais bien, merci de demander ! Comment puis-je vous aider ? Vous pouvez poser une question sur les permis miniers, les lois, l'investissement ou les géorisques, ou signaler un problème à RMB.",
         "rw": "Ni meza, murakoze kubaza! Nagufasha iki uyu munsi? Ushobora kubaza ku mpushya z'ubucukuzi, amategeko, ishoramari cyangwa ibiza, cyangwa ukamenyesha RMB ikibazo.",
     },
+    "thanks": {
+        "en": "You're welcome! I'm glad it helped. Is there anything else you would like to know about mining, quarries, petroleum or gas in Rwanda?",
+        "fr": "Je vous en prie ! Ravi d'avoir pu vous aider. Souhaitez-vous savoir autre chose sur les mines, les carrières, le pétrole ou le gaz au Rwanda ?",
+        "rw": "Murakaza neza! Nishimiye ko byagufashije. Hari ikindi wifuza kumenya ku bucukuzi, kariyeri, peteroli cyangwa gaze mu Rwanda?",
+    },
+    "goodbye": {
+        "en": "Thank you for contacting RMB. Goodbye, and come back any time if you have another question.",
+        "fr": "Merci d'avoir contacté RMB. Au revoir, et n'hésitez pas à revenir si vous avez une autre question.",
+        "rw": "Murakoze kuvugana na RMB. Murabeho, kandi muzagaruke igihe cyose mufite ikindi kibazo.",
+    },
+    "acknowledged": {
+        "en": "Is there anything else I can help you with?",
+        "fr": "Puis-je vous aider pour autre chose ?",
+        "rw": "Hari ikindi nagufasha?",
+    },
     "greeting_again": {
         "en": "How can I help you? You can ask about mining licences, the mining, tax and petroleum laws, investment or geohazards, or report a problem to RMB.",
         "fr": "Comment puis-je vous aider ? Vous pouvez poser une question sur les permis miniers, les lois, l'investissement ou les géorisques, ou signaler un problème à RMB.",

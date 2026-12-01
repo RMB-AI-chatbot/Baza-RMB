@@ -232,3 +232,24 @@ def test_older_regulation_note_and_trailing_citations():
     assert _is_older_regulation(old) and not _is_older_regulation(new) and not _is_older_regulation(law)
     assert _attach_trailing_citations("- batteries\n- glass\n\n[1]") == "- batteries\n- glass [1]"
     assert _attach_trailing_citations("Kigali [1].") == "Kigali [1]."
+
+
+@pytest.mark.parametrize("msg,greeted,key", [
+    ("thank you", True, "thanks"), ("Thanks a lot!", True, "thanks"), ("merci beaucoup", True, "thanks"),
+    ("Murakoze cyane", True, "thanks"), ("ok thanks", True, "thanks"), ("bye", True, "goodbye"),
+    ("Murabeho", True, "goodbye"), ("oh", True, "acknowledged"), ("ok", True, "acknowledged"),
+    ("d'accord", True, "acknowledged"), ("how are you?", False, "how_are_you"),
+    ("hello", False, "greeting"), ("hello", True, "greeting_again"),
+])
+def test_small_talk_replies(msg, greeted, key):
+    from app.chat.service import _small_talk_key
+    from app.chat.texts import t
+
+    assert _small_talk_key(msg, greeted) == key
+    assert t(key, "rw") and t(key, "fr")
+
+
+def test_kinyarwanda_duplicate_gas_term_removed():
+    from app.chat.service import _fix_rw_terms
+
+    assert _fix_rw_terms("kariyeri, peteroli na gaze (gaze).") == "kariyeri, peteroli na gaze."

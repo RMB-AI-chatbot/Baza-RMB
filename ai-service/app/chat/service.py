@@ -47,6 +47,29 @@ NOT_COVERED = "<<NOT_COVERED>>"
 _CITE_RE = re.compile(r"\[(\d{1,2})\]")
 _HOW_ARE_YOU = re.compile(r"\b(how are (you|u)|how r u|how's it going|how do you do|ça va|comment (vas-tu|allez-vous)|"
                           r"amakuru|bite|mumeze mute|umeze ute)\b", re.IGNORECASE)
+# Small talk that the router labels "greeting": answer it naturally instead of repeating the menu.
+_THANKS = re.compile(r"\b(thank(s| you| u)?|thx|ty|cheers|merci|murakoze|urakoze|ndagushimiye|turabashimiye|asante)\b",
+                     re.IGNORECASE)
+_GOODBYE = re.compile(r"\b(bye|goodbye|see you|au revoir|à bientôt|bonne journée|murabeho|mwirirwe|muramuke|"
+                      r"tuzongera|kwaheri)\b", re.IGNORECASE)
+_ACK = re.compile(r"^\W*(ok(ay)?|oh|ah|alright|all right|great|nice|cool|good|perfect|super|i see|got it|understood|"
+                  r"noted|d'accord|parfait|je vois|compris|sawa|yego|ni byiza|ndabyumva|byumvikanye|ntakibazo)"
+                  r"(\W+(ok(ay)?|great|nice|thanks?|merci|murakoze))?\W*$", re.IGNORECASE)
+
+
+def _small_talk_key(message: str, already_greeted: bool) -> str:
+    """Text key for a message the router labelled "greeting"."""
+    if _THANKS.search(message):
+        return "thanks"
+    if _GOODBYE.search(message):
+        return "goodbye"
+    if _HOW_ARE_YOU.search(message):
+        return "how_are_you"
+    if already_greeted and _ACK.match(message.strip()):
+        return "acknowledged"
+    return "greeting_again" if already_greeted else "greeting"
+
+
 REGULATORY_TYPES = {"law", "regulation"}
 _CASE_REF = re.compile(r"\bRMB-\d{4}-[A-Z0-9]{4,8}\b", re.IGNORECASE)  # case reference, e.g. RMB-2026-AB12CD
 
@@ -128,7 +151,8 @@ _RW_GAS = re.compile(r"\b(peteroli)\s+n[’']\s*umwuka(?:\s+w[’']\s*ikirere)?"
 
 def _fix_rw_terms(text: str) -> str:
     """Kinyarwanda: "petroleum and gas" is "peteroli na gaze"; models often write "umwuka (w'ikirere)" (= air)."""
-    return _RW_GAS.sub(lambda m: f"{m.group(1)} na gaze", text)
+    text = _RW_GAS.sub(lambda m: f"{m.group(1)} na gaze", text)
+    return re.sub(r"\bgaze\s*\(\s*gaze\s*\)", "gaze", text, flags=re.IGNORECASE)  # "gaze (gaze)" -> "gaze"
 
 
 _YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-4]\d)\b")
@@ -257,9 +281,7 @@ class ChatService:
                 return
         if route.intent in ("greeting", "out_of_scope", "abusive"):
             already_greeted = any(m["role"] == "assistant" for m in hist)
-            key = "greeting_again" if route.intent == "greeting" and already_greeted else route.intent
-            if route.intent == "greeting" and _HOW_ARE_YOU.search(message):
-                key = "how_are_you"
+            key = _small_talk_key(message, already_greeted) if route.intent == "greeting" else route.intent
             result.answer = t(key, ans_lang)
             if after_emergency and route.intent == "greeting":
                 result.emergency_contacts = settings.get("emergency_contacts")
