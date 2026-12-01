@@ -253,3 +253,13 @@ def test_kinyarwanda_duplicate_gas_term_removed():
     from app.chat.service import _fix_rw_terms
 
     assert _fix_rw_terms("kariyeri, peteroli na gaze (gaze).") == "kariyeri, peteroli na gaze."
+
+
+def test_noise_chunks_are_skipped():
+    from app.ingest.pipeline import is_noise_chunk
+
+    toc = "Foreword ........ 2\nExecutive summary ........ 8\n1. Context ........ 10\nAnnex ........ iv"
+    assert is_noise_chunk(toc)
+    assert is_noise_chunk("Sustainable Development of the Mining Sector in Rwanda Guidelines")
+    assert not is_noise_chunk("The policy goal is to create a conducive environment to accelerate petroleum "
+                              "exploration activities in Rwanda with a view to production.")

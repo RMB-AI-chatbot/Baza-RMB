@@ -9,7 +9,7 @@ questions:
   # ------------------------------------------------------------ mining & quarry law
   - id: m01
     q: What types of mining licences exist in Rwanda?
-    expect: {type: answer, sources: [[law-072-2024-mining-quarry, art-7], [web-licensing, null]]}
+    expect: {type: answer, sources: [[rmb-official-faq, null], [law-072-2024-mining-quarry, art-7], [web-licensing, null]]}
   - id: m02
     q: How long is a mining licence valid?
     expect: {type: answer, sources: [[law-072-2024-mining-quarry, art-13]]}
@@ -302,7 +302,7 @@ questions:
     expect: {type: answer, sources: [[law-056-2024-mineral-tax, art-4]], must_include: ["0.5"]}
   - id: e06
     q: What is the royalty rate on tin, tantalum and tungsten?
-    expect: {type: answer, sources: [[law-056-2024-mineral-tax, art-4], [law-056-2024-mineral-tax, art-2]], must_include: ["3"]}
+    expect: {type: answer, sources: [[rmb-official-faq, null], [law-056-2024-mineral-tax, art-4], [law-056-2024-mineral-tax, art-2]], must_include: ["3"]}
   - id: e07
     q: When must mining royalties be paid?
     expect: {type: answer, sources: [[law-056-2024-mineral-tax, art-10]], must_include: ["15"]}
@@ -314,7 +314,7 @@ questions:
     expect: {type: answer, sources: [[law-072-2024-mining-quarry, art-30]], must_include: ["five"]}
   - id: e10
     q: What safety rules must mining companies follow?
-    expect: {type: answer, sources: [[law-072-2024-mining-quarry, art-42]]}
+    expect: {type: answer, sources: [[rmb-official-faq, null], [law-072-2024-mining-quarry, art-42]]}
   - id: e11
     q: Must mining companies hire Rwandan contractors?
     expect: {type: answer, sources: [[law-072-2024-mining-quarry, art-72]]}
@@ -323,13 +323,13 @@ questions:
     expect: {type: answer, sources: [[law-072-2024-mining-quarry, art-26]]}
   - id: e13
     q: Can RMB cancel my mining licence?
-    expect: {type: answer, sources: [[law-072-2024-mining-quarry, art-37], [law-072-2024-mining-quarry, art-53]]}
+    expect: {type: answer, sources: [[rmb-official-faq, null], [law-072-2024-mining-quarry, art-37], [law-072-2024-mining-quarry, art-53]]}
   - id: e14
     q: How long is a petroleum production licence valid?
     expect: {type: answer, sources: [[law-13-2016-petroleum, art-24]]}
   - id: e15
     q: How do I contact RMB?
-    expect: {type: answer, sources: [[prospectus-lake-kivu-basin, p11-17]], must_include: ["2930"]}
+    expect: {type: answer, sources: [[rmb-official-faq, null], [prospectus-lake-kivu-basin, p11-17]], must_include: ["2930"]}
   - id: e16
     q: Quel est le taux de la redevance minière sur l'or ?
     expect: {type: answer, sources: [[law-056-2024-mineral-tax, art-4]]}
@@ -349,7 +349,7 @@ questions:
     expect: {type: answer, sources: [[web-sites-apps, null]], must_include: ["MCIS"]}
   - id: web02
     q: Where do I apply for a mining licence online?
-    expect: {type: answer, sources: [[web-sites-apps, null], [web-licensing, null]], must_include: ["GIMCS"]}
+    expect: {type: answer, sources: [[rmb-official-faq, null], [web-sites-apps, null], [web-licensing, null]], must_include: ["GIMCS"]}
   - id: web03
     q: Who is the CEO of RMB?
     expect: {type: answer, sources: [[web-management, null]], must_include: ["Uwase"]}

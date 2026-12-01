@@ -8,6 +8,7 @@ a worker thread.
 from __future__ import annotations
 
 import hashlib
+import re
 import time
 import json
 import logging
@@ -225,6 +226,15 @@ def _web_rows(doc_row: dict, report: IngestReport, refetch: bool) -> tuple[list[
 # Main entry point
 # ---------------------------------------------------------------------------
 
+_TOC_ENTRY = re.compile(r"\.{5,}\s*[0-9ivxlIVXL]+\b")
+
+
+def is_noise_chunk(text: str) -> bool:
+    """Cover lines and tables of contents: no content, but they match many unrelated searches."""
+    t = text.strip()
+    return len(t) < 80 or len(_TOC_ENTRY.findall(t)) >= 3
+
+
 def ingest_document(conn: psycopg.Connection, doc_id: str, force: bool = False, refetch_web: bool = False) -> IngestReport:
     report = IngestReport(document_id=doc_id)
     doc_row = conn.execute("SELECT * FROM kb.documents WHERE id = %s", (doc_id,)).fetchone()
@@ -275,6 +285,8 @@ def ingest_document(conn: psycopg.Connection, doc_id: str, force: bool = False, 
         if not force and fingerprint == doc_row["file_sha256"] and doc_row["processing_status"] == "indexed":
             report.status = "unchanged"
             return report
+        if doc_row["layout"] in ("simple", "ocr"):
+            rows = [r for r in rows if not is_noise_chunk(r.text)]
         if not rows:
             raise RuntimeError("no text could be extracted" + (f": {report.warnings}" if report.warnings else ""))
 
