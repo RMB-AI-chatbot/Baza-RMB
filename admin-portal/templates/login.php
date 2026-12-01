@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Sign in · RMB AI Assistant admin</title>
 <link rel="icon" type="image/png" href="/assets/rmb-logo.png">
-<link rel="stylesheet" href="/assets/app.css?v=13">
-<script src="/assets/i18n.js?v=13"></script>
+<link rel="stylesheet" href="/assets/app.css?v=14">
+<script src="/assets/i18n.js?v=14"></script>
 </head>
 <body class="login-page">
   <main class="login-card">

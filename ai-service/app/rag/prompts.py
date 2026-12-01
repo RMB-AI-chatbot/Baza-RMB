@@ -31,6 +31,12 @@ def answer_system(answer_language: str = "en", persona_note: str | None = None) 
 
 
 ASSISTANT_PROMPT_VERSION = "assistant_v1"
+GENERAL_PROMPT_VERSION = "general_v1"
+
+
+def general_system(answer_language: str = "en") -> str:
+    """Prompt for the labelled general-knowledge fallback (no RMB document had the answer)."""
+    return load(GENERAL_PROMPT_VERSION).replace("{answer_language}", LANGUAGE_NAMES.get(answer_language, "English"))
 
 
 def assistant_system(answer_language: str = "en") -> str:

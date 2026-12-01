@@ -129,8 +129,9 @@ scripts/import-knowledge.sh backups/knowledge-<date>.dump backups/knowledge-file
 
 Only the knowledge base is transferred: no test conversations, cases or staff accounts.
 
-**Alternative (indexing from scratch on the server):** put the PDFs in `data/raw/` (file names as in
-`data/sources.yaml`), keep `data/extracted/` (OCR cache), then:
+**Alternative (indexing from scratch on the server):** the indexer downloads any PDF listed in
+`data/sources.yaml` that is missing from `data/raw/` (from its official `source_url`, resuming if rmb.gov.rw
+drops the connection). Keep `data/extracted/` (OCR cache) to avoid re-running OCR, then:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.prod.yml exec ai python -m app.cli ingest --all

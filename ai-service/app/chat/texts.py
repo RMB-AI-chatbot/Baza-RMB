@@ -104,6 +104,16 @@ TEXTS: dict[str, dict[str, str]] = {
         "fr": "Vous envoyez des messages très rapidement. Patientez un instant.",
         "rw": "Urimo kohereza ubutumwa vuba cyane. Tegereza gato wongere ugerageze.",
     },
+    "older_source_note": {
+        "en": "Part of this answer comes from RMB regulations of 2019, made under the previous mining law. Please confirm with RMB that the amounts or rules still apply.",
+        "fr": "Une partie de cette réponse provient de règlements de RMB de 2019, pris sous l'ancienne loi minière. Veuillez confirmer auprès de RMB que les montants ou règles s'appliquent toujours.",
+        "rw": "Igice cy'iki gisubizo gikomoka ku mabwiriza ya RMB yo mu 2019, yashyizweho hakurikijwe itegeko rya kera ry'ubucukuzi. Mubaze RMB niba amafaranga cyangwa amategeko akiri uko.",
+    },
+    "general_note": {
+        "en": "General information, not from an official RMB document. For official information, contact RMB (see \"For more info\").",
+        "fr": "Information générale, ne provenant pas d'un document officiel de RMB. Pour une information officielle, contactez RMB (voir « Plus d'informations »).",
+        "rw": "Aya ni amakuru rusange, ntavuye mu nyandiko z'ubuyobozi za RMB. Ku makuru yemewe, vugana na RMB (reba \"Andi makuru\").",
+    },
     "disclaimer": {
         "en": "General information from official documents, not legal advice. The official Gazette texts and RMB officers are authoritative.",
         "fr": "Information générale tirée de documents officiels, pas un avis juridique. Les textes du Journal officiel et les agents de RMB font foi.",

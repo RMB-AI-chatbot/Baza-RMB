@@ -29,7 +29,7 @@
       placeholder: "Type your message...", footer: "AI can make mistakes. Please verify from official resources.",
       hello: "Hi 👋 I'm", open: "Open the RMB assistant", close: "Close the assistant", send: "Send", language: "Language", newChat: "New conversation",
       sources: "Sources", helpful: "Was this helpful?", thanks: "Thank you for your feedback.",
-      moreInfo: "For more info", moreIntro: "Talk to RMB directly:", tollFree: "Toll-free (free call)", phone: "Phone",
+      general: "General information", moreInfo: "For more info", moreIntro: "Talk to RMB directly:", tollFree: "Toll-free (free call)", phone: "Phone",
       email: "Email", website: "Website", office: "Office", online: "Online service",
       anonymous: "Stay anonymous", confidential: "Your report is confidential.", submit: "Submit", check: "Check status",
       sending: "Sending…", required: "Please fill in the required fields.", copy: "Copy", copied: "Copied",
@@ -43,7 +43,7 @@
       placeholder: "Écrivez votre message...", footer: "L'IA peut se tromper. Vérifiez auprès des sources officielles.",
       hello: "Bonjour 👋 je suis", open: "Ouvrir l'assistant RMB", close: "Fermer l'assistant", send: "Envoyer", language: "Langue", newChat: "Nouvelle conversation",
       sources: "Sources", helpful: "Cette réponse vous a-t-elle aidé ?", thanks: "Merci pour votre avis.",
-      moreInfo: "Plus d'informations", moreIntro: "Contactez directement RMB :", tollFree: "Numéro gratuit", phone: "Téléphone",
+      general: "Information générale", moreInfo: "Plus d'informations", moreIntro: "Contactez directement RMB :", tollFree: "Numéro gratuit", phone: "Téléphone",
       email: "E-mail", website: "Site web", office: "Bureau", online: "Service en ligne",
       anonymous: "Rester anonyme", confidential: "Votre signalement est confidentiel.", submit: "Envoyer", check: "Vérifier",
       sending: "Envoi…", required: "Veuillez remplir les champs obligatoires.", copy: "Copier", copied: "Copié",
@@ -58,7 +58,7 @@
       placeholder: "Andika ubutumwa bwawe...", footer: "AI ishobora kwibeshya. Genzura mu nyandiko z'ubuyobozi.",
       hello: "Muraho 👋 ndi", open: "Fungura umufasha wa RMB", close: "Funga umufasha", send: "Ohereza", language: "Ururimi", newChat: "Ikiganiro gishya",
       sources: "Aho byavuye", helpful: "Iki gisubizo cyagufashije?", thanks: "Murakoze ku gitekerezo cyanyu.",
-      moreInfo: "Andi makuru", moreIntro: "Vugana na RMB mu buryo butaziguye:", tollFree: "Umurongo utishyurwa", phone: "Telefoni",
+      general: "Amakuru rusange", moreInfo: "Andi makuru", moreIntro: "Vugana na RMB mu buryo butaziguye:", tollFree: "Umurongo utishyurwa", phone: "Telefoni",
       email: "Imeyili", website: "Urubuga", office: "Ibiro", online: "Serivisi kuri murandasi",
       anonymous: "Ntushaka kumenyekana", confidential: "Amakuru utanze ni ibanga.", submit: "Ohereza", check: "Reba",
       sending: "Biroherezwa…", required: "Uzuza ibisabwa byose.", copy: "Kopiya", copied: "Byakopowe",
@@ -261,6 +261,9 @@
   .mi-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #e9f2f8; color: var(--brand); display: grid; place-items: center; }
   .sources a:hover { text-decoration: underline; }
   .disclaimer { color: var(--muted); font-size: 11.5px; margin-top: 6px; }
+  .gk-label { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px; padding: 2px 8px; border-radius: 999px;
+    background: #fff4e0; color: #8a5300; font-size: 11px; font-weight: 600; }
+  .gk-label svg { width: 12px; height: 12px; }
   .notice { color: var(--muted); font-style: italic; font-size: 12px; margin-top: 6px; }
   .feedback { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; margin-top: 6px; }
   .feedback button { border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 7px; padding: 3px 7px; display: inline-flex; }
@@ -508,13 +511,15 @@
       const tt = (k) => this.t(k, d.language);
       if (d.lang || d.language) bubble.setAttribute("lang", d.language || d.lang);
       let html = d.pending ? `<span class="typing" aria-label="…"><i></i><i></i><i></i></span>` : renderMarkdown(d.answer, d.sources);
+      // Answer from the AI model's general knowledge, not from an RMB document: say so before the text.
+      if (d.action === "general_knowledge" && !d.pending) html = `<div class="gk-label">${ICON.info}${esc(tt("general"))}</div>` + html;
       if (d.emergency_contacts && d.emergency_contacts.length) {
         html += `<div class="emergency" role="alert"><b>${ICON.alert}${esc(tt("emergency"))}</b>${d.emergency_contacts.map((c) =>
           `<a href="tel:${esc(String(c.value).replace(/[^\d+]/g, ""))}">${ICON.phone}<span>${esc(c.value)}<small>${esc(c.label)}${c.placeholder ? "" : ""}</small></span></a>`).join("")}</div>`;
       }
       const extra = [];
       // No answer in the documents: still give the person someone to call.
-      if (d.action === "not_covered" && !d.pending) extra.push(this.moreInfo(d, tt));
+      if ((d.action === "not_covered" || d.action === "general_knowledge") && !d.pending) extra.push(this.moreInfo(d, tt));
       if (d.sources && d.sources.length && !d.pending) {
         // "For more info": people to call or write to (and the right online service), rather than a document link.
         extra.push(this.moreInfo(d, tt));
@@ -526,7 +531,7 @@
       if (d.disclaimer) extra.push(`<div class="disclaimer">${esc(d.disclaimer)}</div>`);
       if (d.notice) extra.push(`<div class="notice">${esc(d.notice)}</div>`);
       // Feedback only under real answers (with sources) or "not covered" replies, not greetings or refusals.
-      if (!isWelcome && d.message_id && !d.pending && ((d.sources && d.sources.length) || d.action === "not_covered")) {
+      if (!isWelcome && d.message_id && !d.pending && ((d.sources && d.sources.length) || d.action === "not_covered" || d.action === "general_knowledge")) {
         extra.push(d.feedbackGiven ? `<div class="feedback">${esc(tt("thanks"))}</div>`
           : `<div class="feedback">${esc(tt("helpful"))}<button type="button" data-r="1" aria-label="👍">${ICON.up}</button><button type="button" data-r="-1" aria-label="👎">${ICON.down}</button></div>`);
       }

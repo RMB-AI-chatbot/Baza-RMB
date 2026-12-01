@@ -124,7 +124,7 @@
   const STATUS = {new: "New", assigned: "Assigned", in_progress: "In progress", waiting_for_user: "Waiting for user", resolved: "Resolved", closed: "Closed"};
   const CASE_TYPE = {grievance: "Grievance", illegal_mining_report: "Illegal mining report", meeting_request: "Meeting request",
     geodata_request: "Geological data", licence_status: "Licence status", legal_question: "Legal question", general_enquiry: "General enquiry"};
-  const GAP_REASON = {not_covered: "Not in the documents", low_confidence: "Unsure match", error: "Technical error"};
+  const GAP_REASON = {not_covered: "Not in the documents", low_confidence: "Unsure match", error: "Technical error", general_knowledge: "Answered from general knowledge"};
   const priPill = (p) => `<span class="pill ${p === "urgent" ? "red" : p === "high" ? "amber" : ""}">${esc(p)}</span>`;
   const relPill = (r) => `<span class="pill ${r === "relevant" ? "green" : r === "spam" ? "red" : "amber"}">${esc(r)}</span>`;
   const docStatusPill = (d) => {
@@ -313,7 +313,7 @@
   const INTENT_LABEL = {question: "Question", greeting: "Greeting", complaint: "Complaint", illegal_mining_report: "Illegal mining report",
     meeting_request: "Meeting request", geodata_request: "Geological data request", case_status: "Case status", legal_interpretation: "Legal question",
     emergency: "Emergency", about_assistant: "About the assistant", out_of_scope: "Out of scope", abusive: "Abusive"};
-  const ACTION_LABEL = {none: "", form: "Form shown", emergency: "Emergency numbers shown", handover: "Passed to RMB staff", not_covered: "Not in the documents"};
+  const ACTION_LABEL = {none: "", form: "Form shown", emergency: "Emergency numbers shown", handover: "Passed to RMB staff", not_covered: "Not in the documents", general_knowledge: "General knowledge (not from documents)"};
 
   async function openConversation(id) {
     const d = await api(`conversations/${id}`);
@@ -324,7 +324,7 @@
       const tags = [
         m.category ? `<span class="tag">${esc(catLabel(m.category))}</span>` : "",
         m.intent ? `<span class="tag ${m.intent === "emergency" ? "red" : ""}">${esc(T(INTENT_LABEL[m.intent] || m.intent))}</span>` : "",
-        ACTION_LABEL[m.action] ? `<span class="tag ${m.action === "not_covered" ? "amber" : "blue"}">${esc(T(ACTION_LABEL[m.action]))}</span>` : "",
+        ACTION_LABEL[m.action] ? `<span class="tag ${m.action === "not_covered" || m.action === "general_knowledge" ? "amber" : "blue"}">${esc(T(ACTION_LABEL[m.action]))}</span>` : "",
         m.feedback ? `<span class="tag ${m.feedback > 0 ? "green" : "red"}">${T(m.feedback > 0 ? "Rated helpful" : "Rated not helpful")}</span>` : "",
       ].join("");
       const src = m.sources && m.sources.length ? `<div class="bubble-src"><b>${T("Sources")}</b>${m.sources.map((s) => `<span>[${s.n}] ${esc(s.short_title)}${s.section ? ", " + esc(s.section) : ""}</span>`).join("")}</div>` : "";
@@ -834,7 +834,7 @@
         <div class="panel"><h2 class="sm">AI Performance &amp; Retrieval Quality</h2><p class="sub">Latency profile, answer quality and gazetted knowledge gap remediation</p>
           <div class="row2"><div class="mini"><div class="k">Query latency profile</div><div class="kvrow" style="margin-top:10px"><span>Median</span><b style="color:var(--green)">${secs(t.median_latency_ms)}</b></div>
             <div class="kvrow"><span>90% of answers under</span><b>${secs(t.p90_latency_ms)}</b></div><div class="kvrow"><span>AI tokens used</span><b>${num((t.input_tokens || 0) + (t.output_tokens || 0))}</b></div></div>
-            <div class="mini"><div class="k">Answered from documents</div><div class="v brand">${cpct(t.answer_rate)}</div><div class="small muted">${num(t.not_covered)} questions not covered yet</div></div></div>
+            <div class="mini"><div class="k">Answered from documents</div><div class="v brand">${cpct(t.answer_rate)}</div><div class="small muted">${num(t.not_covered)} questions not covered yet</div>${t.general_knowledge ? `<div class="small muted">${num(t.general_knowledge)} answered from general knowledge</div>` : ""}</div></div>
           <h3 style="font-size:11px;letter-spacing:.6px;color:var(--ink-3);margin:20px 0 10px;font-weight:600">KNOWLEDGE GAPS FLAGGED FOR EDITORIAL BOARD</h3>
           ${openGaps.length ? openGaps.map((g, i) => `<div class="gap-item"><span class="warnico">${ic("exclamation-triangle", 20)}</span><div class="q"><b>${esc(g.question)}</b><span class="muted small">${esc(catLabel(g.category))} · ${rel(g.created_at)}</span></div>
             ${can("faq_write") ? `<button class="btn small primary" data-gap="${i}">${ic("plus", 14, 2)} Add Knowledge</button>` : ""}</div>`).join("") : '<div class="empty">No open gaps</div>'}</div></div>`;
@@ -1050,6 +1050,8 @@
         <div class="panel"><h2 class="sm">Section B: Branding &amp; Persona</h2><p class="sub">Citizen-facing presence on rmb.gov.rw</p>
           <div class="toggle"><div><b>Public Web Widget Status</b><div class="muted">Embedding on rmb.gov.rw portal</div></div>
             <label class="switch"><input type="checkbox" id="enabled" ${s.widget_enabled ? "checked" : ""} ${dis}><span></span></label></div>
+          <div class="toggle"><div><b>General knowledge answers</b><div class="muted">When no official document answers, the assistant may answer simple background questions (geography, what a mineral is used for) from the AI model's general knowledge, clearly labelled "not from an official RMB document". Never fees, laws, procedures, people or figures.</div></div>
+            <label class="switch"><input type="checkbox" id="genKnow" ${s.general_knowledge_fallback !== false ? "checked" : ""} ${dis}><span></span></label></div>
           <label class="field"><span>Assistant Public Display Name</span><input id="aname" value="${esc(s.assistant_name)}" ${dis}></label>
           <div class="tabs" id="langTabs">${ro.answer_languages.map((l, i) => `<button data-l="${l}" class="${i ? "" : "on"}">${LN[l] || l}</button>`).join("")}</div>
           ${ro.answer_languages.map((l, i) => `<div data-lp="${l}" ${i ? "hidden" : ""}>
@@ -1093,7 +1095,7 @@
         .filter((c) => c.label && c.value);
       const values = {
         min_vector_score: floorDef.checked ? null : +floorBox.value, persona_note: $("#persona").value,
-        widget_enabled: $("#enabled").checked, assistant_name: $("#aname").value.trim() || "Baza-RMB",
+        widget_enabled: $("#enabled").checked, general_knowledge_fallback: $("#genKnow").checked, assistant_name: $("#aname").value.trim() || "Baza-RMB",
         welcome_message: welcome, suggestions: sugg, rmb_contacts: contacts, emergency_contacts: emergency,
       };
       await api("settings", {method: "PUT", json: {values}});

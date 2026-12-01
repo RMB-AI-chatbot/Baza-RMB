@@ -1,0 +1,23 @@
+MINING SAFETY STANDARDS
+
+8. Name of working place....................................................
+9. Depth below surface (in metres).......................................
+10. Description of accident or dangerous occurrence in words
+
+................................................................................................
+11. Did accident or dangerous occurrence occur during normal
+working hours or overtime? ....................................................
+12. Did accident or happen at normal workplace? Yes ☐ No ☐
+
+SECTION C:
+RESPONSIBLE PERSONS
+NAME: ....................................................................................
+IDENTITY NUMBER: ....................................................................
+OCCUPATION: ..........................................................................
+
+Name of Manager/Technician
+Date
+
+Signature
+
+93

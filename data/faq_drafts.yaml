@@ -32,8 +32,17 @@ drafts:
     owner: Licensing
     gap: 3
     answer: |
-      The service fees for mining and quarry licences are set by regulations of RMB (Article 47 of Law n° 072/2024). The current amount for each licence type is not published in the documents I use, so please ask RMB directly: call the toll-free line 2930 (free) or +250 788 386 220, or write to info@rmb.gov.rw.
-      Applications and RMB's responses go through the One Stop Center (Article 9), and licence applications are made online on RMB's GIMCS portal (gimcs.rmb.gov.rw).
+      Law n° 072/2024 says licence service fees are set by RMB regulations (Article 47). The fees published by RMB are those of the Regulations of the CEO of 18/07/2019, made under the previous mining law, so please confirm the current amount with RMB before paying (toll-free 2930, +250 788 386 220, info@rmb.gov.rw).
+      Fees in the 2019 regulations (licence / renewal / annual fee / transfer):
+      - Exploration licence: FRW 900,000 / FRW 1,100,000 / from FRW 900,000 in year 1 up to FRW 3,600,000 from year 4 / FRW 900,000 (Regulation 005/2019, Article 30).
+      - Small-scale mining licence: FRW 1,800,000 / FRW 3,600,000 / FRW 450,000 / FRW 1,800,000, plus annual surface rent of FRW 6,500 (Article 33).
+      - Medium-scale mining licence: FRW 2,700,000 / FRW 5,400,000 / FRW 900,000 / FRW 2,700,000, plus FRW 6,500 per hectare per year (Article 32).
+      - Large-scale mining licence: FRW 4,500,000 / FRW 9,000,000 / FRW 1,800,000 / FRW 4,500,000, plus FRW 6,500 per hectare per year (Article 31).
+      - Mineral trading licence: application FRW 200,000; licence FRW 100,000; renewal FRW 1,000,000; annual fee FRW 5,000,000 (Regulation 003/2019, Article 14).
+      - Mineral processing licence: application, renewal and annual fee FRW 100,000 each (Regulation 003/2019, Article 13).
+      - Industrial quarry licence: FRW 4,500,000 / FRW 9,000,000 / FRW 1,800,000 / FRW 4,500,000; commercial small-scale quarry: FRW 450,000 / FRW 900,000 / transfer FRW 450,000; non-commercial quarry: FRW 5,000 (Regulation 007/2019, Articles 20-22).
+      - Service provider licence or certificate: FRW 50,000 for application and FRW 50,000 for renewal (Regulation 002/2019, Article 20).
+      Licence applications are made online on RMB's GIMCS portal (gimcs.rmb.gov.rw).
 
   - question: How do I apply for a mining licence?
     category: licensing
@@ -464,6 +473,54 @@ drafts:
       If anyone is in danger right now (collapse, flooding, landslide, injury), call 112 first.
 
   # ---------------------------------------------------------------------------------------------
+  # Rwanda's minerals: the basics (RMB Investment Prospectus Oct 2025, rwandaminingweek.rw "Who we are")
+  # ---------------------------------------------------------------------------------------------
+  - question: Does Rwanda have minerals? Which minerals are found in Rwanda?
+    category: geology
+    owner: Mineral Exploration
+    answer: |
+      Yes. Rwanda is a mining country with nearly a century of mining history. It lies in the Kibaran Belt, a mineral-rich geological zone shared with the DRC, Burundi, Uganda and Tanzania.
+      Main minerals mined today:
+      - cassiterite (tin ore), with grades of up to 76% tin;
+      - wolframite (tungsten ore), with grades of 35% to 70% tungsten;
+      - coltan / columbite-tantalite (tantalum ore), with 25% to 55% tantalum;
+      - gold, found as very pure native gold.
+      Rwanda also has lithium, niobium, rare earth elements, beryl, phosphate and gemstones, and industrial and construction minerals such as granite, quartzite, amphibolite, volcanic rocks, clay, sand and gravel. Peat is also plentiful and is used to generate electricity.
+      Lake Kivu also holds methane gas and is being explored for petroleum.
+
+  - question: How important is mining to Rwanda's economy?
+    category: investment
+    owner: Investment Promotion
+    answer: |
+      Mining is one of Rwanda's top sources of export revenue.
+      - Mining exports reached USD 1.75 billion in 2024, up from USD 373.4 million in 2017: nearly five times more in seven years.
+      - Rwanda produces about 8,000 to 9,000 tonnes of 3T minerals (tin, tantalum, tungsten) every year; the revenue depends on world market prices.
+      - Mining began formally in the early 1930s, and reforms have made the sector a cornerstone of the national economy.
+      - Underground mining (tunnels, shafts and adits) accounts for nearly 80% of total extraction, which limits land disturbance.
+      The government's priorities for the sector are value addition (processing and refining minerals in Rwanda), traceability, mechanisation and attracting investment.
+
+  - question: Is Rwanda a major world producer of tantalum, tungsten or tin?
+    category: investment
+    owner: Investment Promotion
+    answer: |
+      Yes:
+      - Tantalum: Rwanda is one of the world's top producers. It supplied about 22% of the world's tantalum in 2024 (used mainly in electronics) and is described by RMB as the world's third-largest producer. Rwanda hosts Africa's only tantalum and niobium refinery.
+      - Tungsten: Rwanda is Africa's largest tungsten producer. The Nyakabingo mine (Trinity Metals), about 19 km north-west of Kigali, is Africa's largest tungsten mine.
+      - Tin: Rwanda is one of Africa's large tin producers, and the LuNa Smelter in Kigali refines cassiterite into tin for international markets.
+      RMB states that Rwanda's minerals are responsibly mined and fully traceable.
+
+  - question: Does Rwanda have lithium, rare earths, gold and gemstones?
+    category: geology
+    owner: Mineral Exploration
+    answer: |
+      Yes. According to RMB:
+      - Lithium: Rwanda holds one of the most promising prospects for high-grade lithium in the world, in lithium-bearing pegmatite minerals.
+      - Rare earth elements (REEs), niobium and beryl are also found, mostly in pegmatites.
+      - Gold: native gold is found and mined in Rwanda.
+      - Gemstones: Rwanda has untapped high-value gemstones.
+      Many of these deposits are still being explored. RMB offers exploration data and invites investment: see the Mining Investment Pitchbook and Investment Prospectus on www.rmb.gov.rw, or contact RMB on info@rmb.gov.rw.
+
+  # ---------------------------------------------------------------------------------------------
   # Events and publications (rmb.gov.rw/announcements/events, rwandaminingweek.rw, rmb.gov.rw/publications)
   # ---------------------------------------------------------------------------------------------
   - question: What is Rwanda Mining Week, and when and where does it take place?
@@ -550,7 +607,7 @@ drafts:
 needs_rmb:
   # Expected questions (from testing and from the knowledge gaps) that none of the documents answer.
   # RMB should write an official answer for each, or provide the document that contains it.
-  - The fee for each licence type (application, renewal, transfer).
+  - Whether the licence fees of the 2019 CEO regulations still apply under Law n° 072/2024, or the new amounts.
   - The full list of documents required for each licence application on GIMCS (the general steps are answered).
   - RMB office opening hours (weekdays and Saturday). The answer currently says to call 2930 first.
   - How long it takes to obtain an ICGLR certificate on MCIS (where to apply is answered).

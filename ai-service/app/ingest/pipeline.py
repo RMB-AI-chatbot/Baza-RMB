@@ -257,6 +257,10 @@ def ingest_document(conn: psycopg.Connection, doc_id: str, force: bool = False, 
             rows, fingerprint = _web_rows(doc_row, report, refetch=refetch_web)
         else:
             path = s.data_dir / (doc_row["file_path"] or "")
+            if not path.is_file() and (doc_row["source_url"] or "").lower().endswith(".pdf"):
+                # public documents listed in data/sources.yaml are fetched from their official URL
+                log.info("%s: downloading %s", doc_id, doc_row["source_url"])
+                web.download_file(doc_row["source_url"], path)
             if not path.is_file():
                 raise FileNotFoundError(f"source file not found: {path}")
             fingerprint = sha256_file(path)

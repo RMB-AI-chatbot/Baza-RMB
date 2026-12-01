@@ -26,6 +26,51 @@ def fetch_html(url: str, timeout: float = 30.0) -> str:
         return r.text
 
 
+def download_file(url: str, dst, attempts: int = 6, timeout: float = 120.0) -> int:
+    """Download a public source document (e.g. a PDF on rmb.gov.rw) to `dst`.
+
+    The RMB web server sometimes closes the connection mid-download, so this resumes with HTTP
+    Range requests, checks the final size against Content-Length, and only then moves the file
+    into place (a half-downloaded PDF is never left at `dst`). Returns the number of bytes.
+    """
+    import time
+    from pathlib import Path
+
+    dst = Path(dst)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    part = dst.with_name(dst.name + ".part")
+    part.unlink(missing_ok=True)
+    expected: int | None = None
+    with httpx.Client(timeout=timeout, follow_redirects=True, headers={"User-Agent": USER_AGENT}) as c:
+        for attempt in range(1, attempts + 1):
+            have = part.stat().st_size if part.exists() else 0
+            headers = {"Range": f"bytes={have}-"} if have else {}
+            try:
+                with c.stream("GET", url, headers=headers) as r:
+                    r.raise_for_status()
+                    if have and r.status_code != 206:  # server ignored the range: start again
+                        have = 0
+                        part.unlink(missing_ok=True)
+                    if r.status_code == 200 and r.headers.get("content-length"):
+                        expected = int(r.headers["content-length"])
+                    elif r.status_code == 206 and "/" in r.headers.get("content-range", ""):
+                        total = r.headers["content-range"].rsplit("/", 1)[1]
+                        expected = int(total) if total.isdigit() else expected
+                    with open(part, "ab") as f:
+                        for chunk in r.iter_bytes(1 << 16):
+                            f.write(chunk)
+                size = part.stat().st_size
+                if expected is None or size >= expected:
+                    part.replace(dst)
+                    return size
+            except (httpx.TransportError, httpx.HTTPStatusError) as e:
+                if isinstance(e, httpx.HTTPStatusError) and e.response.status_code < 500 and e.response.status_code != 416:
+                    raise
+            time.sleep(min(2 * attempt, 10))
+    part.unlink(missing_ok=True)
+    raise RuntimeError(f"download incomplete after {attempts} attempts: {url}")
+
+
 def html_to_blocks(html: str, base_url: str | None = None) -> tuple[list[Block], str | None]:
     """Return content blocks (headings marked bold) and the page title.
 

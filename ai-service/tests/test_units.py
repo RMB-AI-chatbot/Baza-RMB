@@ -205,3 +205,30 @@ def test_html_to_blocks_keeps_pdf_links_and_drops_widget_noise():
     assert "00 Days" not in texts and "1 2 3 >" not in texts
     assert "300" in texts  # a lone number (e.g. a fee in a table) is kept
     assert not any("inline.pdf" in t for t in texts)  # links inside paragraphs stay part of the paragraph
+
+
+def test_general_knowledge_prompt_and_setting():
+    import asyncio
+
+    from app import settings_store
+    from app.rag import prompts
+
+    p = prompts.general_system("fr")
+    assert "French" in p and "<<NOT_COVERED>>" in p and "{answer_language}" not in p
+    assert settings_store.DEFAULTS["general_knowledge_fallback"] is True
+    with pytest.raises(settings_store.SettingsError):
+        asyncio.run(settings_store.update({"general_knowledge_fallback": "yes"}, "test"))
+
+
+def test_older_regulation_note_and_trailing_citations():
+    from types import SimpleNamespace
+
+    from app.chat.service import _attach_trailing_citations, _is_older_regulation
+
+    old = SimpleNamespace(doc_type="regulation", law_reference="Regulations of the CEO n° 005/MINES/RMB/2019 of 18/07/2019",
+                          document_title="")
+    new = SimpleNamespace(doc_type="regulation", law_reference="Ministerial Order of 15/10/2026", document_title="")
+    law = SimpleNamespace(doc_type="law", law_reference="Law n° 13/2016", document_title="")
+    assert _is_older_regulation(old) and not _is_older_regulation(new) and not _is_older_regulation(law)
+    assert _attach_trailing_citations("- batteries\n- glass\n\n[1]") == "- batteries\n- glass [1]"
+    assert _attach_trailing_citations("Kigali [1].") == "Kigali [1]."

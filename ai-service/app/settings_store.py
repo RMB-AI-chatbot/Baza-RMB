@@ -77,6 +77,10 @@ DEFAULTS: dict[str, Any] = {
     ],
     # Retrieval confidence floor (cosine similarity). Bounded to avoid misconfiguration.
     "min_vector_score": None,
+    # When no official document answers, let the model answer simple background questions from its
+    # general knowledge, labelled "not from an official RMB document" (never fees, laws, procedures,
+    # people or figures: see prompts/general_v1.md). Admins can switch it off in the portal.
+    "general_knowledge_fallback": True,
 }
 
 BOUNDS = {"min_vector_score": (0.70, 0.92)}
@@ -121,6 +125,8 @@ async def update(values: dict[str, Any], updated_by: str) -> dict[str, Any]:
             lo, hi = BOUNDS[k]
             if not (isinstance(v, (int, float)) and lo <= v <= hi):
                 raise SettingsError(f"{k} must be between {lo} and {hi}")
+        if k in ("general_knowledge_fallback", "widget_enabled") and not isinstance(v, bool):
+            raise SettingsError(f"{k} must be true or false")
         if k == "persona_note" and isinstance(v, str) and len(v) > 2000:
             raise SettingsError("persona_note is limited to 2000 characters")
     async with connection() as conn:

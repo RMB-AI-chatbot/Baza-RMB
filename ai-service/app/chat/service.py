@@ -59,7 +59,7 @@ class ChatResult:
     language: str = "en"
     intent: str = "question"
     category: str = "general"
-    action: str = "none"            # none | form | emergency | handover | not_covered
+    action: str = "none"            # none | form | emergency | handover | not_covered | general_knowledge
     sources: list[dict] = field(default_factory=list)
     disclaimer: str | None = None
     form: dict | None = None
@@ -129,6 +129,25 @@ _RW_GAS = re.compile(r"\b(peteroli)\s+n[’']\s*umwuka(?:\s+w[’']\s*ikirere)?"
 def _fix_rw_terms(text: str) -> str:
     """Kinyarwanda: "petroleum and gas" is "peteroli na gaze"; models often write "umwuka (w'ikirere)" (= air)."""
     return _RW_GAS.sub(lambda m: f"{m.group(1)} na gaze", text)
+
+
+_YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-4]\d)\b")
+
+
+def _is_older_regulation(chunk) -> bool:
+    """A regulation or order dated before Law n° 072/2024 (its figures may have been replaced)."""
+    if chunk.doc_type != "regulation":
+        return False
+    years = [int(y) for y in _YEAR_RE.findall(chunk.law_reference or chunk.document_title or "")]
+    return bool(years) and max(years) < 2024
+
+
+_LONE_CITES = re.compile(r"\s*\n\s*((?:\[\d{1,2}\])+)\s*$")
+
+
+def _attach_trailing_citations(answer: str) -> str:
+    """'...last item\n\n[1]' -> '...last item [1]' (a citation alone on the last line looks broken)."""
+    return _LONE_CITES.sub(r" \1", answer.rstrip())
 
 
 def _renumber_citations(answer: str, chunks) -> tuple[str, list[dict]]:
@@ -226,6 +245,16 @@ class ChatService:
             async for ev in self._finish(result, started, route):
                 yield ev
             return
+        if route.intent == "out_of_scope" and settings.get("general_knowledge_fallback"):
+            # e.g. "What is the capital of Rwanda?": a short labelled general answer when the question is
+            # simple background knowledge; the general prompt refuses anything else (then the usual reply).
+            text, g_usage = await self._general_answer(route, ans_lang, message)
+            if text:
+                self._set_general(result, text, ans_lang)
+                yield "delta", {"text": text}
+                async for ev in self._finish(result, started, route, usage=g_usage):
+                    yield ev
+                return
         if route.intent in ("greeting", "out_of_scope", "abusive"):
             already_greeted = any(m["role"] == "assistant" for m in hist)
             key = "greeting_again" if route.intent == "greeting" and already_greeted else route.intent
@@ -343,13 +372,16 @@ class ChatService:
         if ans_lang == "rw":
             answer = _fix_rw_terms(answer)
         if cited:
-            answer, result.sources = _renumber_citations(answer, res.chunks)
+            answer, result.sources = _renumber_citations(_attach_trailing_citations(answer), res.chunks)
         else:
             result.sources = _sources_for(res.chunks[:2], set())
         result.answer = answer
         cited_chunks = [res.chunks[i - 1] for i in cited] if cited else res.chunks[:2]
         if any(c.doc_type in REGULATORY_TYPES for c in cited_chunks):
             result.disclaimer = t("disclaimer", ans_lang)
+        if any(_is_older_regulation(c) for c in cited_chunks):
+            # e.g. fees from the 2019 CEO regulations, made under the previous mining law
+            result.notice = t("older_source_note", ans_lang)
         async for ev in self._finish(result, started, route, top_score=res.max_vector_score, usage=stream.usage,
                                      answered=True):
             yield ev
@@ -408,8 +440,50 @@ class ChatService:
         async for ev in self._finish(result, started, route, usage=getattr(stream, "usage", None)):
             yield ev
 
+    @staticmethod
+    def _set_general(result: ChatResult, text: str, lang: str) -> None:
+        result.action = "general_knowledge"
+        result.answer = text
+        result.sources = []
+        result.disclaimer = t("general_note", lang)
+
+    async def _general_answer(self, route: _Route, lang: str, question: str) -> tuple[str | None, Any]:
+        """Short answer from the model's general knowledge, or None when the question is out of bounds."""
+        user = f"Question: {question}"
+        if route.standalone_question and route.standalone_question != question:
+            user += f"\n(Meaning in context: {route.standalone_question})"
+        stream = None
+        try:
+            stream = get_llm().stream_answer(prompts.general_system(lang), [{"role": "user", "content": user}])
+            text = "".join([d async for d in stream]).strip()
+        except LLMError as e:
+            log.warning("general-knowledge fallback failed: %s", e)
+            return None, None
+        usage = getattr(stream, "usage", None)
+        if not text or NOT_COVERED in text or text.startswith("<<"):
+            return None, usage
+        text = re.sub(r"\s*\[\d{1,2}\]", "", text)  # no citation markers: there are no sources
+        # the widget shows the label; drop it if the model wrote it too
+        text = re.sub(r"^\s*\**(general information|information générale|amakuru rusange)[^:\n]{0,80}:\**\s*", "",
+                      text, flags=re.IGNORECASE)
+        if lang == "rw":
+            text = _fix_rw_terms(text)
+        return text, usage
+
     async def _not_covered(self, result: ChatResult, started: float, route: _Route, res: RetrievalResult,
                            lang: str, question: str, reason: str, usage=None):
+        if await settings_store.get("general_knowledge_fallback"):
+            text, g_usage = await self._general_answer(route, lang, question)
+            if text:
+                # Labelled general knowledge. The question is still logged as a knowledge gap so RMB can
+                # publish an official answer, which then replaces this one.
+                self._set_general(result, text, lang)
+                yield "delta", {"text": text}
+                async for ev in self._finish(result, started, route, top_score=res.max_vector_score,
+                                             usage=g_usage or usage, unanswered_reason="general_knowledge",
+                                             question=question):
+                    yield ev
+                return
         result.action = "not_covered"
         result.answer = t("not_covered", lang)
         result.form = forms.form_payload("general_enquiry", {"question": question}, lang)

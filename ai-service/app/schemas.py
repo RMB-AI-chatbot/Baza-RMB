@@ -53,7 +53,7 @@ class ChatResponse(BaseModel):
     language: str
     intent: str
     category: str
-    action: Literal["none", "form", "emergency", "handover", "not_covered"]
+    action: Literal["none", "form", "emergency", "handover", "not_covered", "general_knowledge"]
     sources: list[Source] = []
     disclaimer: str | None = None
     form: FormSpec | None = None

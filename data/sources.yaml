@@ -692,3 +692,394 @@ documents:
     version: live page
     review_date: 2027-03-31
     status: active
+
+  # ------------------------------------------------------------ RMB publications (PDF), added 2026-12-01
+  # Downloaded automatically from source_url by `python -m app.cli ingest` when the file is missing.
+  # Short file names: some official names exceed the Windows path limit.
+  # The 2019 CEO regulations were made under the previous mining law; RMB publishes them on its website.
+  # RMB Legal Unit to confirm which provisions still apply under Law n° 072/2024.
+  - id: guide-key-things-law-072
+    title: "Key things to know about the Mining and Quarry Operations Law n° 072/2024 (RMB summary)"
+    short_title: "Key things to know - Law 072/2024"
+    doc_type: guide
+    category: licensing
+    file: raw/guide-key-things-law-072.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Guidelines/Key_Things_to_Know_about_the_Law_n___0722024of_26062024_on_mining_and_quarry_operations.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Communications (to be confirmed)
+    version: "as published on rmb.gov.rw"
+    review_date: 2027-06-30
+    status: active
+
+  - id: guide-mining-safety-standards
+    title: "Mining Safety Standards (RMB)"
+    short_title: "Mining Safety Standards"
+    doc_type: guide
+    category: health_safety
+    file: raw/guide-mining-safety-standards.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Guidelines/Mining_Safety_Standards.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Inspection and Enforcement (to be confirmed)
+    version: "as published on rmb.gov.rw"
+    review_date: 2027-06-30
+    status: active
+
+  - id: guide-mining-licence-application
+    title: "Application form and checklist: small, medium and large-scale mining licence"
+    short_title: "Mining licence application form"
+    doc_type: guide
+    category: licensing
+    file: raw/guide-mining-licence-application.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Guidelines/SMALL_SCALE__MEDIUM_SCALE_AND_LARGE_SCALE_MINING_LICENSE.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Licensing (to be confirmed)
+    version: "as published on rmb.gov.rw"
+    review_date: 2027-06-30
+    status: active
+
+  - id: guide-mining-licence-renewal
+    title: "Application form and checklist: renewal of a small, medium or large-scale mining licence"
+    short_title: "Mining licence renewal form"
+    doc_type: guide
+    category: licensing
+    file: raw/guide-mining-licence-renewal.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Guidelines/SMALL_SCALE__MEDIUM_SCALE_AND_LARGE_SCALE_MINING_LICENSE_RENEWAL.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Licensing (to be confirmed)
+    version: "as published on rmb.gov.rw"
+    review_date: 2027-06-30
+    status: active
+
+  - id: guide-ohs
+    title: "Guidelines: Occupational Health and Safety in the Mining Sector"
+    short_title: "OHS Guidelines (mining)"
+    doc_type: guide
+    category: health_safety
+    file: raw/guide-ohs.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Guidelines/Validated_-_OHS_Guidelines_-_Design_Ver_2.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Inspection and Enforcement (to be confirmed)
+    version: "validated version 2"
+    review_date: 2027-06-30
+    status: active
+
+  - id: guide-environmental-social
+    title: "Guidelines: Environmental and Social Protection in the Mining Sector"
+    short_title: "Environmental & Social Guidelines"
+    doc_type: guide
+    category: environment
+    file: raw/guide-environmental-social.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Guidelines/Vaidated_-_Environmental_Guidelines_-_Design_Ver_3_1.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Mining Operations and Environment (to be confirmed)
+    version: "validated version 3.1"
+    review_date: 2027-06-30
+    status: active
+
+  - id: list-licensed-service-providers
+    title: "List of companies licensed to provide services related to mining and quarry operations in Rwanda"
+    short_title: "Licensed service providers (list)"
+    doc_type: directory
+    category: licensing
+    file: raw/list-licensed-service-providers.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Guidelines/LIST_OF_THE_COMPANIES_LICENSED_FOR_THE_PROVISION_OF_SERVICES_RELATED_TO_MINING_AND_QUARRY_OPERATIONS_IN_RWANDA.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Licensing (to be confirmed)
+    version: "as published on rmb.gov.rw"
+    review_date: 2027-06-30
+    status: active
+
+  - id: list-service-provision-licences
+    title: "List of service provision licences (mining and quarry operations)"
+    short_title: "Service provision licences (list)"
+    doc_type: directory
+    category: licensing
+    file: raw/list-service-provision-licences.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Guidelines/List_of_service_provisions_licenses.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Licensing (to be confirmed)
+    version: "as published on rmb.gov.rw"
+    review_date: 2027-06-30
+    status: active
+
+  - id: gender-strategy
+    title: "Gender Strategy for the mining sector in Rwanda"
+    short_title: "Mining sector Gender Strategy"
+    doc_type: other
+    category: general
+    file: raw/gender-strategy.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Guidelines/GENDER_STRATEGY.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB (to be confirmed)
+    version: "as published on rmb.gov.rw"
+    review_date: 2027-06-30
+    status: active
+
+  - id: law-establishing-rmb
+    title: "Presidential Order n° 028/01 of 18/05/2023 governing Rwanda Mines, Petroleum and Gas Board"
+    short_title: "Presidential Order on RMB (n° 028/01)"
+    law_reference: "Presidential Order n° 028/01 of 18/05/2023"
+    doc_type: law
+    category: general
+    file: raw/law-establishing-rmb.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Laws/LAW_ESTABLISHING_RMB.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° Special of 25/05/2023"
+    effective_date: 2023-05-25
+    review_date: 2027-06-30
+    status: active
+
+  - id: mo-001-2026-dynamites
+    title: "Ministerial Order n° 001/MININTER/26 of 15/10/2026 on authorisations relating to dynamites or their accessories"
+    short_title: "Ministerial Order on dynamites (2026)"
+    law_reference: "Ministerial Order n° 001/MININTER/26 of 15/10/2026"
+    doc_type: law
+    category: health_safety
+    file: raw/mo-001-2026-dynamites.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Laws/MINISTERIAL_ORDER_N___001_MININTER_26_OF_15_10_2026_ON_AUTHORISATIONS_RELATING_TO_DYNAMITES_OR_ACCESSORIES.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° Special of 20/10/2026"
+    effective_date: 2026-10-20
+    review_date: 2027-06-30
+    status: active
+
+  - id: reg-001-2019-rehabilitation-guarantee
+    title: "Regulations of the CEO n° 001/MINES/RMB/2019 determining the nature, amount and deposit of the environmental rehabilitation guarantee"
+    short_title: "CEO Regulation 001/2019 (rehabilitation guarantee)"
+    law_reference: "Regulations of the CEO n° 001/MINES/RMB/2019 of 18/07/2019"
+    doc_type: regulation
+    category: environment
+    file: raw/reg-001-2019-rehabilitation-guarantee.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Regulations/Regulations_of_the_CEO_No_001.MINES.RMB.2019_of_18.07.2019_determining_the_nature__amount_and_deposit_of_environmental_rehabilitation_guarantee.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° 29 bis of 29/07/2019"
+    effective_date: 2019-07-29
+    review_date: 2027-06-30
+    status: active
+
+  - id: reg-002-2019-services
+    title: "Regulations of the CEO n° 002/MINES/RMB/2019 determining the provision of services relating to mining and quarry operations"
+    short_title: "CEO Regulation 002/2019 (service providers)"
+    law_reference: "Regulations of the CEO n° 002/MINES/RMB/2019 of 18/07/2019"
+    doc_type: regulation
+    category: licensing
+    file: raw/reg-002-2019-services.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Regulations/Regulations_of_the_CEO_No_002.MINES.RMB.2019_of_18.07.2019_determining_the_provision_of_Services_relating_to_mining_and_quarry_operations.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° 29 bis of 29/07/2019"
+    effective_date: 2019-07-29
+    review_date: 2027-06-30
+    status: active
+
+  - id: reg-003-2019-processing-trading
+    title: "Regulations of the CEO n° 003/MINES/RMB/2019 on the content of mineral processing and trading licences and how they are granted"
+    short_title: "CEO Regulation 003/2019 (processing & trading)"
+    law_reference: "Regulations of the CEO n° 003/MINES/RMB/2019 of 18/07/2019"
+    doc_type: regulation
+    category: mineral_trading
+    file: raw/reg-003-2019-processing-trading.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Regulations/Regulations_of_the_CEO_No_003.MINES.RMB.2019_of_18.07.2019_determining_the_content_of_mineral_processing_and_trading_licenses_and_modalities_of_their_granting.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° 29 bis of 29/07/2019"
+    effective_date: 2019-07-29
+    review_date: 2027-06-30
+    status: active
+
+  - id: reg-004-2019-licence-format
+    title: "Regulations of the CEO n° 004/MINES/RMB/2019 on the format and content of a mineral licence and of the agreement with a mining or industrial quarry licence holder"
+    short_title: "CEO Regulation 004/2019 (licence format)"
+    law_reference: "Regulations of the CEO n° 004/MINES/RMB/2019 of 18/07/2019"
+    doc_type: regulation
+    category: licensing
+    file: raw/reg-004-2019-licence-format.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Regulations/Regulations_of_the_CEO_No_004.MINES.RMB.2019_of_18.07.2019_determining_the_format_and_content_of_a_mineral_license_and_the_content_of_an_agreement_with_a_mining_or_industrial_quarry_license_holder.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° 29 bis of 29/07/2019"
+    effective_date: 2019-07-29
+    review_date: 2027-06-30
+    status: active
+
+  - id: reg-005-2019-licence-application
+    title: "Regulations of the CEO n° 005/MINES/RMB/2019 on potential mining areas, categorisation of mines, licence application requirements and tenders"
+    short_title: "CEO Regulation 005/2019 (licence applications)"
+    law_reference: "Regulations of the CEO n° 005/MINES/RMB/2019 of 18/07/2019"
+    doc_type: regulation
+    category: licensing
+    file: raw/reg-005-2019-licence-application.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Regulations/Regulations_of_the_CEO_No_005.MINES.RMB.2019_of_18.07.2019_determining_potential_mining_areas__criteria_for_categorisation_of_mines__modalities_and_requirements_for_mineral_license_application_and_for_tenders.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° 29 bis of 29/07/2019"
+    effective_date: 2019-07-29
+    review_date: 2027-06-30
+    status: active
+
+  - id: reg-006-2019-ore-samples
+    title: "Regulations of the CEO n° 006/MINES/RMB/2019 determining the volume of mineral ore samples"
+    short_title: "CEO Regulation 006/2019 (ore samples)"
+    law_reference: "Regulations of the CEO n° 006/MINES/RMB/2019 of 18/07/2019"
+    doc_type: regulation
+    category: geology
+    file: raw/reg-006-2019-ore-samples.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Regulations/Regulations_of_the_CEO_No_006.MINES.RMB.2019_of_18.07.2019_determining_the_volume_of_mineral_ore_samples.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° 29 bis of 29/07/2019"
+    effective_date: 2019-07-29
+    review_date: 2027-06-30
+    status: active
+
+  - id: reg-007-2019-quarries
+    title: "Regulations of the CEO n° 007/MINES/RMB/2019 on categories of quarries, quarry licence requirements and reporting"
+    short_title: "CEO Regulation 007/2019 (quarries)"
+    law_reference: "Regulations of the CEO n° 007/MINES/RMB/2019 of 18/07/2019"
+    doc_type: regulation
+    category: licensing
+    file: raw/reg-007-2019-quarries.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Regulations/Regulations_of_the_CEO_No_007.MINES.RMB.2019_of_18.07.2019_determining_categories_of_quarries_requirements_for_acquisition_of_quarry_license_and_reporting.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° 29 bis of 29/07/2019"
+    effective_date: 2019-07-29
+    review_date: 2027-06-30
+    status: active
+
+  - id: pmo-079-2019-licence-committee
+    title: "Prime Minister's Order n° 079/03 of 26/07/2019 on the committee in charge of assessing licence applications and disputes in mining and quarrying"
+    short_title: "PM Order 079/03 (licence committee)"
+    law_reference: "Prime Minister's Order n° 079/03 of 26/07/2019"
+    doc_type: law
+    category: licensing
+    file: raw/pmo-079-2019-licence-committee.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Regulations/Prime_Minister_s_Order_No_079_03_of_26.07.2019_determining_the_structure_and_functioning_of_the_Committee_in_charge_of_assessment_of_application_for_licenses_and_disputes_related_to_mining_and_quarrying_operations.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette (2019)"
+    effective_date: 2019-07-26
+    review_date: 2027-06-30
+    status: active
+
+  - id: mo-007-2019-repealing-orders
+    title: "Ministerial Order n° 007/01 of 19/07/2019 repealing Ministerial Orders related to mining and quarry operations"
+    short_title: "Ministerial Order 007/01 (repeals)"
+    law_reference: "Ministerial Order n° 007/01 of 19/07/2019"
+    doc_type: law
+    category: licensing
+    file: raw/mo-007-2019-repealing-orders.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Ministerial_Orders/Ministerial_Order_No_007.01_of_19.07.2019_repealing_Ministerial_Orders_related_to_mining_and_quarry_operations.pdf
+    layout: gazette_trilingual
+    options: {columns: [rw, en, fr]}
+    languages: [en, fr, rw]
+    owner: RMB Legal Unit (to be confirmed)
+    version: "Official Gazette n° 29 bis of 29/07/2019"
+    effective_date: 2019-07-29
+    review_date: 2027-06-30
+    status: active
+
+  - id: env-requirements-mining-quarry
+    title: "Requirements on environmental protection to guide mining and quarry operations"
+    short_title: "Environmental requirements (mining & quarry)"
+    doc_type: guide
+    category: environment
+    file: raw/env-requirements-mining-quarry.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Ministerial_Orders/REQUIREMENTS_ON_ENVIRONMENTAL_PROTECTION_TO_GUIDE_MINING_AND_QUARRY_OPERATIONS.pdf
+    layout: ocr
+    languages: [en]
+    owner: RMB Mining Operations and Environment (to be confirmed)
+    version: "as published on rmb.gov.rw"
+    review_date: 2027-06-30
+    status: active
+
+  - id: env-requirements-mining-quarry-rw
+    title: "Ibikwiye kwitabwaho mu bucukuzi bw'amabuye y'agaciro na kariyeri mu kurinda ibidukikije"
+    short_title: "Kurinda ibidukikije mu bucukuzi (RW)"
+    doc_type: guide
+    category: environment
+    file: raw/env-requirements-mining-quarry-rw.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Ministerial_Orders/IBIKWIYE_KWITABWAHO-_MU_BUCUKUZI_BW_AMABUYE_Y_AGACIRO_NA_KARIYERI_MU_KURINDA_IBIDUKIKIJE.pdf
+    layout: ocr
+    languages: [rw]
+    owner: RMB Mining Operations and Environment (to be confirmed)
+    version: "as published on rmb.gov.rw"
+    review_date: 2027-06-30
+    status: active
+
+  - id: policy-upstream-petroleum-2013
+    title: "National Upstream Petroleum Policy for Rwanda (adopted by Cabinet on 12 June 2013)"
+    short_title: "Upstream Petroleum Policy (2013)"
+    doc_type: other
+    category: petroleum_gas
+    file: raw/policy-upstream-petroleum-2013.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Policies/Upstream_Petroleum_Policy_Adopted_by_Cabinet_of_12_June_2013.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Petroleum and Gas (to be confirmed)
+    version: "April 2013"
+    effective_date: 2013-06-12
+    review_date: 2027-06-30
+    status: active
+
+  - id: pitchbook-may-2025
+    title: "Rwanda Mining Investment Pitchbook (May 2025)"
+    short_title: "Mining Investment Pitchbook (May 2025)"
+    doc_type: prospectus
+    category: investment
+    file: raw/pitchbook-may-2025.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Pitchbook/Rwanda_Mining_Investment_Pitchbook__May_2025.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Investment Promotion (to be confirmed)
+    version: "May 2025"
+    effective_date: 2025-05-01
+    review_date: 2027-06-30
+    status: active
+
+  - id: pitchbook-annexes-dec-2025
+    title: "Annexes to the Rwanda Mining Investment Pitchbook (2 December 2025)"
+    short_title: "Pitchbook annexes (Dec 2025)"
+    doc_type: prospectus
+    category: investment
+    file: raw/pitchbook-annexes-dec-2025.pdf
+    source_url: https://www.rmb.gov.rw/fileadmin/user_upload/RMB/Publications/Pitchbook/Annexes_for_Rwanda_Mining_Investment_Pitchbook_02.12.2025.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Investment Promotion (to be confirmed)
+    version: "02/12/2025"
+    effective_date: 2025-12-02
+    review_date: 2027-06-30
+    status: active

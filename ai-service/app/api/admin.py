@@ -184,7 +184,7 @@ async def list_conversations(days: int = Query(30, le=365), category: str | None
                           coalesce(mode() WITHIN GROUP (ORDER BY category)
                                      FILTER (WHERE intent NOT IN ('greeting', 'about_assistant', 'out_of_scope', 'abusive')),
                                    'general') AS category,
-                          bool_or(action = 'not_covered') AS had_unanswered, bool_or(action = 'emergency') AS had_emergency,
+                          bool_or(action IN ('not_covered', 'general_knowledge')) AS had_unanswered, bool_or(action = 'emergency') AS had_emergency,
                           bool_or(action = 'form') AS had_form, bool_or(action = 'handover') AS had_handover,
                           bool_or(answered) AS had_answer, bool_or(intent NOT IN ('greeting', 'about_assistant')) AS had_request,
                           count(*) AS replies, max(created_at) AS last_at, avg(latency_ms)::int AS avg_latency_ms
@@ -262,6 +262,7 @@ async def analytics_summary(days: int = Query(30, ge=1, le=365), category: str |
                  count(*) FILTER (WHERE role='assistant' AND intent='question')     AS information_requests,
                  count(*) FILTER (WHERE role='assistant' AND intent='question' AND answered) AS answered,
                  count(*) FILTER (WHERE role='assistant' AND action='not_covered')  AS not_covered,
+                 count(*) FILTER (WHERE role='assistant' AND action='general_knowledge') AS general_knowledge,
                  count(*) FILTER (WHERE role='assistant' AND action='form')         AS forms_offered,
                  count(*) FILTER (WHERE role='assistant' AND action='emergency')    AS emergencies,
                  count(*) FILTER (WHERE role='assistant' AND action='handover')     AS handovers,
