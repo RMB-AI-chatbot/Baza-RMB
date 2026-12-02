@@ -1083,3 +1083,75 @@ documents:
     effective_date: 2025-12-02
     review_date: 2027-06-30
     status: active
+
+  # --- Documents provided by RMB staff (December 2026), not downloaded from rmb.gov.rw -------------------
+  # source_url is empty: the files travel with scripts/export-knowledge.sh. Slide decks (.pptx) were converted
+  # to text PDFs (one page per slide). Removed while converting, because they contradict other RMB documents
+  # or are out of date (RMB to confirm): the methane volumes "44 bcm" and "22.4 bcm / 15.9 bcm extractable",
+  # "sediment thickness up to 3.5 km" (other documents: 5 km), the pitchbook deadline of 3 March 2026, and
+  # "tax on precious metals and gemstones: 2%" (Law n° 056/2024, Article 4: gold 0.5%, gemstones 2%).
+  - id: geology-mineral-deposits-summary
+    title: "Mineral commodities, mineralization styles and geographical distribution of mineral resources in Rwanda"
+    short_title: "Geology and mineral deposits of Rwanda (summary)"
+    doc_type: guide
+    category: geology
+    file: raw/geology-mineral-deposits-summary.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Geology and Mineral Exploration (to be confirmed)
+    version: undated (provided by RMB, 2026)
+    review_date: 2027-06-30
+    status: active
+
+  - id: mps-lake-kivu-gas-2023
+    title: "Revised Management Prescriptions for the Development of Lake Kivu Gas Resources (2023), Deliverable 4 (Deltares, for the Governments of Rwanda and the DR Congo)"
+    short_title: "Lake Kivu gas Management Prescriptions (2023)"
+    doc_type: other
+    category: petroleum_gas
+    file: raw/mps-lake-kivu-gas-2023.pdf
+    layout: ocr
+    languages: [en]
+    owner: RMB Petroleum and Gas Department (to be confirmed)
+    version: "24 April 2023 (11202538-005-ZWS-0011)"
+    effective_date: 2023-04-24
+    review_date: 2027-06-30
+    status: active
+
+  - id: pres-hydrocarbon-kivu-aow-2026
+    title: "Hydrocarbon Potential of Lake Kivu Basin, Rwanda: an exploration and production opportunity (RMB presentation, Africa Oil Week 2026, Ghana)"
+    short_title: "Lake Kivu hydrocarbon potential (AOW 2026)"
+    doc_type: prospectus
+    category: petroleum_gas
+    file: raw/pres-hydrocarbon-kivu-aow-2026.pdf
+    layout: slides
+    languages: [en]
+    owner: RMB Petroleum and Gas Department (to be confirmed)
+    version: "2026"
+    review_date: 2027-06-30
+    status: active
+
+  - id: pres-petroleum-gas-sector
+    title: "Overview of Rwanda's Oil and Gas Sector and Opportunities (RMB presentation)"
+    short_title: "Oil and gas sector overview (RMB presentation)"
+    doc_type: prospectus
+    category: petroleum_gas
+    file: raw/pres-petroleum-gas-sector.pdf
+    layout: slides
+    languages: [en]
+    owner: RMB Petroleum and Gas Department (to be confirmed)
+    version: undated (provided by RMB, 2026)
+    review_date: 2027-06-30
+    status: active
+
+  - id: pres-mining-investment-2026
+    title: "Africa's Emerging Mining Destination: investment and business opportunities in Rwanda's mining, petroleum and gas sector (RMB presentation, 2026)"
+    short_title: "Mining investment opportunities (RMB presentation 2026)"
+    doc_type: prospectus
+    category: investment
+    file: raw/pres-mining-investment-2026.pdf
+    layout: slides
+    languages: [en]
+    owner: RMB Investment Promotion (to be confirmed)
+    version: "2026"
+    review_date: 2027-06-30
+    status: active

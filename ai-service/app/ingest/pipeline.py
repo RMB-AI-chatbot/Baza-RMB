@@ -185,6 +185,27 @@ def _ocr_blocks(pdf: pymupdf.Document, doc_id: str, pages: list[int], report: In
     return blocks
 
 
+_SLIDE_NUMBER = re.compile(r"^\s*\d{1,3}\s*$")
+
+
+def slide_rows(doc_row: dict, pages: list[str], language: str) -> list[ChunkRow]:
+    """Presentations: one chunk per slide. Slides are short, so the generic chunker would cut them into
+    fragments that the noise filter then drops; a whole slide keeps its title, figures and context together."""
+    rows = []
+    for no, raw in enumerate(pages, 1):
+        lines = [l.strip() for l in raw.splitlines() if l.strip() and not _SLIDE_NUMBER.match(l)]
+        text = "\n".join(lines)
+        if len(text) < 40 or re.fullmatch(r"(?is)\W*thank\W*you\W*", text):
+            continue
+        heading = next((l for l in lines if len(l) > 3), lines[0])[:200]
+        rows.append(ChunkRow(
+            language=language, section_key=f"slide-{no}", section_ref=f"slide {no}", heading=heading,
+            chapter=None, page_start=no, page_end=no, text=text,
+            embed_text=f"{doc_row['short_title']} | {heading}\n{text}",
+        ))
+    return rows
+
+
 def _pdf_rows(doc_row: dict, path: Path, report: IngestReport) -> list[ChunkRow]:
     pdf = pymupdf.open(path)
     report.pages = pdf.page_count
@@ -196,6 +217,8 @@ def _pdf_rows(doc_row: dict, path: Path, report: IngestReport) -> list[ChunkRow]
 
     if layout == "gazette_trilingual":
         return _law_rows(doc_row, pdf, report)
+    if layout == "slides":
+        return slide_rows(doc_row, [pg.get_text() for pg in pdf], lang)
     if layout == "ocr":
         first, last = page_range or (1, pdf.page_count)
         blocks = _ocr_blocks(pdf, doc_row["id"], list(range(first, last + 1)), report)

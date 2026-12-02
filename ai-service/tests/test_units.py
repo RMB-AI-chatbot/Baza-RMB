@@ -263,3 +263,14 @@ def test_noise_chunks_are_skipped():
     assert is_noise_chunk("Sustainable Development of the Mining Sector in Rwanda Guidelines")
     assert not is_noise_chunk("The policy goal is to create a conducive environment to accelerate petroleum "
                               "exploration activities in Rwanda with a view to production.")
+
+
+def test_slide_rows_keep_one_chunk_per_slide():
+    from app.ingest.pipeline import slide_rows
+
+    pages = ["Methane Gas and Exploitation\n5 concession blocks\n8", "THANK YOU", "",
+             "Why invest?\nRDB one stop centre for business registration and work permits\n9"]
+    rows = slide_rows({"short_title": "Deck"}, pages, "en")
+    assert [r.section_ref for r in rows] == ["slide 1", "slide 4"]
+    assert rows[0].heading == "Methane Gas and Exploitation"
+    assert "8" not in rows[0].text.split("\n")  # slide number removed

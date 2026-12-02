@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS kb.documents (
     source_url          text,
     file_path           text,                           -- relative to DATA_DIR
     file_sha256         text,
-    layout              text NOT NULL DEFAULT 'auto',   -- auto | gazette_trilingual | simple | ocr | webpage
+    layout              text NOT NULL DEFAULT 'auto',   -- auto | gazette_trilingual | simple | ocr | slides | webpage | faq
     languages           text[] NOT NULL DEFAULT '{en}',
     owner               text,
     version             text,

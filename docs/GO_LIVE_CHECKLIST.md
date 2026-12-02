@@ -6,8 +6,10 @@ decisions and confirmations below, which only RMB can give.
 ## What works today
 
 - Chat in English, French and Kinyarwanda, with follow-up questions (the last turns of the conversation are remembered).
-- Answers come from 73 official sources: the mining, quarry, petroleum and minerals-tax laws, the 2019 CEO regulations,
-  ministerial orders, RMB guides, lists, the investment prospectus and pitchbook, 30 rmb.gov.rw and Mining Week pages,
+- Answers come from 78 official sources: the mining, quarry, petroleum and minerals-tax laws, the 2019 CEO regulations,
+  ministerial orders, RMB guides, lists, the investment prospectus and pitchbook, the geology and mineral deposits
+  summary, RMB's oil, gas and mining investment presentations, the Lake Kivu gas Management Prescriptions (2023),
+  30 rmb.gov.rw and Mining Week pages,
   and the RMB FAQ (59 entries). Each answer cites its source with a link.
 - Answers based on the 2019 regulations carry a note asking the reader to confirm with RMB that they still apply.
 - When the documents have no answer: either a short general-knowledge answer clearly labelled "General information,
@@ -15,7 +17,7 @@ decisions and confirmations below, which only RMB can give.
   Every such question is logged in the portal as a gap to fill.
 - Cases (complaints, requests) are routed to units and tracked in the admin portal.
 - Measured on the evaluation set (98 answerable questions): the right source is in the top 6 results for 91% of them.
-  45 automated tests pass.
+  46 automated tests pass.
 
 ## Before public launch (RMB to decide or confirm)
 
@@ -23,11 +25,12 @@ decisions and confirmations below, which only RMB can give.
 |---|------|-----------------|
 | 1 | Emergency contacts: 112, 2930 and the RMB phone are marked as examples until RMB confirms them | Portal > Settings |
 | 2 | Case routing: which unit receives which category, and the response times promised to the public | Portal > Settings / Cases |
-| 3 | The 8 open FAQ questions (`needs_rmb` in `data/faq_drafts.yaml`), most importantly **whether the 2019 licence fees still apply under Law n° 072/2024** | Portal > FAQ |
+| 3 | The 12 open questions (`needs_rmb` in `data/faq_drafts.yaml`), most importantly **whether the 2019 licence fees still apply under Law n° 072/2024**, and the Lake Kivu methane volume (two RMB presentations give different figures) | Portal > FAQ |
 | 4 | Keep or switch off the general-knowledge answers (on by default) | Portal > Settings |
 | 5 | Who writes and who approves FAQ entries (four-eyes rule: the approver must be a different person) | Portal > Users |
-| 6 | Four documents need a human check of their text: safety standards guide and environmental & social guide (cover page not read), CEO regulation 007/2019 (Article 18), petroleum law 13/2016 Kinyarwanda version (Articles 7 and 22) | Portal > Documents |
+| 6 | Two documents need a human check of their text: CEO regulation 007/2019 (Article 18) and petroleum law 13/2016 Kinyarwanda version (Articles 7 and 22) | Portal > Documents |
 | 7 | The full 2025 Pitchbook PDF if RMB wants it included (only the annexes are online) | `data/sources.yaml` |
+| 8 | Confirm the documents provided by staff in December 2026 may be quoted publicly, in particular the Lake Kivu gas Management Prescriptions (signed Rwanda–DR Congo document, its text is kept out of the public GitHub repository) | `data/sources.yaml` |
 
 ## Technical steps for the production server
 
