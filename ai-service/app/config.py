@@ -72,6 +72,9 @@ class Settings(BaseSettings):
     environment: str = "development"
     # Conversations older than this are deleted by `python -m app.cli purge` (run daily by the scheduler). 0 = keep.
     chat_retention_days: int = 365
+    # Database connections kept by the AI service. Lower it when the database limits connections
+    # (e.g. the Supabase free pooler in the Hugging Face pilot).
+    db_pool_max: int = 10
 
     @property
     def is_production(self) -> bool:

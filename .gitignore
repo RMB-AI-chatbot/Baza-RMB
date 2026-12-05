@@ -16,3 +16,7 @@ data/ai-service.log
 
 # Scanned document provided by RMB staff: OCR text kept out of the public repository
 data/extracted/mps-lake-kivu-gas-2023/
+
+# Free pilot (docs/PILOT_HUGGINGFACE.md)
+.env.pilot
+.pilot-space/

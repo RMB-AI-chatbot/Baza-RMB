@@ -30,7 +30,7 @@ async def lifespan(app: FastAPI):
         for p in problems:
             logging.getLogger("baza").critical("configuration: %s", p)
         raise RuntimeError("Refusing to start in production with an unsafe configuration (see the log above).")
-    await open_pool()
+    await open_pool(max_size=s.db_pool_max)
     await anyio.to_thread.run_sync(warm_up)  # load the embedding model before the first request
     yield
     await close_pool()
