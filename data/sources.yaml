@@ -1139,19 +1139,34 @@ documents:
     layout: slides
     languages: [en]
     owner: RMB Petroleum and Gas Department (to be confirmed)
-    version: undated (provided by RMB, 2026)
+    version: "last edited 8 January 2026 (provided by RMB)"
+    review_date: 2027-06-30
+    status: active
+
+  - id: brief-lake-kivu-petroleum-opportunity-2026
+    title: "Opportunity for Petroleum Exploration and Production in the Lake Kivu Basin (RMB brief for investors, January 2026)"
+    short_title: "Lake Kivu petroleum opportunity (RMB brief 2026)"
+    doc_type: prospectus
+    category: petroleum_gas
+    file: raw/brief-lake-kivu-petroleum-opportunity-2026.pdf
+    layout: simple
+    languages: [en]
+    owner: RMB Petroleum and Gas Department (to be confirmed)
+    version: "20 January 2026 (provided by RMB)"
+    effective_date: 2026-01-20
     review_date: 2027-06-30
     status: active
 
   - id: pres-mining-investment-2026
     title: "Africa's Emerging Mining Destination: investment and business opportunities in Rwanda's mining, petroleum and gas sector (RMB presentation, 2026)"
     short_title: "Mining investment opportunities (RMB presentation 2026)"
+    # Version presented to the Indonesian delegation (last edited 2 December 2026); replaces the earlier 2026 copy.
     doc_type: prospectus
     category: investment
     file: raw/pres-mining-investment-2026.pdf
     layout: slides
     languages: [en]
     owner: RMB Investment Promotion (to be confirmed)
-    version: "2026"
+    version: "2 December 2026 (presentation to the Indonesian delegation)"
     review_date: 2027-06-30
     status: active
