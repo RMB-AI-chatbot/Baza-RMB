@@ -25,7 +25,7 @@ trackable cases (complaints, illegal-mining reports, meeting and data requests).
 | `nginx/` | Reverse proxy: `nginx.conf` (development), `templates/` + `portal-allow.conf` (production, HTTPS) |
 | `web/` | Chat widget (`web/widget/baza-widget.js`) and developer test pages |
 | `scripts/` | Server scripts: deploy, migrate, backup, restore, knowledge export/import, status |
-| `docs/` | [Deployment guide](docs/DEPLOYMENT.md) (IT) · [Staff guide](docs/STAFF_GUIDE.md) · [Frontend integration](docs/FRONTEND_INTEGRATION.md) |
+| `docs/` | **[Project documentation](docs/PROJECT_DOCUMENTATION.md)** (start here) · [Deployment guide](docs/DEPLOYMENT.md) (IT) · [Staff guide](docs/STAFF_GUIDE.md) · [Frontend integration](docs/FRONTEND_INTEGRATION.md) |
 
 ## Deploying to RMB's server
 
