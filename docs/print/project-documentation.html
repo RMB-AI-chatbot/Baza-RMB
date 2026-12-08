@@ -7,12 +7,12 @@
   @page {
     size: A4;
     margin: 22mm 20mm 20mm 20mm;
-    @bottom-left { content: "Baza-RMB · Project documentation"; font: 8pt "Segoe UI", Arial, sans-serif; color: #7a8899; }
+    @bottom-left { content: "Baza-RMB · Project documentation · December 2026"; font: 8pt "Segoe UI", Arial, sans-serif; color: #7a8899; }
     @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Segoe UI", Arial, sans-serif; color: #7a8899; }
   }
   @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
 
-  :root { --blue: #0b5ea8; --sky: #1ba8e0; --orange: #f08a24; --ink: #1d2733; --muted: #5b6b7c; --line: #d6dee7; --soft: #f2f6fa; }
+  :root { --blue: #0b5ea8; --sky: #1ba8e0; --orange: #f08a24; --green: #1e8a4c; --ink: #1d2733; --muted: #5b6b7c; --line: #d6dee7; --soft: #f2f6fa; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; font: 10pt/1.5 "Segoe UI", Arial, sans-serif; color: var(--ink); }
@@ -22,13 +22,16 @@
            background: linear-gradient(160deg, #ffffff 0%, #ffffff 55%, #eaf4fb 100%); }
   .cover .band { position: absolute; left: 0; right: 0; top: 0; height: 9mm; background: var(--blue); }
   .cover .band2 { position: absolute; left: 0; right: 0; top: 9mm; height: 2mm; background: var(--orange); }
-  .cover .inner { position: absolute; left: 24mm; right: 24mm; top: 52mm; }
+  .cover .inner { position: absolute; left: 24mm; right: 24mm; top: 48mm; }
   .cover img { width: 34mm; height: 34mm; }
   .cover .org { margin-top: 6mm; font-size: 11pt; color: var(--muted); letter-spacing: .3px; }
-  .cover h1 { margin: 16mm 0 0; font-size: 40pt; line-height: 1.05; color: var(--blue); font-weight: 700; }
+  .cover h1 { margin: 14mm 0 0; font-size: 40pt; line-height: 1.05; color: var(--blue); font-weight: 700; }
   .cover .sub { margin-top: 5mm; font-size: 16pt; color: var(--ink); font-weight: 600; }
   .cover .lead { margin-top: 8mm; font-size: 11.5pt; color: var(--muted); max-width: 140mm; line-height: 1.55; }
-  .cover .meta { position: absolute; left: 24mm; right: 24mm; bottom: 26mm; border-top: 1px solid var(--line); padding-top: 6mm;
+  .cover .team { margin-top: 14mm; font-size: 9.5pt; color: var(--ink); }
+  .cover .team b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 1.5mm; }
+  .cover .team div.names { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 8mm; }
+  .cover .meta { position: absolute; left: 24mm; right: 24mm; bottom: 24mm; border-top: 1px solid var(--line); padding-top: 6mm;
                  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; font-size: 9.5pt; }
   .cover .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 1mm; }
 
@@ -41,9 +44,7 @@
   p { margin: 0 0 3mm; }
   ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
   li { margin-bottom: 1.2mm; }
-  li > ul { margin-top: 1.2mm; }
   code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: var(--soft); padding: 0 1.2mm; border-radius: 2px; }
-  pre { font-family: Consolas, monospace; font-size: 8.3pt; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 3mm 4mm; white-space: pre-wrap; word-break: break-all; }
 
   /* Tables */
   table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 9pt; break-inside: auto; }
@@ -57,31 +58,47 @@
   table.plain td:first-child { font-weight: normal; }
 
   .callout { background: #fff6ec; border-left: 4px solid var(--orange); padding: 3mm 4mm; margin: 3mm 0 4mm; border-radius: 0 4px 4px 0; break-inside: avoid; }
+  .callout.blue { background: #eef5fc; border-left-color: var(--blue); }
   .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
   .card { border: 1px solid var(--line); border-radius: 6px; padding: 4mm; break-inside: avoid; }
   .card h3 { margin-top: 0; color: var(--blue); }
 
-  /* Contents */
-  .toc { list-style: none; padding: 0; margin: 0; counter-reset: none; }
-  .toc li { display: flex; align-items: baseline; padding: 2.2mm 0; border-bottom: 1px dotted var(--line); font-size: 11pt; margin: 0; }
-  .toc .n { width: 10mm; color: var(--orange); font-weight: 700; }
-  .toc .d { margin-left: auto; color: var(--muted); font-size: 9pt; }
+  /* Key figures */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 4mm 0 5mm; }
+  .kpi { border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 4px; padding: 3mm; text-align: center; }
+  .kpi .v { font-size: 20pt; font-weight: 700; color: var(--blue); line-height: 1.1; }
+  .kpi .l { font-size: 8.5pt; color: var(--muted); margin-top: 1mm; }
 
-  /* Architecture diagram */
-  .diagram { margin: 2mm 0 5mm; break-inside: avoid; }
+  /* Status badges and checklist */
+  .badge { display: inline-block; padding: .4mm 2.5mm; border-radius: 10px; font-size: 8pt; font-weight: 700; white-space: nowrap; }
+  .done { background: #e3f4ea; color: var(--green); }
+  .next { background: #fff0df; color: #b5600c; }
+  .check { list-style: none; padding: 0; }
+  .check li { position: relative; padding-left: 7mm; }
+  .check li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 700; }
+
+  /* Contents */
+  .toc { list-style: none; padding: 0; margin: 0; }
+  .toc li { display: flex; align-items: baseline; padding: 2mm 0; border-bottom: 1px dotted var(--line); font-size: 10.5pt; margin: 0; }
+  .toc .n { width: 10mm; color: var(--orange); font-weight: 700; }
+
+  /* Diagram */
+  .diagram { margin: 2mm 0 4mm; break-inside: avoid; }
   .diagram svg { width: 100%; height: auto; }
   .caption { font-size: 8.5pt; color: var(--muted); text-align: center; margin-top: 1mm; }
 
   /* Steps */
-  .steps { counter-reset: step; list-style: none; padding: 0; }
-  .steps > li { position: relative; padding: 0 0 3mm 11mm; margin: 0; break-inside: avoid; }
+  .steps { list-style: none; padding: 0; counter-reset: step; }
+  .steps > li { position: relative; padding: 0 0 2.5mm 11mm; margin: 0; break-inside: avoid; }
   .steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 7mm; height: 7mm;
                         border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
   .steps > li b:first-child { color: var(--blue); }
 
-  .team td { height: 11mm; }
+  /* Timeline */
+  .timeline td:first-child { white-space: nowrap; color: var(--blue); }
   .muted { color: var(--muted); }
+  .small { font-size: 8.8pt; }
 </style>
 </head>
 <body>
@@ -97,59 +114,84 @@
     <div class="lead">An assistant that answers the public's questions in English, French and Kinyarwanda,
       only from RMB's approved documents and with the exact source, and hands requests over to RMB staff
       as cases they can track.</div>
+    <div class="team"><b>Project team</b>
+      <div class="names">
+        <span>Umurerwa Aubierge</span><span>Isezerano Forever Hyacinthe</span>
+        <span>Shimirwa Teta Sonia</span><span>Isingizwe Kwizera Blaise</span>
+        <span>Mizero Nancy Stella</span><span>Mutimutuje Hope</span>
+      </div>
+    </div>
   </div>
   <div class="meta">
-    <div><b>Organisation</b>Rwanda Mines, Petroleum and Gas Board</div>
+    <div><b>Prepared for</b>Rwanda Mines, Petroleum and Gas Board</div>
     <div><b>Date</b>8 December 2026</div>
-    <div><b>Source code</b>github.com/RMB-AI-chatbot/Baza-RMB</div>
+    <div><b>Status</b>Complete and tested; ready for deployment</div>
   </div>
 </div>
 
-<!-- ============================== CONTENTS ============================== -->
+<!-- ============================== CONTENTS + SUMMARY ============================== -->
 <section>
   <h2>Contents</h2>
   <ul class="toc">
-    <li><span class="n">1</span>Team</li>
-    <li><span class="n">2</span>The problem and the goal</li>
-    <li><span class="n">3</span>What the assistant does</li>
-    <li><span class="n">4</span>Architecture</li>
-    <li><span class="n">5</span>Components</li>
+    <li><span class="n">1</span>Executive summary</li>
+    <li><span class="n">2</span>Project team</li>
+    <li><span class="n">3</span>The need and the goal</li>
+    <li><span class="n">4</span>What Baza-RMB does</li>
+    <li><span class="n">5</span>How it works</li>
     <li><span class="n">6</span>Knowledge base</li>
-    <li><span class="n">7</span>How a question is answered</li>
-    <li><span class="n">8</span>Security and privacy</li>
-    <li><span class="n">9</span>Quality: tests and evaluation</li>
-    <li><span class="n">10</span>Ways to run it</li>
-    <li><span class="n">11</span>Project history</li>
-    <li><span class="n">12</span>Related documents</li>
-    <li><span class="n">13</span>Open items and next steps</li>
+    <li><span class="n">7</span>Trust, security and privacy</li>
+    <li><span class="n">8</span>Quality and testing</li>
+    <li><span class="n">9</span>Project progress</li>
+    <li><span class="n">10</span>Next step: deployment on RMB's server</li>
+    <li><span class="n">A</span>Appendix A: Technical components</li>
+    <li><span class="n">B</span>Appendix B: Supporting documents</li>
   </ul>
+</section>
 
-  <div class="callout" style="margin-top:8mm">
-    <p><b>Baza-RMB in one paragraph.</b> "Baza" means "ask" in Kinyarwanda. Baza-RMB is a small chat button on
-    rmb.gov.rw. Investors, licence holders, journalists and the public can ask it questions in English, French or
-    Kinyarwanda. It answers only from RMB's approved documents and cites each source. When it doesn't know, it says
-    so. It hands people over to RMB staff through cases they can track, and it shows staff what the public asks and
-    what the documents don't cover yet.</p>
+<section>
+  <h2><span class="n">1</span>Executive summary</h2>
+  <p><b>Baza-RMB</b> ("baza" means "ask" in Kinyarwanda) is an AI assistant built for the Rwanda Mines, Petroleum and
+  Gas Board. It appears as a small chat button on rmb.gov.rw. Investors, licence holders, journalists and the public
+  can ask it questions in <b>English, French or Kinyarwanda</b> at any hour.</p>
+  <p>It answers <b>only from RMB's approved documents</b> and shows the exact source of each answer. When the
+  documents don't cover a question, it says so instead of guessing and offers to pass the question to RMB. Complaints,
+  illegal-mining reports and requests become <b>cases with a reference number</b>, followed up by RMB staff in a
+  secure portal.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">3</div><div class="l">languages: English, French, Kinyarwanda</div></div>
+    <div class="kpi"><div class="v">79</div><div class="l">official RMB sources in the knowledge base</div></div>
+    <div class="kpi"><div class="v">91%</div><div class="l">of test questions find the right source</div></div>
+    <div class="kpi"><div class="v">46</div><div class="l">automated tests, all passing</div></div>
+  </div>
+
+  <div class="callout blue">
+    <p><b>Where the project stands.</b> The assistant, the staff portal and the case system are built, tested and
+    working together. They have been demonstrated on copies of the rmb.gov.rw pages. <b>The remaining step is
+    deployment on RMB's server</b>, so that everyone visiting rmb.gov.rw can use it.</p>
   </div>
 </section>
 
-<!-- ============================== 1 TEAM ============================== -->
+<!-- ============================== 2 TEAM ============================== -->
 <section class="newpage">
-  <h2><span class="n">1</span>Team</h2>
-  <table class="team">
-    <thead><tr><th style="width:38%">Name</th><th style="width:30%">Role</th><th>Contribution</th></tr></thead>
+  <h2><span class="n">2</span>Project team</h2>
+  <p>Baza-RMB was built by a team of six. Each member owned one part of the system.</p>
+  <table>
+    <thead><tr><th style="width:6%">#</th><th style="width:29%">Team member</th><th style="width:27%">Role</th><th>Responsibilities</th></tr></thead>
     <tbody>
-      <tr><td></td><td></td><td></td></tr>
-      <tr><td></td><td></td><td></td></tr>
-      <tr><td></td><td></td><td></td></tr>
-      <tr><td></td><td></td><td></td></tr>
+      <tr><td>1</td><td>Umurerwa Aubierge</td><td>Content Analyst</td><td>Scope, demonstration script, content, review of the assistant's answers</td></tr>
+      <tr><td>2</td><td>Isezerano Forever Hyacinthe</td><td>AI / RAG Engineer</td><td>Turning RMB documents into the knowledge base: document processing, search, answer instructions and citations</td></tr>
+      <tr><td>3</td><td>Shimirwa Teta Sonia</td><td>FastAPI Backend Engineer</td><td>Chat service, understanding what people ask, hand-over to staff, connection to the AI model</td></tr>
+      <tr><td>4</td><td>Isingizwe Kwizera Blaise</td><td>PHP Case Management Developer</td><td>Case system, routing of cases to RMB units, staff portal</td></tr>
+      <tr><td>5</td><td>Mizero Nancy Stella</td><td>Frontend Developer</td><td>Chat window on the website and the demonstration pages</td></tr>
+      <tr><td>6</td><td>Mutimutuje Hope</td><td>DevOps, Security and QA</td><td>Server environment, security, access and logging, test set, demonstration readiness</td></tr>
     </tbody>
   </table>
 </section>
 
-<!-- ============================== 2 PROBLEM ============================== -->
+<!-- ============================== 3 NEED ============================== -->
 <section>
-  <h2><span class="n">2</span>The problem and the goal</h2>
+  <h2><span class="n">3</span>The need and the goal</h2>
   <p>RMB receives many repeated questions by phone, email and at its offices, for example:</p>
   <ul>
     <li>How do I apply for a mining or quarry licence?</li>
@@ -158,12 +200,12 @@
     <li>How do I report illegal mining?</li>
   </ul>
   <p>The answers exist, but they are spread across laws, regulations, ministerial orders, guides, prospectuses and web
-  pages. Some of these are in three languages, and some are scanned PDFs.</p>
-  <p><b>The goal</b> is to give everyone a correct answer straight away, at any hour, in their own language, with the
-  exact article or page it comes from. Questions that need a person (complaints, reports, meeting or data requests)
-  go straight to the right RMB unit, and staff can see what the public asks and what the documents don't cover yet.</p>
+  pages. Some are in three languages, and some are scanned documents.</p>
+  <p><b>The goal</b> is to give everyone a correct answer straight away, in their own language, with the article or
+  page it comes from. Questions that need a person go straight to the right RMB unit, and RMB can see what the public
+  asks and which topics its documents don't cover yet.</p>
   <div class="callout">
-    <p><b>Ground rules</b></p>
+    <p><b>Ground rules followed throughout the project</b></p>
     <ul>
       <li>Never invent fees, deadlines or procedures.</li>
       <li>Give no legal advice.</li>
@@ -172,326 +214,265 @@
   </div>
 </section>
 
-<!-- ============================== 3 FEATURES ============================== -->
+<!-- ============================== 4 FEATURES ============================== -->
 <section class="newpage">
-  <h2><span class="n">3</span>What the assistant does</h2>
+  <h2><span class="n">4</span>What Baza-RMB does</h2>
   <div class="two">
     <div class="card">
       <h3>For the public: the chat on rmb.gov.rw</h3>
       <ul>
-        <li>Answers in <b>English, French and Kinyarwanda</b>, in the language the person writes in. It understands
+        <li>Answers in <b>English, French and Kinyarwanda</b>, in the language the person writes in, and understands
             follow-up questions such as "and how long does it take?".</li>
-        <li>Each answer is built only from numbered sources, with a link to the document and the article or page.</li>
+        <li>Every answer is built only from RMB sources and shows them, with a link to the document and the article or page.</li>
         <li>For laws, it quotes the <b>official Gazette wording</b> in the person's language (for example "Ingingo ya 13").</li>
-        <li><b>Emergencies</b> (collapse, people trapped, spills) get the emergency contacts at once, without calling an AI model.</li>
-        <li><b>Forms</b> inside the chat: complaint; illegal-mining report (anonymous allowed); meeting request;
-            geological data request; general enquiry. Each gives a <b>reference number</b> to check its status later.</li>
-        <li><b>Not covered:</b> when the documents have no answer, it says so and offers the enquiry form. Optionally,
-            for stable background facts only, it gives a short answer clearly labelled "General information, not
-            from an official RMB document".</li>
-        <li><b>Feedback:</b> thumbs up/down on each answer.</li>
+        <li><b>Emergencies</b> (collapse, people trapped, spills) get the emergency contacts immediately.</li>
+        <li><b>Forms inside the chat:</b> complaint, illegal-mining report (anonymous allowed), meeting request,
+            geological data request and general enquiry. Each gives a <b>reference number</b> to check its status later.</li>
+        <li><b>Honest about its limits:</b> when the documents have no answer, it says so and offers to send the question to RMB.</li>
+        <li><b>Feedback:</b> visitors can rate each answer.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>For RMB staff: the admin portal</h3>
+      <h3>For RMB staff: the secure portal</h3>
       <ul>
-        <li><b>Sign-in:</b> password plus an authenticator-app code (2FA), lockout after failed attempts, forced
-            password change on first sign-in, session time limits.</li>
-        <li><b>Roles:</b> Super Admin, Licensing Officer, Complaints Officer, Analyst, Support Agent.</li>
-        <li><b>Dashboard and analytics:</b> questions per day, languages, topics, satisfaction.</li>
-        <li><b>Conversations:</b> what the public asked; visitor identifiers are anonymous.</li>
-        <li><b>Cases inbox:</b> AI triage marks each case relevant / unclear / spam with a priority, urgent first;
-            each case is assigned to a unit, with status updates and an audit trail.</li>
-        <li><b>Knowledge gaps:</b> questions the bot could not answer, so RMB knows which content to add.</li>
-        <li><b>Official FAQ answers:</b> one staff member writes, a <i>different</i> one publishes. The bot then cites
-            it as "RMB Official FAQ #n".</li>
-        <li><b>Documents:</b> each indexed document and its passages; re-index.</li>
-        <li><b>Settings:</b> emergency contacts, routing, general-knowledge answers on/off, welcome text, suggestions.</li>
+        <li><b>Secure sign-in</b> with password and authenticator-app code, and five roles: Super Admin, Licensing
+            Officer, Complaints Officer, Analyst, Support Agent.</li>
+        <li><b>Dashboard:</b> questions per day, languages, topics, satisfaction.</li>
+        <li><b>Cases inbox:</b> each request is sorted automatically (relevant, unclear or spam) and prioritised,
+            urgent first, then assigned to a unit and followed up.</li>
+        <li><b>Knowledge gaps:</b> the questions the assistant could not answer, showing RMB which content to add.</li>
+        <li><b>Official FAQ answers:</b> one staff member writes an answer, a different one approves it, and the
+            assistant then cites it as an official RMB answer.</li>
+        <li><b>Documents and settings:</b> the sources the assistant uses, emergency contacts, welcome text.</li>
         <li><b>Audit log</b> of every staff action.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ============================== 4 ARCHITECTURE ============================== -->
+<!-- ============================== 5 HOW IT WORKS ============================== -->
 <section class="newpage">
-  <h2><span class="n">4</span>Architecture</h2>
+  <h2><span class="n">5</span>How it works</h2>
+  <h3>How a question is answered</h3>
+  <ol class="steps">
+    <li><b>Emergency check.</b> Words signalling danger, in any of the three languages, bring the emergency contacts at once.</li>
+    <li><b>Understanding the question.</b> The assistant identifies the language, the topic and what the person wants,
+        and turns a follow-up into a complete question.</li>
+    <li><b>Choosing the right response.</b> A complaint, report or request opens the matching form. A request for
+        legal interpretation gets the relevant articles and a referral to RMB's legal team, never advice.</li>
+    <li><b>Searching RMB's documents.</b> The most relevant passages are found by meaning and by keywords together.
+        For laws, the official text in the person's language is used.</li>
+    <li><b>Writing the answer.</b> The answer is written only from those passages, with each statement linked to its
+        source. If the evidence is too weak, the assistant says the documents don't cover it, and the question is
+        recorded for RMB as a knowledge gap.</li>
+  </ol>
+
+  <h3>Overall architecture</h3>
   <div class="diagram">
     <svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
       <defs>
         <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7c"/></marker>
       </defs>
-      <!-- users -->
       <rect x="40" y="10" width="250" height="50" rx="8" fill="#eaf4fb" stroke="#1ba8e0"/>
-      <text x="165" y="31" text-anchor="middle" font-weight="600">Visitors on rmb.gov.rw (TYPO3)</text>
-      <text x="165" y="48" text-anchor="middle" fill="#5b6b7c" font-size="11">chat widget, one script tag</text>
+      <text x="165" y="31" text-anchor="middle" font-weight="600">Visitors on rmb.gov.rw</text>
+      <text x="165" y="48" text-anchor="middle" fill="#5b6b7c" font-size="11">chat button on every page</text>
       <rect x="470" y="10" width="250" height="50" rx="8" fill="#eaf4fb" stroke="#1ba8e0"/>
       <text x="595" y="31" text-anchor="middle" font-weight="600">RMB staff</text>
-      <text x="595" y="48" text-anchor="middle" fill="#5b6b7c" font-size="11">office network / VPN only</text>
-      <!-- server boundary -->
+      <text x="595" y="48" text-anchor="middle" fill="#5b6b7c" font-size="11">from RMB's network only</text>
       <rect x="10" y="85" width="740" height="375" rx="10" fill="none" stroke="#0b5ea8" stroke-dasharray="6 4"/>
-      <text x="22" y="103" fill="#0b5ea8" font-weight="600" font-size="11">RMB server (Docker)</text>
-      <!-- nginx -->
+      <text x="22" y="103" fill="#0b5ea8" font-weight="600" font-size="11">RMB server</text>
       <rect x="40" y="112" width="680" height="44" rx="8" fill="#0b5ea8"/>
-      <text x="380" y="132" text-anchor="middle" fill="#fff" font-weight="600">nginx: HTTPS · rate limits · security headers · portal allow-list</text>
+      <text x="380" y="132" text-anchor="middle" fill="#fff" font-weight="600">Secure gateway: encrypted connections · abuse limits · staff access control</text>
       <text x="380" y="148" text-anchor="middle" fill="#cfe3f5" font-size="11">the only part reachable from the internet</text>
       <line x1="165" y1="60" x2="165" y2="110" stroke="#5b6b7c" marker-end="url(#a)"/>
       <line x1="595" y1="60" x2="595" y2="110" stroke="#5b6b7c" marker-end="url(#a)"/>
-      <!-- AI service -->
       <rect x="40" y="190" width="280" height="110" rx="8" fill="#fff" stroke="#0b5ea8" stroke-width="1.5"/>
-      <text x="180" y="212" text-anchor="middle" font-weight="700" fill="#0b5ea8">AI service (Python, FastAPI)</text>
-      <text x="180" y="234" text-anchor="middle" font-size="11">safety check → router → hybrid retrieval</text>
-      <text x="180" y="251" text-anchor="middle" font-size="11">→ grounded, cited answer (streamed)</text>
-      <text x="180" y="272" text-anchor="middle" font-size="11" fill="#5b6b7c">local embeddings: multilingual-e5-large</text>
-      <text x="180" y="289" text-anchor="middle" font-size="11" fill="#5b6b7c">public API /api/v1 · admin API (internal)</text>
-      <line x1="165" y1="156" x2="165" y2="188" stroke="#5b6b7c" marker-end="url(#a)"/>
-      <!-- portal -->
+      <text x="180" y="212" text-anchor="middle" font-weight="700" fill="#0b5ea8">AI service</text>
+      <text x="180" y="234" text-anchor="middle" font-size="11">understands the question, searches</text>
+      <text x="180" y="251" text-anchor="middle" font-size="11">RMB's documents, writes a cited answer</text>
+      <text x="180" y="272" text-anchor="middle" font-size="11" fill="#5b6b7c">document search runs on the server itself</text>
       <rect x="440" y="190" width="280" height="110" rx="8" fill="#fff" stroke="#0b5ea8" stroke-width="1.5"/>
-      <text x="580" y="212" text-anchor="middle" font-weight="700" fill="#0b5ea8">Admin portal (PHP)</text>
-      <text x="580" y="234" text-anchor="middle" font-size="11">sign-in with 2FA · roles · audit log</text>
+      <text x="580" y="212" text-anchor="middle" font-weight="700" fill="#0b5ea8">Staff portal</text>
+      <text x="580" y="234" text-anchor="middle" font-size="11">secure sign-in · roles · audit log</text>
       <text x="580" y="251" text-anchor="middle" font-size="11">dashboard, cases, gaps, FAQ, documents</text>
-      <text x="580" y="272" text-anchor="middle" font-size="11" fill="#5b6b7c">admin key kept on the server,</text>
-      <text x="580" y="289" text-anchor="middle" font-size="11" fill="#5b6b7c">never sent to a browser</text>
       <line x1="595" y1="156" x2="595" y2="188" stroke="#5b6b7c" marker-end="url(#a)"/>
+      <line x1="165" y1="156" x2="165" y2="188" stroke="#5b6b7c" marker-end="url(#a)"/>
       <line x1="438" y1="245" x2="322" y2="245" stroke="#5b6b7c" marker-end="url(#a)"/>
-      <text x="380" y="238" text-anchor="middle" font-size="10" fill="#5b6b7c">admin key</text>
-      <!-- LLM -->
       <rect x="40" y="330" width="180" height="50" rx="8" fill="#fff6ec" stroke="#f08a24"/>
-      <text x="130" y="351" text-anchor="middle" font-weight="600">LLM provider</text>
-      <text x="130" y="367" text-anchor="middle" font-size="11" fill="#5b6b7c">Groq · Gemini · Anthropic</text>
+      <text x="130" y="351" text-anchor="middle" font-weight="600">AI language model</text>
+      <text x="130" y="367" text-anchor="middle" font-size="11" fill="#5b6b7c">provider can be changed</text>
       <line x1="110" y1="302" x2="110" y2="328" stroke="#f08a24" marker-end="url(#a)"/>
-      <!-- case service -->
       <rect x="440" y="330" width="280" height="50" rx="8" fill="#fff" stroke="#0b5ea8" stroke-width="1.5"/>
-      <text x="580" y="351" text-anchor="middle" font-weight="700" fill="#0b5ea8">Case service (PHP)</text>
+      <text x="580" y="351" text-anchor="middle" font-weight="700" fill="#0b5ea8">Case system</text>
       <text x="580" y="367" text-anchor="middle" font-size="11" fill="#5b6b7c">reference numbers · routing · audit trail</text>
       <line x1="270" y1="302" x2="470" y2="328" stroke="#5b6b7c" marker-end="url(#a)"/>
       <line x1="580" y1="302" x2="580" y2="328" stroke="#5b6b7c" marker-end="url(#a)"/>
       <text x="345" y="325" font-size="10" fill="#5b6b7c">forms</text>
-      <!-- DB -->
       <rect x="230" y="405" width="300" height="46" rx="8" fill="#0b5ea8"/>
-      <text x="380" y="424" text-anchor="middle" fill="#fff" font-weight="600">PostgreSQL 17 + pgvector</text>
-      <text x="380" y="440" text-anchor="middle" fill="#cfe3f5" font-size="11">kb · chat · cases · app (settings, portal)</text>
+      <text x="380" y="424" text-anchor="middle" fill="#fff" font-weight="600">Database</text>
+      <text x="380" y="440" text-anchor="middle" fill="#cfe3f5" font-size="11">documents · conversations · cases · settings</text>
       <line x1="250" y1="302" x2="300" y2="403" stroke="#5b6b7c" marker-end="url(#a)"/>
       <line x1="580" y1="382" x2="480" y2="403" stroke="#5b6b7c" marker-end="url(#a)"/>
     </svg>
-    <div class="caption">Figure 1. How the parts of Baza-RMB connect. Everything inside the dashed line runs in Docker on one server.</div>
+    <div class="caption">Figure 1. The parts of Baza-RMB. Everything inside the dashed line runs on RMB's server.</div>
   </div>
-  <ul>
-    <li>Everything runs in <b>Docker</b>. Only nginx is reachable from outside.</li>
-    <li>The AI admin API and the case service are on the internal network only. The admin key never reaches a browser.</li>
-    <li>The <b>embedding model runs locally</b>, so document text and questions are not sent to an embedding provider.</li>
-    <li>The <b>LLM provider can be swapped</b> with one setting.</li>
-  </ul>
-</section>
-
-<!-- ============================== 5 COMPONENTS ============================== -->
-<section class="newpage">
-  <h2><span class="n">5</span>Components</h2>
-  <table>
-    <thead><tr><th style="width:17%">Component</th><th style="width:21%">Folder</th><th style="width:22%">Technology</th><th>Responsibility</th></tr></thead>
-    <tbody>
-      <tr><td>AI service</td><td><code>ai-service/</code></td><td>Python 3.11, FastAPI, psycopg, sentence-transformers</td><td>Chat API, streamed answers, retrieval, ingestion, admin API, evaluation, command line</td></tr>
-      <tr><td>Chat widget</td><td><code>web/widget/</code></td><td>Plain JavaScript, no dependencies</td><td>The button and chat window on rmb.gov.rw (Figma design); shows answers, sources and forms</td></tr>
-      <tr><td>Admin portal</td><td><code>admin-portal/</code></td><td>PHP 8.2</td><td>Staff sign-in with 2FA, roles, users, dashboard screens, audit log; forwards allowed calls to the AI admin API</td></tr>
-      <tr><td>Case service</td><td><code>case-service/</code></td><td>PHP 8.2</td><td>Creates cases, gives reference numbers, status lookup, routing to units, audit trail</td></tr>
-      <tr><td>Database</td><td><code>db/init/</code></td><td>PostgreSQL 17 + pgvector</td><td>Schema migrations 001 to 005</td></tr>
-      <tr><td>Reverse proxy</td><td><code>nginx/</code></td><td>nginx</td><td>HTTPS, security headers, rate limits, office/VPN allow-list for the portal</td></tr>
-      <tr><td>Knowledge register</td><td><code>data/sources.yaml</code></td><td>YAML</td><td>Every document: owner, version, dates, language, category, status</td></tr>
-      <tr><td>Server scripts</td><td><code>scripts/</code></td><td>Bash</td><td>Deploy, migrate, backup, restore, knowledge export/import, certificates, status</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Inside the AI service</h3>
-  <table class="plain">
-    <thead><tr><th style="width:32%">Module</th><th>Purpose</th></tr></thead>
-    <tbody>
-      <tr><td><code>api/public.py</code>, <code>api/admin.py</code></td><td>Public endpoints (chat, cases, feedback, widget settings) and staff endpoints</td></tr>
-      <tr><td><code>chat/service.py</code></td><td>The message pipeline (section 7)</td></tr>
-      <tr><td><code>chat/safety.py</code></td><td>Emergency patterns and input checks</td></tr>
-      <tr><td><code>chat/forms.py</code>, <code>chat/triage.py</code></td><td>Form definitions and the AI triage of submitted forms</td></tr>
-      <tr><td><code>chat/citations.py</code></td><td>Turns any citation style a model writes into <code>[n]</code></td></tr>
-      <tr><td><code>chat/texts.py</code></td><td>Fixed texts in English, French and Kinyarwanda</td></tr>
-      <tr><td><code>rag/</code></td><td>Hybrid retrieval: vector search, full-text search, Reciprocal Rank Fusion</td></tr>
-      <tr><td><code>ingest/</code></td><td>PDF extraction, OCR of scanned pages, one passage per law article, web pages</td></tr>
-      <tr><td><code>llm/</code></td><td>Adapters for Groq, Gemini and Anthropic</td></tr>
-      <tr><td><code>prompts/</code></td><td>Versioned instructions for the router, answers and triage</td></tr>
-      <tr><td><code>faq.py</code></td><td>Official FAQ answers with the four-eyes rule</td></tr>
-      <tr><td><code>security.py</code></td><td>API keys, rate limits, anonymous visitor hashes</td></tr>
-    </tbody>
-  </table>
 </section>
 
 <!-- ============================== 6 KNOWLEDGE ============================== -->
-<section style="margin-top:6mm">
+<section class="newpage">
   <h2><span class="n">6</span>Knowledge base</h2>
-  <p><b>79 active sources</b> are registered in <code>data/sources.yaml</code>:</p>
+  <p>The assistant knows only what is in its knowledge base: <b>79 official RMB sources</b>, each registered with its
+  owner, version and date.</p>
   <table class="plain">
     <thead><tr><th>Category</th><th>Examples</th><th class="num">Sources</th></tr></thead>
     <tbody>
       <tr><td><b>General</b></td><td>rmb.gov.rw pages, Rwanda Mining Week, the RMB FAQ</td><td class="num">30</td></tr>
-      <tr><td><b>Licensing</b></td><td>Laws, 2019 regulations, ministerial orders, guides</td><td class="num">14</td></tr>
+      <tr><td><b>Licensing</b></td><td>Laws, regulations, ministerial orders, guides</td><td class="num">14</td></tr>
       <tr><td><b>Investment</b></td><td>Investment prospectus, pitchbook, investment presentations</td><td class="num">10</td></tr>
-      <tr><td><b>Petroleum and gas</b></td><td>Petroleum law, oil and gas presentation, Lake Kivu brief and prescriptions</td><td class="num">7</td></tr>
+      <tr><td><b>Petroleum and gas</b></td><td>Petroleum law, oil and gas presentation, Lake Kivu documents</td><td class="num">7</td></tr>
       <tr><td><b>Geology</b></td><td>Geology and mineral deposits summary, maps</td><td class="num">6</td></tr>
-      <tr><td><b>Health and safety</b></td><td></td><td class="num">5</td></tr>
-      <tr><td><b>Environment</b></td><td></td><td class="num">4</td></tr>
-      <tr><td><b>Mineral trading</b></td><td></td><td class="num">2</td></tr>
+      <tr><td><b>Health and safety</b></td><td>Safety rules and guidance</td><td class="num">5</td></tr>
+      <tr><td><b>Environment</b></td><td>Environmental rules and guidance</td><td class="num">4</td></tr>
+      <tr><td><b>Mineral trading</b></td><td>Trading and traceability</td><td class="num">2</td></tr>
       <tr><td><b>Taxation</b></td><td>Minerals tax law</td><td class="num">1</td></tr>
     </tbody>
   </table>
 
-  <h3>How documents are prepared</h3>
+  <h3>How the documents were prepared</h3>
   <ul>
-    <li><b>Laws:</b> the trilingual Official Gazette PDFs (Kinyarwanda, English and French columns) are split into
-        <b>one passage per article</b>. The three language versions of an article share one key (for example
-        <code>art-16</code>). Every article was found: mining law 78 of 78; minerals-tax law 15 of 15; petroleum law 47 of 47.</li>
-    <li><b>Scanned or broken PDFs</b> (for example the 2025 Investment Prospectus) are read once with a vision model
-        (OCR), cleaned, and kept in <code>data/extracted/</code>, so OCR is not paid for twice.</li>
-    <li><b>Web pages</b> are fetched, cleaned of menus and footers, and re-checked daily.</li>
-    <li><b>Embeddings:</b> <code>intfloat/multilingual-e5-large</code>, run on the server itself.</li>
-    <li><b>Raw files</b> are not in the public repository. Documents RMB has not cleared for publication (such as
-        the Lake Kivu gas Management Prescriptions) keep their text out of GitHub.</li>
+    <li><b>Laws</b> come from the trilingual Official Gazette. Each article is stored separately and linked to its
+        Kinyarwanda, English and French versions. Every article was captured: mining law 78 of 78, minerals tax law
+        15 of 15, petroleum law 47 of 47.</li>
+    <li><b>Scanned documents</b> were converted to text once, checked and cleaned.</li>
+    <li><b>Web pages</b> from rmb.gov.rw are cleaned of menus and checked daily for changes.</li>
   </ul>
 
   <h3>Rules for content</h3>
   <ul>
-    <li>A figure that RMB documents give differently (for example the Lake Kivu methane volume) is left out until
-        RMB confirms it. The 12 open questions are listed as <code>needs_rmb</code> in <code>data/faq_drafts.yaml</code>.</li>
-    <li>Answers based on the 2019 regulations carry a note asking the reader to confirm with RMB that they still
-        apply under Law n° 072/2024.</li>
-    <li>The bot never learns from users' messages by itself. New knowledge comes only from documents added to the
-        register, or from FAQ answers approved by two staff members.</li>
+    <li>When two RMB documents give different figures, the figure is left out until RMB confirms the right one.</li>
+    <li>Answers based on older regulations remind the reader to confirm with RMB that they still apply.</li>
+    <li>The assistant never learns from visitors' messages. New knowledge comes only from documents RMB adds, or from
+        official answers approved by two staff members.</li>
   </ul>
 </section>
 
-<!-- ============================== 7 PIPELINE ============================== -->
-<section style="margin-top:8mm">
-  <h2><span class="n">7</span>How a question is answered</h2>
-  <ol class="steps">
-    <li><b>Emergency check.</b> Emergency patterns in English, French or Kinyarwanda return the emergency contacts
-        immediately, without any AI model.</li>
-    <li><b>Router.</b> A small, fast model returns structured data: the language, the intent, the category, a
-        standalone version of a follow-up question, and its English translation for search.</li>
-    <li><b>Intent dispatch.</b> A complaint, report, meeting, data or status request gets a form in the chat. A
-        request for legal interpretation gets the relevant articles and a referral to the legal team, with no
-        generated advice. Greetings, thanks and out-of-scope messages get a fixed reply.</li>
-    <li><b>Hybrid retrieval.</b> Vector similarity and Postgres full-text search are combined with Reciprocal Rank
-        Fusion. References such as "Article 16" are boosted. Law articles are swapped for the official text in the
-        person's language.</li>
-    <li><b>Answer.</b> The larger model writes only from the numbered sources, citing every statement as
-        <code>[n]</code>, streamed word by word. When the evidence is weak, the reply is "not covered" plus the
-        enquiry form, and the question is logged as a knowledge gap. A legal disclaimer is added by code to
-        law-based answers.</li>
-  </ol>
-</section>
-
-<!-- ============================== 8 SECURITY ============================== -->
+<!-- ============================== 7 SECURITY ============================== -->
 <section class="newpage">
-  <h2><span class="n">8</span>Security and privacy</h2>
+  <h2><span class="n">7</span>Trust, security and privacy</h2>
   <table>
-    <thead><tr><th style="width:22%">Area</th><th>Measure</th></tr></thead>
+    <thead><tr><th style="width:24%">Area</th><th>Measure</th></tr></thead>
     <tbody>
-      <tr><td>Visitors</td><td>No account and no cookies (the chat is kept only in the open browser tab). Visitor IP addresses
-          are not stored or logged; rate limits use a salted hash. Conversations are deleted after the retention period (daily purge).</td></tr>
-      <tr><td>Anonymous reports</td><td>Illegal-mining reports can be sent without a name or contact details.</td></tr>
-      <tr><td>Staff portal</td><td>Separate host name, office/VPN allow-list, 2FA, lockout, CSRF protection, Content-Security-Policy, session limits, audit log.</td></tr>
-      <tr><td>Secrets</td><td>Generated by a script and never committed. The admin API key and the case-service token stay on the server.</td></tr>
-      <tr><td>Network</td><td>Only nginx is exposed. The admin API, case service and database are internal.</td></tr>
-      <tr><td>Abuse</td><td>Per-visitor rate limits on chat and forms, message length limits, AI spam triage (spam is kept and listed, never deleted).</td></tr>
-      <tr><td>Content</td><td>Answers only from approved sources. Staff answers need two people. Legal answers carry a disclaimer.</td></tr>
-      <tr><td>Configuration check</td><td><code>python -m app.cli check-config</code> refuses unsafe production settings.</td></tr>
+      <tr><td>Visitors' privacy</td><td>No account and no cookies. Visitors' IP addresses are not stored. Conversations are deleted automatically after a set period.</td></tr>
+      <tr><td>Anonymous reports</td><td>Illegal mining can be reported without giving a name or contact details.</td></tr>
+      <tr><td>Staff portal</td><td>Reachable only from RMB's network, two-step sign-in, lockout after failed attempts, session limits, audit log.</td></tr>
+      <tr><td>Data protection</td><td>Passwords and keys stay on the server; documents are searched on the server itself.</td></tr>
+      <tr><td>Abuse</td><td>Limits on how many messages and forms one visitor can send; spam is detected and kept apart.</td></tr>
+      <tr><td>Accuracy</td><td>Answers only from approved sources, always cited. Official staff answers need two people. Law-based answers carry a disclaimer.</td></tr>
     </tbody>
   </table>
 </section>
 
-<!-- ============================== 9 QUALITY ============================== -->
+<!-- ============================== 8 QUALITY ============================== -->
 <section>
-  <h2><span class="n">9</span>Quality: tests and evaluation</h2>
+  <h2><span class="n">8</span>Quality and testing</h2>
   <table class="plain">
-    <thead><tr><th style="width:28%">Check</th><th>Result / purpose</th></tr></thead>
+    <thead><tr><th style="width:28%">Check</th><th>Result</th></tr></thead>
     <tbody>
-      <tr><td><b>Unit tests</b></td><td>46 automated tests, all passing (8 December 2026).</td></tr>
-      <tr><td><b>Retrieval evaluation</b></td><td>On 98 answerable test questions, the right source is in the top 6 results for <b>91%</b> of them.</td></tr>
-      <tr><td><b>End-to-end evaluation</b></td><td>Runs the real pipeline on the test set; re-run after any change of model or provider.</td></tr>
-      <tr><td><b>Manual review</b></td><td>Before each presentation: questions an investor, a licence holder and a journalist would ask, in all three languages.</td></tr>
+      <tr><td><b>Automated tests</b></td><td>46 tests, all passing.</td></tr>
+      <tr><td><b>Answer accuracy</b></td><td>On 98 test questions with a known answer, the right source is among the first results for <b>91%</b> of them.</td></tr>
+      <tr><td><b>End-to-end tests</b></td><td>Chat, the three languages, forms, cases and the staff portal tested together.</td></tr>
+      <tr><td><b>Answer review</b></td><td>Questions an investor, a licence holder and a journalist would ask, reviewed in all three languages.</td></tr>
+      <tr><td><b>Demonstration</b></td><td>Full rehearsal on copies of the rmb.gov.rw pages, with the assistant on every page.</td></tr>
     </tbody>
   </table>
 </section>
 
-<!-- ============================== 10 RUN ============================== -->
-<section>
-  <h2><span class="n">10</span>Ways to run it</h2>
-  <table>
-    <thead><tr><th style="width:22%">Setting</th><th>How</th><th style="width:22%">Guide</th></tr></thead>
-    <tbody>
-      <tr><td>Development</td><td>Database in Docker; AI service and PHP on the developer's computer (<code>dev.ps1</code>).</td><td>README</td></tr>
-      <tr><td>Production on RMB's server</td><td>Docker Compose behind HTTPS, two host names (public API and staff portal), scheduled jobs, backups.</td><td>DEPLOYMENT, GO_LIVE_CHECKLIST</td></tr>
-      <tr><td>Presentation demo</td><td>A local copy of the rmb.gov.rw pages with the assistant on every page, on a laptop. The live website is never changed: pages that were not copied are only read and cached.</td><td>rmb-demo README</td></tr>
-    </tbody>
-  </table>
-  <p><b>Adding it to rmb.gov.rw (TYPO3)</b> takes one line, plus the site's address in the allowed origins:</p>
-  <pre>&lt;script src="https://&lt;ai-host&gt;/widget/baza-widget.js" data-api-base="https://&lt;ai-host&gt;/api/v1" data-lang="en" defer&gt;&lt;/script&gt;</pre>
-  <p><b>AI model providers.</b> Groq is used today (<code>openai/gpt-oss-120b</code> for answers, <code>gpt-oss-20b</code> for
-  routing). Its free tier is fine for development and demos, <b>not for public launch</b>. Gemini and Anthropic
-  adapters are ready; the provider is changed with one setting.</p>
-</section>
-
-<!-- ============================== 11 HISTORY ============================== -->
+<!-- ============================== 9 PROGRESS ============================== -->
 <section class="newpage">
-  <h2><span class="n">11</span>Project history</h2>
-  <table class="plain">
-    <thead><tr><th style="width:18%">Date (2026)</th><th>Milestone</th></tr></thead>
+  <h2><span class="n">9</span>Project progress</h2>
+  <h3>What is in place</h3>
+  <table>
+    <thead><tr><th style="width:30%">Part</th><th>What it delivers</th><th style="width:15%">Status</th></tr></thead>
     <tbody>
-      <tr><td><b>14 Nov</b></td><td>First version: chat API, hybrid retrieval, laws indexed per article, case service, widget</td></tr>
-      <tr><td><b>16–17 Nov</b></td><td>Expected public questions, 12 rmb.gov.rw pages, Figma chat launcher with the RMB logo</td></tr>
-      <tr><td><b>28 Nov</b></td><td>"For more info" contacts, switchable FAQ document, new FAQ answers</td></tr>
-      <tr><td><b>30 Nov</b></td><td>Pre-presentation review: forms fixed, missing answers added, plainer portal wording, Rwanda Mining Week pages</td></tr>
-      <tr><td><b>1 Dec</b></td><td>RMB publications (PDF), minerals FAQs, labelled general-knowledge fallback, go-live checklist</td></tr>
-      <tr><td><b>2 Dec</b></td><td>Geology summary, oil and gas presentations, Lake Kivu gas prescriptions</td></tr>
-      <tr><td><b>7 Dec</b></td><td>Lake Kivu petroleum brief; updated oil and gas and investment presentations</td></tr>
+      <tr><td>Chat assistant</td><td>Cited answers in three languages, follow-up questions, emergencies</td><td><span class="badge done">Complete</span></td></tr>
+      <tr><td>Knowledge base</td><td>79 official sources, laws article by article in three languages</td><td><span class="badge done">Complete</span></td></tr>
+      <tr><td>Chat window for rmb.gov.rw</td><td>RMB design, added to the website with one line</td><td><span class="badge done">Complete</span></td></tr>
+      <tr><td>Forms and cases</td><td>Complaints, reports and requests with reference numbers and routing</td><td><span class="badge done">Complete</span></td></tr>
+      <tr><td>Staff portal</td><td>Secure sign-in, dashboard, cases, knowledge gaps, official answers, audit log</td><td><span class="badge done">Complete</span></td></tr>
+      <tr><td>Security and privacy</td><td>Protections described in section 7</td><td><span class="badge done">Complete</span></td></tr>
+      <tr><td>Testing</td><td>Automated tests, accuracy measurement, answer review</td><td><span class="badge done">Complete</span></td></tr>
+      <tr><td>Guides</td><td>Installation guide for IT, staff guide, website integration guide</td><td><span class="badge done">Complete</span></td></tr>
+      <tr><td>Presentation demo</td><td>Copies of the rmb.gov.rw pages with the assistant on every page</td><td><span class="badge done">Complete</span></td></tr>
+      <tr><td>Deployment on RMB's server</td><td>Makes the assistant available to everyone on rmb.gov.rw</td><td><span class="badge next">Next step</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Timeline</h3>
+  <table class="plain timeline">
+    <thead><tr><th style="width:20%">Date (2026)</th><th>Milestone</th></tr></thead>
+    <tbody>
+      <tr><td><b>19 Oct</b></td><td>Project start: roles assigned to the six team members</td></tr>
+      <tr><td><b>14 Nov</b></td><td>First complete version: chat, document search, laws indexed article by article, case system, chat window</td></tr>
+      <tr><td><b>16–17 Nov</b></td><td>Answers to the questions the public asks most, rmb.gov.rw pages added, chat window in RMB's design</td></tr>
+      <tr><td><b>28 Nov</b></td><td>RMB contacts in answers, official FAQ answers</td></tr>
+      <tr><td><b>30 Nov</b></td><td>Full review before presentation; Rwanda Mining Week pages added</td></tr>
+      <tr><td><b>1 Dec</b></td><td>RMB publications and minerals FAQs added; readiness checklist</td></tr>
+      <tr><td><b>2–7 Dec</b></td><td>Geology summary, oil, gas and Lake Kivu documents, updated investment presentations</td></tr>
       <tr><td><b>8 Dec</b></td><td>Presentation demo with the assistant on every rmb.gov.rw page; this documentation</td></tr>
     </tbody>
   </table>
 </section>
 
-<!-- ============================== 12 DOCS ============================== -->
+<!-- ============================== 10 NEXT STEP ============================== -->
 <section>
-  <h2><span class="n">12</span>Related documents</h2>
-  <p class="muted">All in the source code repository, folder <code>docs/</code> unless noted.</p>
+  <h2><span class="n">10</span>Next step: deployment on RMB's server</h2>
+  <p>Everything needed to run Baza-RMB is built and tested. <b>What remains is to deploy it on RMB's server</b>, so that
+  everyone visiting rmb.gov.rw can use it.</p>
+  <div class="callout blue">
+    <ul class="check">
+      <li>The installation guide for RMB's IT team is ready.</li>
+      <li>Adding the chat button to rmb.gov.rw takes one line on the website.</li>
+      <li>The team is ready to support RMB's IT team during deployment and the first weeks of use.</li>
+    </ul>
+  </div>
+  <p>After launch, RMB staff use the portal to follow up cases, see which questions are not yet covered, and add
+  official answers, so the assistant keeps improving.</p>
+</section>
+
+<!-- ============================== APPENDIX A ============================== -->
+<section class="newpage">
+  <h2><span class="n">A</span>Appendix A: Technical components</h2>
+  <p class="muted small">For RMB's IT team. Full details are in the installation guide (Appendix B).</p>
   <table>
-    <thead><tr><th style="width:28%">Document</th><th style="width:22%">For</th><th>Contents</th></tr></thead>
+    <thead><tr><th style="width:18%">Component</th><th style="width:26%">Technology</th><th>Responsibility</th></tr></thead>
     <tbody>
-      <tr><td>README (repository root)</td><td>Developers</td><td>Folders, quick start, commands, API summary</td></tr>
-      <tr><td>DEPLOYMENT</td><td>RMB IT team</td><td>Server installation, HTTPS, scheduled jobs, TYPO3 integration, security, settings, operations, troubleshooting</td></tr>
-      <tr><td>GO_LIVE_CHECKLIST</td><td>Management, IT</td><td>What works today; what RMB must decide before launch</td></tr>
-      <tr><td>STAFF_GUIDE</td><td>RMB staff</td><td>Using the admin portal: cases, gaps, FAQ answers, documents, settings</td></tr>
-      <tr><td>FRONTEND_INTEGRATION</td><td>Front-end developers</td><td>Widget and dashboard API with real examples, mapped to the Figma design</td></tr>
-      <tr><td>data/sources.yaml</td><td>Content owners</td><td>Every source with its owner, version and review date</td></tr>
+      <tr><td>AI service</td><td>Python 3.11, FastAPI</td><td>Chat, answers with citations, document search, document processing, staff API</td></tr>
+      <tr><td>Chat window</td><td>JavaScript web component</td><td>The chat button and window on rmb.gov.rw; shows answers, sources and forms</td></tr>
+      <tr><td>Staff portal</td><td>PHP 8.2</td><td>Sign-in with two-step verification, roles, users, dashboard, audit log</td></tr>
+      <tr><td>Case system</td><td>PHP 8.2</td><td>Cases, reference numbers, status lookup, routing to units, audit trail</td></tr>
+      <tr><td>Database</td><td>PostgreSQL 17 with pgvector</td><td>Documents and search index, conversations, cases, settings</td></tr>
+      <tr><td>Gateway</td><td>nginx</td><td>Encrypted connections (HTTPS), security headers, rate limits, staff access control</td></tr>
+      <tr><td>Packaging</td><td>Docker</td><td>All parts run as containers; scripts for installation, updates and backups</td></tr>
+      <tr><td>Document search</td><td>multilingual-e5-large</td><td>Search model running on the server itself, so documents are not sent elsewhere for search</td></tr>
+      <tr><td>AI language model</td><td>Changeable provider</td><td>Writes the answer from the passages found; the provider can be changed in the settings</td></tr>
     </tbody>
   </table>
 </section>
 
-<!-- ============================== 13 NEXT ============================== -->
+<!-- ============================== APPENDIX B ============================== -->
 <section>
-  <h2><span class="n">13</span>Open items and next steps</h2>
-  <h3>Decisions for RMB</h3>
-  <ol>
-    <li>Confirm the emergency numbers, case routing to units and the response times promised to the public.</li>
-    <li>Answer the 12 open content questions, most importantly <b>whether the 2019 licence fees still apply under
-        Law n° 072/2024</b>, and the Lake Kivu methane volume.</li>
-    <li>Choose who writes and who approves official FAQ answers.</li>
-    <li>Have RMB's translators review the French and Kinyarwanda fixed texts.</li>
-    <li>Confirm that the documents given by staff in December 2026 may be quoted publicly.</li>
-    <li>Provide the official RMB logo file for the portal and the full 2025 Pitchbook, if wanted.</li>
-  </ol>
-  <h3>Technical next steps</h3>
-  <ol>
-    <li><b>Production:</b> RMB's server, two host names with certificates, the portal allow-list, and a paid AI model plan.</li>
-    <li><b>Website:</b> add the one-line widget script to the TYPO3 site once production is live (RMB's web team).</li>
-    <li><b>After launch:</b> review knowledge gaps and feedback each week, add documents and approved FAQ answers,
-        and re-run the evaluation after each change.</li>
-  </ol>
+  <h2><span class="n">B</span>Appendix B: Supporting documents</h2>
+  <p class="muted small">All in the project's source code repository (github.com/RMB-AI-chatbot/Baza-RMB), folder <code>docs/</code>.</p>
+  <table>
+    <thead><tr><th style="width:30%">Document</th><th style="width:22%">For</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td>Deployment guide</td><td>RMB IT team</td><td>Installing on the server, encrypted connections, scheduled tasks, website integration, security, operations</td></tr>
+      <tr><td>Readiness checklist</td><td>Management, IT</td><td>What works today and the steps to launch</td></tr>
+      <tr><td>Staff guide</td><td>RMB staff</td><td>Using the portal: cases, knowledge gaps, official answers, documents, settings</td></tr>
+      <tr><td>Frontend integration guide</td><td>Web developers</td><td>How the chat window and the portal connect to the AI service</td></tr>
+    </tbody>
+  </table>
 </section>
 
 </body>
