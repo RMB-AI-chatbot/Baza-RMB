@@ -73,7 +73,7 @@ class Settings(BaseSettings):
     # Conversations older than this are deleted by `python -m app.cli purge` (run daily by the scheduler). 0 = keep.
     chat_retention_days: int = 365
     # Database connections kept by the AI service. Lower it when the database limits connections
-    # (e.g. the Supabase free pooler in the Hugging Face pilot).
+    # (e.g. a small hosted database with a connection pooler).
     db_pool_max: int = 10
 
     @property

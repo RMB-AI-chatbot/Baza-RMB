@@ -299,7 +299,6 @@
       <tr><td>Reverse proxy</td><td><code>nginx/</code></td><td>nginx</td><td>HTTPS, security headers, rate limits, office/VPN allow-list for the portal</td></tr>
       <tr><td>Knowledge register</td><td><code>data/sources.yaml</code></td><td>YAML</td><td>Every document: owner, version, dates, language, category, status</td></tr>
       <tr><td>Server scripts</td><td><code>scripts/</code></td><td>Bash</td><td>Deploy, migrate, backup, restore, knowledge export/import, certificates, status</td></tr>
-      <tr><td>Free pilot</td><td><code>deploy/hf-space/</code></td><td>Docker (single container)</td><td>Hugging Face Space plus a Supabase database, for a public pilot without RMB's server</td></tr>
     </tbody>
   </table>
 
@@ -415,7 +414,6 @@
       <tr><td><b>Unit tests</b></td><td>46 automated tests, all passing (8 December 2026).</td></tr>
       <tr><td><b>Retrieval evaluation</b></td><td>On 98 answerable test questions, the right source is in the top 6 results for <b>91%</b> of them.</td></tr>
       <tr><td><b>End-to-end evaluation</b></td><td>Runs the real pipeline on the test set; re-run after any change of model or provider.</td></tr>
-      <tr><td><b>Pilot check</b></td><td>46 checks against a running installation: chat, languages, forms, cases, rate limits, portal sign-in, security headers.</td></tr>
       <tr><td><b>Manual review</b></td><td>Before each presentation: questions an investor, a licence holder and a journalist would ask, in all three languages.</td></tr>
     </tbody>
   </table>
@@ -429,7 +427,6 @@
     <tbody>
       <tr><td>Development</td><td>Database in Docker; AI service and PHP on the developer's computer (<code>dev.ps1</code>).</td><td>README</td></tr>
       <tr><td>Production on RMB's server</td><td>Docker Compose behind HTTPS, two host names (public API and staff portal), scheduled jobs, backups.</td><td>DEPLOYMENT, GO_LIVE_CHECKLIST</td></tr>
-      <tr><td>Free public pilot</td><td>One container on Hugging Face Spaces (nginx, AI service, portal and case service) plus a free Supabase database.</td><td>PILOT_HUGGINGFACE</td></tr>
       <tr><td>Presentation demo</td><td>A local copy of the rmb.gov.rw pages with the assistant on every page, on a laptop. The live website is never changed: pages that were not copied are only read and cached.</td><td>rmb-demo README</td></tr>
     </tbody>
   </table>
@@ -452,7 +449,6 @@
       <tr><td><b>30 Nov</b></td><td>Pre-presentation review: forms fixed, missing answers added, plainer portal wording, Rwanda Mining Week pages</td></tr>
       <tr><td><b>1 Dec</b></td><td>RMB publications (PDF), minerals FAQs, labelled general-knowledge fallback, go-live checklist</td></tr>
       <tr><td><b>2 Dec</b></td><td>Geology summary, oil and gas presentations, Lake Kivu gas prescriptions</td></tr>
-      <tr><td><b>5 Dec</b></td><td>Free pilot deployment (Hugging Face Spaces + Supabase), tested end to end</td></tr>
       <tr><td><b>7 Dec</b></td><td>Lake Kivu petroleum brief; updated oil and gas and investment presentations</td></tr>
       <tr><td><b>8 Dec</b></td><td>Presentation demo with the assistant on every rmb.gov.rw page; this documentation</td></tr>
     </tbody>
@@ -471,7 +467,6 @@
       <tr><td>GO_LIVE_CHECKLIST</td><td>Management, IT</td><td>What works today; what RMB must decide before launch</td></tr>
       <tr><td>STAFF_GUIDE</td><td>RMB staff</td><td>Using the admin portal: cases, gaps, FAQ answers, documents, settings</td></tr>
       <tr><td>FRONTEND_INTEGRATION</td><td>Front-end developers</td><td>Widget and dashboard API with real examples, mapped to the Figma design</td></tr>
-      <tr><td>PILOT_HUGGINGFACE</td><td>IT, project team</td><td>The free pilot on Hugging Face Spaces + Supabase</td></tr>
       <tr><td>data/sources.yaml</td><td>Content owners</td><td>Every source with its owner, version and review date</td></tr>
     </tbody>
   </table>
@@ -492,8 +487,6 @@
   </ol>
   <h3>Technical next steps</h3>
   <ol>
-    <li><b>Pilot hosting:</b> Hugging Face Docker Spaces now need a paid PRO plan; the alternative is a free Oracle
-        Cloud server. After that choice: load the knowledge base, publish, and run the pilot check.</li>
     <li><b>Production:</b> RMB's server, two host names with certificates, the portal allow-list, and a paid AI model plan.</li>
     <li><b>Website:</b> add the one-line widget script to the TYPO3 site once production is live (RMB's web team).</li>
     <li><b>After launch:</b> review knowledge gaps and feedback each week, add documents and approved FAQ answers,

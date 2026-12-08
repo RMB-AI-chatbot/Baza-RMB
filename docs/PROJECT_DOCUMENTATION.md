@@ -151,7 +151,6 @@ straight to the right RMB unit, and staff can see what the public asks and what 
 | Reverse proxy | `nginx/` | nginx | HTTPS, security headers, rate limits, office/VPN allow-list for the portal |
 | Knowledge register | `data/sources.yaml` | YAML | Every document: owner, version, dates, language, category, status |
 | Server scripts | `scripts/` | Bash | deploy, migrate, backup, restore, knowledge export/import, certificates, status |
-| Free pilot | `deploy/hf-space/`, `scripts/pilot/` | Docker (single container) | Hugging Face Space plus a Supabase database, for a public pilot without RMB's server |
 
 ### Inside the AI service (`ai-service/app/`)
 
@@ -261,8 +260,6 @@ straight to the right RMB unit, and staff can see what the public asks and what 
   the top 6 results for **91%** of them.
 - **End-to-end evaluation:** `python -m eval.run_eval --full` runs the real pipeline. Re-run it after changing the
   model or provider.
-- **Pilot check:** `scripts/pilot/check_pilot.py` runs 46 checks against a deployed instance: chat, languages, forms,
-  cases, rate limits, portal sign-in and headers.
 - **Manual review before presentations:** questions an investor, a licence holder and a journalist would ask, in all
   three languages.
 
@@ -274,7 +271,6 @@ straight to the right RMB unit, and staff can see what the public asks and what 
 |---------|-------|-------|
 | **Development** (Windows) | `.\dev.ps1`: database in Docker, AI service and PHP on the laptop | [README](../README.md) |
 | **Production on RMB's server** | Docker Compose behind HTTPS, two host names (public API, staff portal), cron jobs, backups | [DEPLOYMENT.md](DEPLOYMENT.md), [GO_LIVE_CHECKLIST.md](GO_LIVE_CHECKLIST.md) |
-| **Free public pilot** | One container on Hugging Face Spaces (nginx, AI service, portal, case service under supervisord) plus a free Supabase database | [PILOT_HUGGINGFACE.md](PILOT_HUGGINGFACE.md) |
 | **Offline presentation demo** | Separate folder `rmb-demo` (not in this repository). It serves a local copy of the rmb.gov.rw pages with the assistant on every page, on `http://localhost:8090`. Started with `start-demo.ps1`. The live website is never changed: pages not copied are fetched read-only (GET only) and cached. | `rmb-demo/README.md` |
 
 **Embedding on rmb.gov.rw (TYPO3)** takes one line, plus the site's origin in `CORS_ORIGINS`:
@@ -300,7 +296,6 @@ straight to the right RMB unit, and staff can see what the public asks and what 
 | 30 Nov | Pre-presentation review: forms fixed, missing answers added, plainer portal wording, Rwanda Mining Week pages |
 | 1 Dec | RMB publications (PDF), minerals FAQs, labelled general-knowledge fallback, go-live checklist |
 | 2 Dec | Geology summary, oil and gas presentations, Lake Kivu gas prescriptions |
-| 5 Dec | Free pilot deployment (Hugging Face Spaces + Supabase), tested end to end locally |
 | 7 Dec | Lake Kivu petroleum brief; updated oil and gas and investment presentations |
 | 8 Dec | Offline presentation demo (`rmb-demo`) with the assistant on all copied rmb.gov.rw pages; this documentation |
 
@@ -315,7 +310,6 @@ straight to the right RMB unit, and staff can see what the public asks and what 
 | [GO_LIVE_CHECKLIST.md](GO_LIVE_CHECKLIST.md) | Management, IT | What works today, what RMB must decide before launch |
 | [STAFF_GUIDE.md](STAFF_GUIDE.md) | RMB staff | Using the admin portal: cases, gaps, FAQ answers, documents, settings |
 | [FRONTEND_INTEGRATION.md](FRONTEND_INTEGRATION.md) | Front-end developers | Widget and dashboard API with real examples, mapped to the Figma design |
-| [PILOT_HUGGINGFACE.md](PILOT_HUGGINGFACE.md) | IT, project team | The free pilot on Hugging Face Spaces + Supabase |
 | `data/sources.yaml` | Content owners | Every source with its owner, version and review date |
 
 ---
@@ -334,9 +328,7 @@ straight to the right RMB unit, and staff can see what the public asks and what 
 
 **Technical next steps:**
 
-1. **Pilot hosting:** Hugging Face Docker Spaces now need a PRO plan; the alternative is a free Oracle Cloud server.
-   After that choice: set the database password, load the knowledge base, publish and run `check_pilot.py`.
-2. **Production:** RMB's server, two host names with certificates, the portal allow-list, and a paid LLM plan.
-3. **Website:** add the one-line widget script to the TYPO3 site once production is live. This needs RMB's web team.
-4. **After launch:** review knowledge gaps and feedback each week, add documents and approved FAQ answers, and re-run
+1. **Production:** RMB's server, two host names with certificates, the portal allow-list, and a paid LLM plan.
+2. **Website:** add the one-line widget script to the TYPO3 site once production is live. This needs RMB's web team.
+3. **After launch:** review knowledge gaps and feedback each week, add documents and approved FAQ answers, and re-run
    the evaluation after each change.
